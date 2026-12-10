@@ -24,21 +24,19 @@ export const About = () => {
     <div className='section-box'>
         <h3 className='section-heading'>About Me</h3>
         <h2 className='tagline'>
-            I love to Code 
-            <span className='color'> UI/UX</span>
+            Full-Stack Engineering &amp; 
+            <span className='color'> Product Delivery</span>
         </h2>
         <p className='info'>
-            I am a skilled ReactJS developer with strong CSS skills and experience in
-            integrating APIs in web applications. With my expertise, I can help you 
-            build dynamic and responsive web applications that deliver a seamless user
-            experience. If you are looking for a skilled ReactJS developer who can deliver
-            exceptional results, please don't hesitate to contact me. Let's create something
-            great together!
+            Full-Stack Software Engineer and vetted Toptal Front-End Engineer with 6+ years
+            of experience shipping scalable web applications, REST APIs, and payment
+            integrations using React, TypeScript, Node.js, and Python. I prioritize clean
+            architecture, high performance, and reliable end-to-end delivery.
         </p>
         <div className='contact-btns-group'>
 
             <motion.a className='upwork-btn'
-            href="https://www.upwork.com/freelancers/~01865df8319a1f9a7d"
+            href="https://upwork.com"
             target={'_blank'} rel='noreferrer'
             variants={buttonVariants}
             whileHover="hover">
@@ -46,7 +44,7 @@ export const About = () => {
             </motion.a>
 
             <motion.a className='fiverr-btn' 
-            href="https://www.fiverr.com/ferejawalen?up_rollout=true"
+            href="https://fiverr.com"
             target={'_blank'} rel='noreferrer'
             variants={buttonVariants}
             whileHover="hover">
