@@ -70,7 +70,7 @@ export const Navbar = ({ setLoginModal }) => {
           </a>
         </Tippy>
 
-        <Tippy content="WhatsApp (+251 912 647 374)">
+        <Tippy content="WhatsApp">
           <a
             className="social-icon"
             target="_blank"
@@ -82,13 +82,13 @@ export const Navbar = ({ setLoginModal }) => {
           </a>
         </Tippy>
 
-        <Tippy content="Email Me">
+        <Tippy content="Email">
           <a
             className="social-icon"
             href="mailto:ferejawale@gmail.com"
           >
             <Icon icon={mail} size={22} />
-            {toggle && <span className="social-icon-text">Mail</span>}
+            {toggle && <span className="social-icon-text">Email</span>}
           </a>
         </Tippy>
 
@@ -114,7 +114,7 @@ export const Navbar = ({ setLoginModal }) => {
                 border: '1px solid #38bdf8',
                 borderRadius: '8px',
                 padding: '8px',
-                minWidth: '215px',
+                minWidth: '165px',
                 zIndex: 1000,
                 boxShadow: '0 10px 25px rgba(0, 0, 0, 0.35)',
                 display: 'flex',
@@ -141,7 +141,7 @@ export const Navbar = ({ setLoginModal }) => {
                 }}
               >
                 <Icon icon={messageCircle} size={18} style={{ color: '#22c55e' }} />
-                <span>WhatsApp (+251 912 647 374)</span>
+                <span>WhatsApp</span>
               </a>
 
               <a
@@ -161,7 +161,7 @@ export const Navbar = ({ setLoginModal }) => {
                 }}
               >
                 <Icon icon={mail} size={18} style={{ color: '#38bdf8' }} />
-                <span>Email (ferejawale@gmail.com)</span>
+                <span>Email</span>
               </a>
             </div>
           )}
