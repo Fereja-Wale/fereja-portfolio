@@ -60,7 +60,7 @@ export const Hero = ({ setResumeModal }) => {
           }}
         >
           Building scalable web apps, APIs, and AI integrations with React, TypeScript,
-          Node.js &amp; Python — Available immediately for remote &amp; contract roles.
+          Node.js &amp; Python. Available immediately for remote &amp; contract roles.
         </p>
         <a href={Resume} download>
           <button className="view-resume-btn">Get My Resume</button>
