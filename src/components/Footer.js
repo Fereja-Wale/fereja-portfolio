@@ -83,7 +83,7 @@ export const Footer = () => {
                         </a>
                     </span>
                     <span style={{ color: '#cbd5e1', fontSize: '0.95rem' }}>
-                        Addis Ababa, Ethiopia &bull; Relocating to Italy
+                        Addis Ababa, Ethiopia; 
                     </span>
                 </div>
             </div>
