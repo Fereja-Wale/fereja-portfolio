@@ -3,6 +3,8 @@ import React from 'react';
 // react icons kit
 import { Icon } from 'react-icons-kit';
 import { ic_code } from 'react-icons-kit/md/ic_code';
+import { messageCircle } from 'react-icons-kit/feather/messageCircle';
+import { mail } from 'react-icons-kit/feather/mail';
 
 export const Footer = () => {
     return (
@@ -21,7 +23,7 @@ export const Footer = () => {
                         <a
                             target='_blank'
                             rel='noreferrer'
-                            href='https://www.linkedin.com/in/fereja-wale-a1ab49279/'
+                            href='https://linkedin.com'
                         >
                             LinkedIn
                         </a>
@@ -31,14 +33,14 @@ export const Footer = () => {
                             className='social-icon'
                             target='_blank'
                             rel='noreferrer'
-                            href='https://github.com/Fereja-Wale'
+                            href='https://github.com'
                         >
                             GitHub
                         </a>
                     </span>
                     <span>
                         <a
-                            href='https://www.fiverr.com/ferejawalen?up_rollout=true'
+                            href='https://fiverr.com'
                             target='_blank'
                             rel='noreferrer'
                         >
@@ -47,7 +49,7 @@ export const Footer = () => {
                     </span>
                     <span>
                         <a
-                            href='https://www.upwork.com/freelancers/~01865df8319a1f9a7d'
+                            href='https://upwork.com'
                             target='_blank'
                             rel='noreferrer'
                         >
@@ -65,19 +67,26 @@ export const Footer = () => {
                             href='https://wa.me'
                             target='_blank'
                             rel='noreferrer'
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                         >
-                            WhatsApp: +251 912 647 374
+                            <Icon icon={messageCircle} size={18} />
+                            <span>WhatsApp</span>
                         </a>
                     </span>
                     <span>
-                        <a href='mailto:ferejawale@gmail.com'>
-                            Email: ferejawale@gmail.com
+                        <a
+                            href='mailto:ferejawale@gmail.com'
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                        >
+                            <Icon icon={mail} size={18} />
+                            <span>Email</span>
                         </a>
                     </span>
-                    <span>Addis Ababa, Ethiopia &bull; Relocating to Italy</span>
+                    <span style={{ color: '#cbd5e1', fontSize: '0.95rem' }}>
+                        Addis Ababa, Ethiopia &bull; Relocating to Italy
+                    </span>
                 </div>
             </div>
         </footer>
     );
 };
-
