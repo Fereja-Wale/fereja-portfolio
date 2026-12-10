@@ -1,7 +1,8 @@
 import React from "react";
 import hero5 from "../images/hero-5.png";
 import { motion } from "framer-motion";
-import Resume from '../images/resume.pdf';
+import Resume from "../images/resume.pdf";
+
 export const Hero = ({ setResumeModal }) => {
   const handleResumeModal = () => {
     setResumeModal(true);
@@ -48,6 +49,19 @@ export const Hero = ({ setResumeModal }) => {
           Hello, I'm <span className="name">Fereja Wale</span>
         </h3>
         <h3 className="hero-heading">Full-Stack Software Engineer</h3>
+        <p
+          style={{
+            color: "#cbd5e1",
+            fontSize: "1.05rem",
+            lineHeight: "1.6",
+            maxWidth: "540px",
+            margin: "12px 0 24px 0",
+            fontWeight: 400,
+          }}
+        >
+          Building scalable web apps, APIs, and AI integrations with React, TypeScript,
+          Node.js &amp; Python — Available immediately for remote &amp; contract roles.
+        </p>
         <a href={Resume} download>
           <button className="view-resume-btn">Get My Resume</button>
         </a>
