@@ -5,7 +5,7 @@ const skillsList = [
     'React',
     'TypeScript',
     'Next.js',
-    'JavaScript (ES6+)',
+    'JavaScript',
     'Node.js',
     'Python',
     'Java',
@@ -28,7 +28,12 @@ export const Skills = () => {
             <div className='circular-progress-box'>
                 {skillsList.map((skill) => (
                     <div className='diamond' key={skill}>
-                        <p className='diamond-text'>{skill}</p>
+                        <p
+                            className='diamond-text'
+                            style={{ textAlign: 'center', margin: 0 }}
+                        >
+                            {skill}
+                        </p>
                     </div>
                 ))}
             </div>
