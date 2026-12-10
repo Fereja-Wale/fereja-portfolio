@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 // react icons kit
 import { Icon } from 'react-icons-kit';
@@ -19,10 +19,22 @@ import { motion } from 'framer-motion';
 
 export const Navbar = ({ setLoginModal }) => {
   const [toggle, setToggle] = useState(false);
+  const [hireMenuOpen, setHireMenuOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   const handleToggle = () => {
     setToggle(!toggle);
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setHireMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   return (
     <nav className={!toggle ? 'navbar' : 'navbar expanded'}>
@@ -80,19 +92,80 @@ export const Navbar = ({ setLoginModal }) => {
           </a>
         </Tippy>
 
-        <a
-          href="https://wa.me"
-          target="_blank"
-          rel="noreferrer"
-          style={{ textDecoration: 'none' }}
+        <div
+          ref={dropdownRef}
+          style={{ position: 'relative', display: 'inline-block' }}
         >
           <motion.button
             className="admin-login"
+            onClick={() => setHireMenuOpen(!hireMenuOpen)}
             whileTap={{ scale: 0.9 }}
           >
-            Hire Me
+            Hire Me ▾
           </motion.button>
-        </a>
+
+          {hireMenuOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: '115%',
+                backgroundColor: '#0f172a',
+                border: '1px solid #38bdf8',
+                borderRadius: '8px',
+                padding: '8px',
+                minWidth: '215px',
+                zIndex: 1000,
+                boxShadow: '0 10px 25px rgba(0, 0, 0, 0.35)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+              }}
+            >
+              <a
+                href="https://wa.me"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setHireMenuOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '10px 12px',
+                  color: '#f8fafc',
+                  textDecoration: 'none',
+                  borderRadius: '6px',
+                  backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                  fontSize: '0.9rem',
+                  fontWeight: 500,
+                }}
+              >
+                <Icon icon={messageCircle} size={18} style={{ color: '#22c55e' }} />
+                <span>WhatsApp (+251 912 647 374)</span>
+              </a>
+
+              <a
+                href="mailto:ferejawale@gmail.com"
+                onClick={() => setHireMenuOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '10px 12px',
+                  color: '#f8fafc',
+                  textDecoration: 'none',
+                  borderRadius: '6px',
+                  backgroundColor: 'rgba(56, 189, 248, 0.15)',
+                  fontSize: '0.9rem',
+                  fontWeight: 500,
+                }}
+              >
+                <Icon icon={mail} size={18} style={{ color: '#38bdf8' }} />
+                <span>Email (ferejawale@gmail.com)</span>
+              </a>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="toggler" onClick={handleToggle}>
