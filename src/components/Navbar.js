@@ -21,6 +21,7 @@ export const Navbar = ({ setLoginModal }) => {
   const [toggle, setToggle] = useState(false);
   const [hireMenuOpen, setHireMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
+const whatsappUrl = `https://wa.me{'251912647374'}`;
 
   const handleToggle = () => {
     setToggle(!toggle);
@@ -72,10 +73,10 @@ export const Navbar = ({ setLoginModal }) => {
 
         <Tippy content="WhatsApp">
           <a
-            className="social-icon"
+           className="social-icon"
             target="_blank"
             rel="noreferrer"
-            href="https://wa.me"
+            href={whatsappUrl}
           >
             <Icon icon={messageCircle} size={22} />
             {toggle && <span className="social-icon-text">WhatsApp</span>}
