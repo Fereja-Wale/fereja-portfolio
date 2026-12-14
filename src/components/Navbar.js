@@ -23,7 +23,9 @@ export const Navbar = ({ setLoginModal }) => {
   const dropdownRef = useRef(null);
 
   const phoneNumber = '251912647374';
+  const phoneNumber = '251912647374';
   const whatsappUrl = 'https://wa.me' + phoneNumber;
+
   const linkedinUrl = 'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
   const githubUrl = 'https://github.com/Fereja-Wale';
 
