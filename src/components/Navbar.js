@@ -22,7 +22,10 @@ export const Navbar = ({ setLoginModal }) => {
   const [hireMenuOpen, setHireMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const whatsappUrl = 'https://wa.me';
+  const phoneNumber = '251912647374';
+  const whatsappUrl = 'https://wa.me' + phoneNumber;
+  const linkedinUrl = 'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
+  const githubUrl = 'https://github.com/Fereja-Wale';
 
   const handleToggle = () => {
     setToggle(!toggle);
@@ -53,7 +56,7 @@ export const Navbar = ({ setLoginModal }) => {
             className="social-icon"
             target="_blank"
             rel="noreferrer"
-            href="https://www.linkedin.com/in/fereja-wale-a1ab49279/"
+            href={linkedinUrl}
           >
             <Icon icon={linkedin} size={22} />
             {toggle && <span className="social-icon-text">LinkedIn</span>}
@@ -65,7 +68,7 @@ export const Navbar = ({ setLoginModal }) => {
             className="social-icon"
             target="_blank"
             rel="noreferrer"
-            href="https://github.com/Fereja-Wale"
+            href={githubUrl}
           >
             <Icon icon={github} size={22} />
             {toggle && <span className="social-icon-text">GitHub</span>}
