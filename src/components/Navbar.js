@@ -21,8 +21,6 @@ export const Navbar = ({ setLoginModal }) => {
   const [toggle, setToggle] = useState(false);
   const [hireMenuOpen, setHireMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
-
-  const phoneNumber = '251912647374';
   const phoneNumber = '251912647374';
   const whatsappUrl = 'https://wa.me' + phoneNumber;
 
