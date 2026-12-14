@@ -22,8 +22,7 @@ export const Navbar = ({ setLoginModal }) => {
   const [hireMenuOpen, setHireMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
   const phoneNumber = '251912647374';
-  const whatsappUrl = 'https://wa.me' + phoneNumber;
-
+  const whatsappUrl = `https://whatsapp.com{phoneNumber}`;
   const linkedinUrl = 'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
   const githubUrl = 'https://github.com/Fereja-Wale';
 
