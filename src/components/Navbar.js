@@ -1,6 +1,7 @@
+
 import React, { useState, useRef, useEffect } from 'react';
 
-// react icons kit
+// React Icons
 import { Icon } from 'react-icons-kit';
 import { ic_code } from 'react-icons-kit/md/ic_code';
 import { mail } from 'react-icons-kit/feather/mail';
@@ -10,38 +11,53 @@ import { messageCircle } from 'react-icons-kit/feather/messageCircle';
 import { x } from 'react-icons-kit/feather/x';
 import { menu } from 'react-icons-kit/feather/menu';
 
-// tippy js
+// Tippy.js
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 
-// framer-motion
+// Framer Motion
 import { motion } from 'framer-motion';
 
 export const Navbar = ({ setLoginModal }) => {
   const [toggle, setToggle] = useState(false);
   const [hireMenuOpen, setHireMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  // WhatsApp contact details
   const phoneNumber = '251912647374';
-  const whatsappUrl = `https://whatsapp.com{phoneNumber}`;
-  const linkedinUrl = 'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
-  const githubUrl = 'https://github.com/Fereja-Wale';
+  const whatsappUrl = `https://wa.me/${phoneNumber}`;
+
+  const linkedinUrl =
+    'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
+
+  const githubUrl =
+    'https://github.com/Fereja-Wale';
 
   const handleToggle = () => {
-    setToggle(!toggle);
+    setToggle((previous) => !previous);
   };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
         setHireMenuOpen(false);
       }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   return (
     <nav className={!toggle ? 'navbar' : 'navbar expanded'}>
+
+      {/* Logo */}
       <div className="logo">
         <span className="logo-icon">
           <Icon icon={ic_code} size={72} />
@@ -49,60 +65,78 @@ export const Navbar = ({ setLoginModal }) => {
         <h6 className="logo-text">FEREJA</h6>
       </div>
 
+      {/* Social Links */}
       <div className={!toggle ? 'social-links' : 'social-links expanded'}>
+
+        {/* LinkedIn */}
         <Tippy content="LinkedIn">
           <a
             className="social-icon"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             href={linkedinUrl}
           >
             <Icon icon={linkedin} size={22} />
-            {toggle && <span className="social-icon-text">LinkedIn</span>}
+            {toggle && (
+              <span className="social-icon-text">LinkedIn</span>
+            )}
           </a>
         </Tippy>
 
+        {/* GitHub */}
         <Tippy content="GitHub">
           <a
             className="social-icon"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             href={githubUrl}
           >
             <Icon icon={github} size={22} />
-            {toggle && <span className="social-icon-text">GitHub</span>}
+            {toggle && (
+              <span className="social-icon-text">GitHub</span>
+            )}
           </a>
         </Tippy>
 
+        {/* WhatsApp */}
         <Tippy content="WhatsApp">
           <a
             className="social-icon"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             href={whatsappUrl}
           >
             <Icon icon={messageCircle} size={22} />
-            {toggle && <span className="social-icon-text">WhatsApp</span>}
+            {toggle && (
+              <span className="social-icon-text">WhatsApp</span>
+            )}
           </a>
         </Tippy>
 
+        {/* Email */}
         <Tippy content="Email">
           <a
             className="social-icon"
             href="mailto:ferejawale@gmail.com"
           >
             <Icon icon={mail} size={22} />
-            {toggle && <span className="social-icon-text">Email</span>}
+            {toggle && (
+              <span className="social-icon-text">Email</span>
+            )}
           </a>
         </Tippy>
 
+        {/* Hire Me Dropdown */}
         <div
           ref={dropdownRef}
-          style={{ position: 'relative', display: 'inline-block' }}
+          style={{
+            position: 'relative',
+            display: 'inline-block',
+          }}
         >
           <motion.button
             className="admin-login"
-            onClick={() => setHireMenuOpen(!hireMenuOpen)}
+            onClick={() => setHireMenuOpen((previous) => !previous)}
             whileTap={{ scale: 0.9 }}
           >
             Hire Me ▾
@@ -126,10 +160,12 @@ export const Navbar = ({ setLoginModal }) => {
                 gap: '6px',
               }}
             >
+
+              {/* WhatsApp Dropdown Link */}
               <a
                 href={whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => setHireMenuOpen(false)}
                 style={{
                   display: 'flex',
@@ -144,10 +180,15 @@ export const Navbar = ({ setLoginModal }) => {
                   fontWeight: 500,
                 }}
               >
-                <Icon icon={messageCircle} size={18} style={{ color: '#22c55e' }} />
+                <Icon
+                  icon={messageCircle}
+                  size={18}
+                  style={{ color: '#22c55e' }}
+                />
                 <span>WhatsApp</span>
               </a>
 
+              {/* Email Dropdown Link */}
               <a
                 href="mailto:ferejawale@gmail.com"
                 onClick={() => setHireMenuOpen(false)}
@@ -164,17 +205,28 @@ export const Navbar = ({ setLoginModal }) => {
                   fontWeight: 500,
                 }}
               >
-                <Icon icon={mail} size={18} style={{ color: '#38bdf8' }} />
+                <Icon
+                  icon={mail}
+                  size={18}
+                  style={{ color: '#38bdf8' }}
+                />
                 <span>Email</span>
               </a>
+
             </div>
           )}
         </div>
       </div>
 
+      {/* Mobile Menu Toggle */}
       <div className="toggler" onClick={handleToggle}>
-        {!toggle ? <Icon icon={menu} size={28} /> : <Icon icon={x} size={28} />}
+        {!toggle ? (
+          <Icon icon={menu} size={28} />
+        ) : (
+          <Icon icon={x} size={28} />
+        )}
       </div>
+
     </nav>
   );
 };
