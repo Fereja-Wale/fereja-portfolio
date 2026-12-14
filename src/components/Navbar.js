@@ -51,7 +51,7 @@ export const Navbar = ({ setLoginModal }) => {
             className="social-icon"
             target="_blank"
             rel="noreferrer"
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/fereja-wale-a1ab49279/"
           >
             <Icon icon={linkedin} size={22} />
             {toggle && <span className="social-icon-text">LinkedIn</span>}
@@ -63,7 +63,7 @@ export const Navbar = ({ setLoginModal }) => {
             className="social-icon"
             target="_blank"
             rel="noreferrer"
-            href="https://github.com"
+            href="https://github.com/Fereja-Wale"
           >
             <Icon icon={github} size={22} />
             {toggle && <span className="social-icon-text">GitHub</span>}
