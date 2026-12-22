@@ -1,55 +1,198 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300&family=Roboto&display=swap');
 
-.circular-progress-box{
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+.circular-progress-box {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    margin-top: 50px;
-    width: 90%;
+    gap: 45px 55px;
+    margin: 65px auto 40px;
+    width: 95%;
+    max-width: 1250px;
+    padding: 25px 15px;
+    perspective: 1000px;
 }
 
-/* .circular-progress-box .progress-box{
-    width: 200px;
-    height: 200px;
-    margin: 25px;
+/* Animated diamond */
+.diamond {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    margin: 8px;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-family: 'Roboto', sans-serif;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(29, 174, 222, 0.12),
+        rgba(8, 28, 55, 0.95)
+    );
+
+    border: 2px solid #1daede;
+    border-radius: 12px;
+
+    transform: rotate(45deg);
+
+    box-shadow:
+        0 0 10px rgba(29, 174, 222, 0.18),
+        inset 0 0 18px rgba(29, 174, 222, 0.08);
+
+    transition:
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease;
+
+    cursor: pointer;
+    isolation: isolate;
 }
 
-.circular-progress-box .progress-box .progress-heading{
-    color: #fff;
-    margin-bottom: 15px;
-    font-size: 24px;
-} */
+/* Outer glowing frame */
+.diamond::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border: 1px solid rgba(29, 174, 222, 0.25);
+    border-radius: 14px;
+    pointer-events: none;
+    transition: all 0.35s ease;
+}
 
-.diamond{
-    width: 150px;
-    height: 150px;
-    margin: 50px;
-    border: 4px solid #1daede;
+/* Inner decorative glow */
+.diamond::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        rgba(29, 174, 222, 0.13),
+        transparent 70%
+    );
+    opacity: 0.5;
+    z-index: -1;
+    transition: opacity 0.35s ease;
+}
+
+.diamond:hover {
+    border-color: #67e8f9;
+
+    background: linear-gradient(
+        145deg,
+        rgba(29, 174, 222, 0.25),
+        rgba(8, 28, 55, 1)
+    );
+
+    box-shadow:
+        0 0 15px rgba(29, 174, 222, 0.65),
+        0 0 35px rgba(29, 174, 222, 0.35),
+        inset 0 0 25px rgba(29, 174, 222, 0.2);
+}
+
+.diamond:hover::before {
+    inset: -12px;
+    border-color: rgba(103, 232, 249, 0.65);
+}
+
+.diamond:hover::after {
+    opacity: 1;
+}
+
+/* Skill text */
+.diamond-text {
+    position: relative;
+    z-index: 2;
+
+    width: 115%;
+    height: 115%;
+    margin: 0;
+    padding: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     transform: rotate(-45deg);
-    font-size: 20px;
+
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
     font-weight: 600;
-    font-family: 'Roboto','sans-serif';
-    color: #fff;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    transition: color 0.3s ease;
 }
 
-@media(max-width: 360px){
-    .diamond{
-        margin: 25px;
+.diamond:hover .diamond-text {
+    color: #67e8f9;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .circular-progress-box {
+        gap: 35px 30px;
+        width: 100%;
+    }
+
+    .diamond {
+        width: 125px;
+        height: 125px;
+    }
+
+    .diamond-text {
+        font-size: 12px;
     }
 }
 
-.diamond-text{
-    transform: rotate(45deg);
-    letter-spacing: 0.15em;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Mobile */
+@media (max-width: 600px) {
+    .circular-progress-box {
+        gap: 25px 18px;
+        margin-top: 40px;
+        padding: 15px 5px;
+    }
+
+    .diamond {
+        width: 100px;
+        height: 100px;
+        margin: 5px;
+        border-width: 2px;
+    }
+
+    .diamond-text {
+        font-size: 10px;
+        letter-spacing: 0;
+        padding: 5px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .circular-progress-box {
+        gap: 18px 12px;
+    }
+
+    .diamond {
+        width: 85px;
+        height: 85px;
+    }
+
+    .diamond-text {
+        font-size: 9px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .diamond,
+    .diamond::before,
+    .diamond::after,
+    .diamond-text {
+        transition: none !important;
+    }
 }
