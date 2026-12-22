@@ -1,9 +1,11 @@
 
 import React from 'react';
+
 import { Icon } from 'react-icons-kit';
 import { ic_speed } from 'react-icons-kit/md/ic_speed';
 import { ic_devices_other } from 'react-icons-kit/md/ic_devices_other';
 import { ic_emoji_objects_outline } from 'react-icons-kit/md/ic_emoji_objects_outline';
+
 import { motion } from 'framer-motion';
 
 const principles = [
@@ -35,83 +37,92 @@ export const About = () => {
                 .about-section {
                     width: 100%;
                     box-sizing: border-box;
-                    padding: 80px 5% 70px;
+                    padding: 60px 5% 65px;
                     text-align: center;
                     overflow: hidden;
                 }
 
+                .about-section .section-heading {
+                    margin-bottom: 0;
+                }
+
                 .about-section .tagline {
                     max-width: 950px;
-                    margin: 18px auto 0;
+                    margin: 12px auto 0;
                     line-height: 1.3;
                 }
 
+                /* About description */
+
                 .about-description {
                     width: 100%;
-                    max-width: 820px;
-                    margin: 28px auto 0;
+                    max-width: 850px;
+                    margin: 22px auto 0;
                 }
 
                 .about-description p {
                     color: #cbd5e1;
-                    font-size: 17px;
+                    font-size: 16px;
                     font-weight: 400;
-                    line-height: 1.8;
-                    letter-spacing: 0.2px;
-                    margin: 0 0 18px;
+                    line-height: 1.7;
+                    letter-spacing: 0.1px;
+                    margin: 0 0 14px;
                 }
+
+                /* Profile buttons */
 
                 .about-section .contact-btns-group {
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    gap: 22px;
+                    gap: 20px;
                     flex-wrap: wrap;
-                    margin: 38px auto 0;
+                    margin: 28px auto 0;
                 }
 
-                .about-section .upwork-btn,
-                .about-section .fiverr-btn {
+                .about-section .contact-btns-group a {
                     min-width: 145px;
                     padding: 13px 24px;
+                    box-sizing: border-box;
                     text-align: center;
                     text-decoration: none;
                     border-radius: 3px;
                     font-weight: 600;
-                    transition: all 0.25s ease;
                 }
+
+                /* Engineering principles */
 
                 .about-section .core-programming-section {
                     width: 100%;
                     max-width: 1100px;
-                    margin: 85px auto 0;
+                    margin: 65px auto 0;
                 }
 
                 .about-section .core-programming-heading {
-                    margin-bottom: 38px;
                     color: #f1f5f9;
                     font-size: 27px;
                     font-weight: 600;
-                    text-align: center;
+                    line-height: 1.4;
+                    margin: 0 0 32px;
                 }
 
                 .about-section .principles-cards-box {
                     display: grid;
                     grid-template-columns: repeat(3, minmax(0, 1fr));
-                    gap: 25px;
+                    gap: 24px;
                     width: 100%;
                 }
 
                 .about-section .principles-cards-box .card {
-                    box-sizing: border-box;
                     min-width: 0;
-                    padding: 35px 25px;
+                    box-sizing: border-box;
+                    padding: 32px 24px;
                     border: 1px solid rgba(29, 174, 222, 0.22);
                     border-radius: 12px;
                     background: linear-gradient(
                         145deg,
                         rgba(15, 38, 65, 0.9),
-                        rgba(5, 22, 45, 0.95)
+                        rgba(5, 22, 45, 0.98)
                     );
                     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
                     transition: border-color 0.3s ease,
@@ -119,15 +130,15 @@ export const About = () => {
                 }
 
                 .about-section .principles-cards-box .card:hover {
-                    border-color: rgba(29, 174, 222, 0.65);
-                    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+                    border-color: rgba(29, 174, 222, 0.7);
+                    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
                 }
 
                 .about-section .card-icon {
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    margin-bottom: 22px;
+                    margin-bottom: 20px;
                     color: #1daede;
                 }
 
@@ -136,7 +147,7 @@ export const About = () => {
                     font-size: 18px;
                     font-weight: 600;
                     line-height: 1.4;
-                    margin: 0 0 14px;
+                    margin: 0 0 12px;
                 }
 
                 .about-section .card-text {
@@ -146,15 +157,19 @@ export const About = () => {
                     margin: 0;
                 }
 
+                /* Tablet */
+
                 @media (max-width: 900px) {
                     .about-section .principles-cards-box {
                         grid-template-columns: repeat(2, minmax(0, 1fr));
                     }
                 }
 
+                /* Mobile */
+
                 @media (max-width: 600px) {
                     .about-section {
-                        padding: 55px 5% 50px;
+                        padding: 45px 5% 50px;
                     }
 
                     .about-section .tagline {
@@ -162,27 +177,31 @@ export const About = () => {
                     }
 
                     .about-description {
-                        margin-top: 22px;
+                        margin-top: 20px;
                     }
 
                     .about-description p {
                         font-size: 15px;
                         line-height: 1.75;
-                        margin-bottom: 16px;
+                        margin-bottom: 14px;
                     }
 
                     .about-section .contact-btns-group {
                         gap: 14px;
-                        margin-top: 28px;
+                        margin-top: 24px;
+                    }
+
+                    .about-section .contact-btns-group a {
+                        min-width: 125px;
                     }
 
                     .about-section .core-programming-section {
-                        margin-top: 60px;
+                        margin-top: 50px;
                     }
 
                     .about-section .core-programming-heading {
                         font-size: 23px;
-                        margin-bottom: 28px;
+                        margin-bottom: 25px;
                     }
 
                     .about-section .principles-cards-box {
@@ -194,16 +213,29 @@ export const About = () => {
                         padding: 28px 22px;
                     }
                 }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .about-section .principles-cards-box .card {
+                        transition: none;
+                    }
+                }
             `}</style>
 
-            <h3 className="section-heading">About Me</h3>
+            {/* About heading */}
+
+            <h3 className="section-heading">
+                About Me
+            </h3>
 
             <h2 className="tagline">
                 Software, Systems &amp;
                 <span className="color"> Infrastructure</span>
             </h2>
 
+            {/* Professional introduction */}
+
             <div className="about-description">
+
                 <p>
                     With 7 years of professional experience across software
                     development, systems administration, and database
@@ -217,7 +249,10 @@ export const About = () => {
                     engineering knowledge with practical infrastructure
                     expertise.
                 </p>
+
             </div>
+
+            {/* Professional profiles */}
 
             <div className="contact-btns-group">
 
@@ -245,6 +280,8 @@ export const About = () => {
 
             </div>
 
+            {/* Core engineering principles */}
+
             <div className="core-programming-section">
 
                 <h2 className="core-programming-heading">
@@ -257,17 +294,31 @@ export const About = () => {
                         <motion.div
                             className="card"
                             key={item.title}
-                            initial={{ opacity: 0, y: 25 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+                            viewport={{
+                                once: true,
+                                amount: 0.2,
+                            }}
                             transition={{
                                 duration: 0.5,
                                 delay: index * 0.12,
                             }}
-                            whileHover={{ y: -6 }}
+                            whileHover={{
+                                y: -6,
+                            }}
                         >
                             <span className="card-icon">
-                                <Icon icon={item.icon} size={68} />
+                                <Icon
+                                    icon={item.icon}
+                                    size={68}
+                                />
                             </span>
 
                             <h5 className="card-heading">
@@ -281,6 +332,7 @@ export const About = () => {
                     ))}
 
                 </div>
+
             </div>
 
         </section>
