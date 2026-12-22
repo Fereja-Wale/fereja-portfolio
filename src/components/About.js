@@ -24,14 +24,15 @@ export const About = () => {
     <div className='section-box'>
         <h3 className='section-heading'>About Me</h3>
         <h2 className='tagline'>
-            Full-Stack Engineering &amp; 
+            DevOps, Systems & Full-Stack Software Engineer &amp; 
             <span className='color'> Product Delivery</span>
         </h2>
         <p className='info'>
-            Full-Stack Software Engineer and vetted Toptal Front-End Engineer with 6+ years
-            of experience shipping scalable web applications, REST APIs, and payment
-            integrations using React, TypeScript, Node.js, and Python. I prioritize clean
-            architecture, high performance, and reliable end-to-end delivery.
+Results-driven DevOps & Systems Engineer with 6+ years of hands-on experience managing high-availability
+server infrastructure, relational databases, and automated web application deployments. Proven track record
+in Windows/Linux server administration, SQL performance optimization, CI/CD workflows, and production
+troubleshooting across national enterprise systems and vetted international Toptal projects. Holds a BSc in
+Software Engineering and Microsoft MCSA: Windows Server certification.
         </p>
         <div className='contact-btns-group'>
 
