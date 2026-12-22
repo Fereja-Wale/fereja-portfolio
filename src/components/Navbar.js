@@ -1,8 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-
-// React Icons
 import { Icon } from 'react-icons-kit';
+
 import { ic_code } from 'react-icons-kit/md/ic_code';
 import { mail } from 'react-icons-kit/feather/mail';
 import { linkedin } from 'react-icons-kit/feather/linkedin';
@@ -11,7 +10,6 @@ import { messageCircle } from 'react-icons-kit/feather/messageCircle';
 import { x } from 'react-icons-kit/feather/x';
 import { menu } from 'react-icons-kit/feather/menu';
 
-// Framer Motion
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const Navbar = ({ setLoginModal }) => {
@@ -19,16 +17,20 @@ export const Navbar = ({ setLoginModal }) => {
     const [hireMenuOpen, setHireMenuOpen] = useState(false);
 
     const dropdownRef = useRef(null);
-    const navbarRef = useRef(null);
 
-    // Contact details
     const phoneNumber = '251912647374';
     const whatsappUrl = `https://wa.me/${phoneNumber}`;
     const linkedinUrl = 'https://www.linkedin.com/in/fereja-wale-a1ab49279/';
     const githubUrl = 'https://github.com/Fereja-Wale';
     const emailUrl = 'mailto:ferejawale@gmail.com';
 
-    // Close dropdown when clicking outside
+    const socialLinks = [
+        { name: 'LinkedIn', icon: linkedin, url: linkedinUrl },
+        { name: 'GitHub', icon: github, url: githubUrl },
+        { name: 'WhatsApp', icon: messageCircle, url: whatsappUrl },
+        { name: 'Email', icon: mail, url: emailUrl }
+    ];
+
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (
@@ -41,8 +43,8 @@ export const Navbar = ({ setLoginModal }) => {
 
         const handleEscape = (event) => {
             if (event.key === 'Escape') {
-                setHireMenuOpen(false);
                 setMobileOpen(false);
+                setHireMenuOpen(false);
             }
         };
 
@@ -55,34 +57,10 @@ export const Navbar = ({ setLoginModal }) => {
         };
     }, []);
 
-    // Close mobile menu after selecting a link
     const closeMobileMenu = () => {
         setMobileOpen(false);
         setHireMenuOpen(false);
     };
-
-    const socialLinks = [
-        {
-            name: 'LinkedIn',
-            icon: linkedin,
-            url: linkedinUrl
-        },
-        {
-            name: 'GitHub',
-            icon: github,
-            url: githubUrl
-        },
-        {
-            name: 'WhatsApp',
-            icon: messageCircle,
-            url: whatsappUrl
-        },
-        {
-            name: 'Email',
-            icon: mail,
-            url: emailUrl
-        }
-    ];
 
     return (
         <>
@@ -97,7 +75,7 @@ export const Navbar = ({ setLoginModal }) => {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    background: rgba(7, 17, 37, 0.88);
+                    background: rgba(7, 17, 37, 0.94);
                     backdrop-filter: blur(18px);
                     -webkit-backdrop-filter: blur(18px);
                     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
@@ -105,7 +83,9 @@ export const Navbar = ({ setLoginModal }) => {
                     font-family: 'Roboto', sans-serif;
                 }
 
-                .navbar-premium * {
+                .navbar-premium *,
+                .navbar-premium *::before,
+                .navbar-premium *::after {
                     box-sizing: border-box;
                 }
 
@@ -151,7 +131,7 @@ export const Navbar = ({ setLoginModal }) => {
                     color: #38bdf8;
                 }
 
-                /* Desktop actions */
+                /* Desktop navigation */
                 .navbar-premium .nav-actions {
                     display: flex;
                     align-items: center;
@@ -165,8 +145,8 @@ export const Navbar = ({ setLoginModal }) => {
                 }
 
                 .navbar-premium .social-icon {
-                    width: 41px;
-                    height: 41px;
+                    width: 42px;
+                    height: 42px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -186,7 +166,12 @@ export const Navbar = ({ setLoginModal }) => {
                     box-shadow: 0 7px 18px rgba(56, 189, 248, 0.10);
                 }
 
-                /* Hire Me */
+                /* Important: labels hidden on desktop */
+                .navbar-premium .mobile-social-label {
+                    display: none;
+                }
+
+                /* Hire button */
                 .navbar-premium .hire-wrapper {
                     position: relative;
                 }
@@ -204,7 +189,6 @@ export const Navbar = ({ setLoginModal }) => {
                     color: #ffffff;
                     font-size: 14px;
                     font-weight: 700;
-                    letter-spacing: 0.2px;
                     cursor: pointer;
                     transition: all 0.25s ease;
                     box-shadow: 0 5px 18px rgba(14, 165, 233, 0.16);
@@ -258,16 +242,11 @@ export const Navbar = ({ setLoginModal }) => {
                 .navbar-premium .dropdown-link:hover {
                     background: rgba(56, 189, 248, 0.11);
                     color: #38bdf8;
-                    padding-left: 16px;
                 }
 
                 .navbar-premium .dropdown-link.whatsapp:hover {
                     color: #4ade80;
                     background: rgba(34, 197, 94, 0.10);
-                }
-
-                .navbar-premium .dropdown-link svg {
-                    flex-shrink: 0;
                 }
 
                 /* Mobile toggle */
@@ -284,7 +263,7 @@ export const Navbar = ({ setLoginModal }) => {
                     cursor: pointer;
                 }
 
-                /* Responsive */
+                /* Mobile */
                 @media (max-width: 768px) {
                     .navbar-premium {
                         min-height: 72px;
@@ -297,11 +276,11 @@ export const Navbar = ({ setLoginModal }) => {
 
                     .navbar-premium .nav-actions {
                         position: absolute;
-                        top: calc(100% + 1px);
+                        top: 100%;
                         left: 0;
                         right: 0;
                         padding: 22px 5% 25px;
-                        display: flex;
+                        display: none;
                         flex-direction: column;
                         align-items: stretch;
                         gap: 20px;
@@ -309,6 +288,10 @@ export const Navbar = ({ setLoginModal }) => {
                         backdrop-filter: blur(18px);
                         border-bottom: 1px solid rgba(56, 189, 248, 0.18);
                         box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+                    }
+
+                    .navbar-premium .nav-actions.mobile-open {
+                        display: flex;
                     }
 
                     .navbar-premium .social-links {
@@ -326,11 +309,8 @@ export const Navbar = ({ setLoginModal }) => {
                         color: #dbeafe;
                     }
 
-                    .navbar-premium .social-icon:hover {
-                        transform: none;
-                    }
-
                     .navbar-premium .mobile-social-label {
+                        display: inline;
                         font-size: 13px;
                         font-weight: 500;
                     }
@@ -350,16 +330,14 @@ export const Navbar = ({ setLoginModal }) => {
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .navbar-premium *,
-                    .navbar-premium *::before,
-                    .navbar-premium *::after {
+                    .navbar-premium * {
                         transition-duration: 0.01ms !important;
                         animation-duration: 0.01ms !important;
                     }
                 }
             `}</style>
 
-            <nav className="navbar-premium" ref={navbarRef}>
+            <nav className="navbar-premium">
                 {/* Logo */}
                 <motion.a
                     href="#home"
@@ -377,95 +355,84 @@ export const Navbar = ({ setLoginModal }) => {
                     </h6>
                 </motion.a>
 
-                {/* Desktop and mobile navigation */}
-                <AnimatePresence>
-                    {(!mobileOpen && window.innerWidth <= 768) ? null : (
-                        <motion.div
-                            className="nav-actions"
-                            initial={false}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.2 }}
+                {/* Navigation links */}
+                <div className={`nav-actions ${mobileOpen ? 'mobile-open' : ''}`}>
+                    <div className="social-links">
+                        {socialLinks.map((item) => (
+                            <motion.a
+                                key={item.name}
+                                className="social-icon"
+                                href={item.url}
+                                target={item.name === 'Email' ? undefined : '_blank'}
+                                rel={item.name === 'Email' ? undefined : 'noopener noreferrer'}
+                                aria-label={item.name}
+                                whileHover={{ y: -3 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={closeMobileMenu}
+                            >
+                                <Icon icon={item.icon} size={20} />
+                                <span className="mobile-social-label">
+                                    {item.name}
+                                </span>
+                            </motion.a>
+                        ))}
+                    </div>
+
+                    {/* Hire Me dropdown */}
+                    <div className="hire-wrapper" ref={dropdownRef}>
+                        <motion.button
+                            type="button"
+                            className="hire-button"
+                            onClick={() => setHireMenuOpen(previous => !previous)}
+                            whileTap={{ scale: 0.97 }}
+                            aria-expanded={hireMenuOpen}
                         >
-                            {/* Social links */}
-                            <div className="social-links">
-                                {socialLinks.map((item) => (
-                                    <motion.a
-                                        key={item.name}
-                                        className="social-icon"
-                                        href={item.url}
-                                        target={item.name === 'Email' ? undefined : '_blank'}
-                                        rel={item.name === 'Email' ? undefined : 'noopener noreferrer'}
-                                        aria-label={item.name}
-                                        whileHover={{ y: -3 }}
-                                        whileTap={{ scale: 0.95 }}
+                            Hire Me
+                            <span className={`hire-arrow ${hireMenuOpen ? 'open' : ''}`}>
+                                ▼
+                            </span>
+                        </motion.button>
+
+                        <AnimatePresence>
+                            {hireMenuOpen && (
+                                <motion.div
+                                    className="hire-dropdown"
+                                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                                    transition={{ duration: 0.18 }}
+                                >
+                                    <a
+                                        href={whatsappUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="dropdown-link whatsapp"
                                         onClick={closeMobileMenu}
                                     >
-                                        <Icon icon={item.icon} size={20} />
-                                        <span className="mobile-social-label">
-                                            {item.name}
-                                        </span>
-                                    </motion.a>
-                                ))}
-                            </div>
+                                        <Icon icon={messageCircle} size={19} />
+                                        WhatsApp
+                                    </a>
 
-                            {/* Hire Me */}
-                            <div className="hire-wrapper" ref={dropdownRef}>
-                                <motion.button
-                                    type="button"
-                                    className="hire-button"
-                                    onClick={() => setHireMenuOpen((previous) => !previous)}
-                                    whileTap={{ scale: 0.97 }}
-                                    aria-expanded={hireMenuOpen}
-                                >
-                                    Hire Me
-                                    <span className={`hire-arrow ${hireMenuOpen ? 'open' : ''}`}>
-                                        ▼
-                                    </span>
-                                </motion.button>
-
-                                <AnimatePresence>
-                                    {hireMenuOpen && (
-                                        <motion.div
-                                            className="hire-dropdown"
-                                            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                                            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                                            transition={{ duration: 0.18 }}
-                                        >
-                                            <a
-                                                href={whatsappUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="dropdown-link whatsapp"
-                                                onClick={closeMobileMenu}
-                                            >
-                                                <Icon icon={messageCircle} size={19} />
-                                                WhatsApp
-                                            </a>
-
-                                            <a
-                                                href={emailUrl}
-                                                className="dropdown-link"
-                                                onClick={closeMobileMenu}
-                                            >
-                                                <Icon icon={mail} size={19} />
-                                                Send an Email
-                                            </a>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                                    <a
+                                        href={emailUrl}
+                                        className="dropdown-link"
+                                        onClick={closeMobileMenu}
+                                    >
+                                        <Icon icon={mail} size={19} />
+                                        Send an Email
+                                    </a>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </div>
 
                 {/* Mobile menu button */}
                 <button
                     type="button"
                     className="mobile-toggle"
                     onClick={() => {
-                        setMobileOpen((previous) => !previous);
+                        setMobileOpen(previous => !previous);
                         setHireMenuOpen(false);
                     }}
                     aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
