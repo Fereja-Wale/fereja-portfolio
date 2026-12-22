@@ -1,9 +1,9 @@
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import './css/Skills.css';
 
 const skillsList = [
-    // Frontend Development
     'React',
     'TypeScript',
     'Next.js',
@@ -11,63 +11,106 @@ const skillsList = [
     'HTML5',
     'CSS3',
     'Tailwind CSS',
-
-    // Backend Development
     'Node.js',
     'Python',
     'Java',
     'REST APIs',
     'Firebase',
-
-    // Databases
     'PostgreSQL',
     'MySQL',
     'SQL Server',
     'Database Administration',
-
-    // Systems Administration
     'Windows Server',
     'Linux',
     'Networking',
     'Server Administration',
-
-    // DevOps & Tools
     'Docker',
     'CI/CD',
     'Git',
     'GitHub',
     'Application Deployment',
-
-    // Integration
     'API Integration',
     'AI Integration',
 ];
 
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.07,
+            delayChildren: 0.15,
+        },
+    },
+};
+
+const diamondVariants = {
+    hidden: {
+        opacity: 0,
+        scale: 0.3,
+        rotate: -45,
+        y: 40,
+    },
+    visible: (index) => ({
+        opacity: 1,
+        scale: 1,
+        rotate: 0,
+        y: [0, -5, 0],
+        transition: {
+            opacity: { duration: 0.5 },
+            scale: { duration: 0.6, type: 'spring', stiffness: 120 },
+            rotate: { duration: 0.6 },
+            y: {
+                duration: 3 + (index % 4) * 0.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: index * 0.04,
+            },
+        },
+    }),
+};
+
 export const Skills = () => {
     return (
-        <div className='section-box'>
-            <h3 className='section-heading'>My Skills</h3>
+        <div className="section-box">
 
-            <h2 className='tagline'>
+            <h3 className="section-heading">My Skills</h3>
+
+            <h2 className="tagline">
                 Technologies I Work
-                <span className='color'> With</span>
+                <span className="color"> With</span>
             </h2>
 
-            <div className='circular-progress-box'>
-                {skillsList.map((skill) => (
-                    <div className='diamond' key={skill}>
-                        <p
-                            className='diamond-text'
-                            style={{
-                                textAlign: 'center',
-                                margin: 0
-                            }}
-                        >
+            <motion.div
+                className="circular-progress-box"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+            >
+                {skillsList.map((skill, index) => (
+                    <motion.div
+                        className="diamond"
+                        key={skill}
+                        custom={index}
+                        variants={diamondVariants}
+                        whileHover={{
+                            scale: 1.15,
+                            y: -10,
+                            zIndex: 10,
+                            transition: {
+                                duration: 0.25,
+                                ease: 'easeOut',
+                            },
+                        }}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        <p className="diamond-text">
                             {skill}
                         </p>
-                    </div>
+                    </motion.div>
                 ))}
-            </div>
+            </motion.div>
+
         </div>
     );
 };
