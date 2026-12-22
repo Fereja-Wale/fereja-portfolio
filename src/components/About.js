@@ -1,34 +1,32 @@
 
 import React from 'react';
 
-// React icons kit
 import { Icon } from 'react-icons-kit';
 import { ic_speed } from 'react-icons-kit/md/ic_speed';
 import { ic_devices_other } from 'react-icons-kit/md/ic_devices_other';
 import { ic_emoji_objects_outline } from 'react-icons-kit/md/ic_emoji_objects_outline';
 
-// Framer Motion
 import { motion } from 'framer-motion';
 
 const principles = [
     {
         title: 'Performance & Reliability',
         description:
-            'Creating dependable solutions by improving application performance, database efficiency, and system stability.',
+            'Developing efficient applications and maintaining reliable, high-performing systems.',
         icon: ic_speed,
         className: 'card',
     },
     {
         title: 'Systems & Infrastructure',
         description:
-            'Building and maintaining reliable server environments, networks, and infrastructure across different platforms.',
+            'Managing server environments, databases, networks, and IT infrastructure.',
         icon: ic_devices_other,
         className: 'card black',
     },
     {
         title: 'Automation & Integration',
         description:
-            'Simplifying technical workflows through automation, API integrations, and efficient software delivery.',
+            'Connecting services, automating workflows, and simplifying software delivery.',
         icon: ic_emoji_objects_outline,
         className: 'card',
     },
@@ -41,28 +39,20 @@ export const About = () => {
             <h3 className="section-heading">About Me</h3>
 
             <h2 className="tagline">
-                Engineering Beyond the
-                <span className="color"> Code</span>
+                Software, Systems &amp;
+                <span className="color"> Infrastructure</span>
             </h2>
 
             <p className="info">
-                I’m a Software Engineer and IT Specialist with 6+ years
-                of experience across software development, systems
-                administration, and database management.
+                I work across software development and IT infrastructure,
+                building dependable applications, managing systems, and
+                solving technical challenges.
 
                 <br /><br />
 
-                My approach goes beyond writing code. I focus on building
-                reliable systems, improving performance, automating
-                processes, and developing practical solutions to real-world
-                technical challenges.
-
-                <br /><br />
-
-                With a BSc in Software Engineering and Microsoft MCSA:
-                Windows Server certification, I bring together software
-                development and infrastructure knowledge to deliver
-                dependable technical solutions.
+                My background combines a BSc in Software Engineering with
+                Microsoft MCSA: Windows Server certification, giving me
+                a strong foundation in both software and infrastructure.
             </p>
 
             <div className="contact-btns-group">
@@ -72,9 +62,8 @@ export const About = () => {
                     href="https://www.upwork.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05, y: -3 }}
+                    whileHover={{ y: -3, scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
-                    aria-label="Visit my Upwork profile"
                 >
                     Upwork
                 </motion.a>
@@ -84,9 +73,8 @@ export const About = () => {
                     href="https://www.fiverr.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05, y: -3 }}
+                    whileHover={{ y: -3, scale: 1.04 }}
                     whileTap={{ scale: 0.97 }}
-                    aria-label="Visit my Fiverr profile"
                 >
                     Fiverr
                 </motion.a>
@@ -101,35 +89,29 @@ export const About = () => {
 
                 <div className="principles-cards-box">
 
-                    {principles.map((principle, index) => (
+                    {principles.map((item, index) => (
                         <motion.div
-                            className={principle.className}
-                            key={principle.title}
-                            initial={{ opacity: 0, y: 25 }}
+                            className={item.className}
+                            key={item.title}
+                            initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
+                            viewport={{ once: true }}
                             transition={{
                                 duration: 0.5,
                                 delay: index * 0.12,
                             }}
-                            whileHover={{
-                                y: -7,
-                                transition: { duration: 0.2 },
-                            }}
+                            whileHover={{ y: -6 }}
                         >
                             <span className="card-icon">
-                                <Icon
-                                    icon={principle.icon}
-                                    size={68}
-                                />
+                                <Icon icon={item.icon} size={68} />
                             </span>
 
                             <h5 className="card-heading">
-                                {principle.title}
+                                {item.title}
                             </h5>
 
                             <p className="card-text">
-                                {principle.description}
+                                {item.description}
                             </p>
                         </motion.div>
                     ))}
