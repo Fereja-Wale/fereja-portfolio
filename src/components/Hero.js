@@ -28,9 +28,9 @@ const contentContainer = {
 
 export const Hero = () => {
     return (
-        <section className="hero-premium-v3">
+        <section className="hero-premium-v4">
             <style>{`
-                .hero-premium-v3 {
+                .hero-premium-v4 {
                     --cyan: #38c5ed;
                     --white: #f8fafc;
                     --muted: #b8c9dc;
@@ -40,10 +40,15 @@ export const Hero = () => {
                     display: grid;
                     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
                     align-items: center;
-                    gap: clamp(35px, 5vw, 75px);
+                    gap: clamp(25px, 4vw, 65px);
+
                     width: 100%;
+                    max-width: 100%;
+                    min-width: 0;
                     min-height: 660px;
-                    padding: 80px max(6%, calc((100% - 1400px) / 2));
+                    margin: 0 auto;
+                    padding: 75px clamp(25px, 6vw, 95px);
+
                     box-sizing: border-box;
                     overflow: hidden;
 
@@ -51,7 +56,7 @@ export const Hero = () => {
                         radial-gradient(
                             ellipse at 78% 48%,
                             rgba(29, 132, 220, 0.23),
-                            transparent 40%
+                            transparent 42%
                         ),
                         radial-gradient(
                             ellipse at 10% 95%,
@@ -66,13 +71,13 @@ export const Hero = () => {
                         );
                 }
 
-                .hero-premium-v3 *,
-                .hero-premium-v3 *::before,
-                .hero-premium-v3 *::after {
+                .hero-premium-v4 *,
+                .hero-premium-v4 *::before,
+                .hero-premium-v4 *::after {
                     box-sizing: border-box;
                 }
 
-                .hero-premium-v3::before {
+                .hero-premium-v4::before {
                     content: "";
                     position: absolute;
                     z-index: -1;
@@ -87,12 +92,12 @@ export const Hero = () => {
                     pointer-events: none;
                 }
 
-                .hero-premium-v3::after {
+                .hero-premium-v4::after {
                     content: "";
                     position: absolute;
                     z-index: -1;
                     inset: 0;
-                    opacity: 0.11;
+                    opacity: 0.1;
                     pointer-events: none;
                     background-image: radial-gradient(
                         rgba(255,255,255,0.4) 0.6px,
@@ -101,9 +106,9 @@ export const Hero = () => {
                     background-size: 32px 32px;
                 }
 
-                /* LEFT CONTENT */
+                /* TEXT CONTENT */
 
-                .hero-premium-v3 .hero-copy {
+                .hero-premium-v4 .hero-copy {
                     position: relative;
                     z-index: 2;
                     width: 100%;
@@ -111,7 +116,7 @@ export const Hero = () => {
                     min-width: 0;
                 }
 
-                .hero-premium-v3 .hero-eyebrow {
+                .hero-premium-v4 .hero-eyebrow {
                     display: inline-flex;
                     align-items: center;
                     gap: 10px;
@@ -127,7 +132,7 @@ export const Hero = () => {
                     text-transform: uppercase;
                 }
 
-                .hero-premium-v3 .hero-eyebrow-dot {
+                .hero-premium-v4 .hero-eyebrow-dot {
                     width: 8px;
                     height: 8px;
                     flex-shrink: 0;
@@ -137,7 +142,7 @@ export const Hero = () => {
                     animation: availabilityPulse 2s ease-in-out infinite;
                 }
 
-                .hero-premium-v3 .hero-greeting {
+                .hero-premium-v4 .hero-greeting {
                     margin: 0 0 15px;
                     color: #d7e5f4;
                     font-size: clamp(27px, 2.8vw, 39px);
@@ -146,38 +151,37 @@ export const Hero = () => {
                     letter-spacing: -1.2px;
                 }
 
-                .hero-premium-v3 .hero-greeting strong {
+                .hero-premium-v4 .hero-greeting strong {
                     color: #f5bd43;
                     font-weight: 800;
                 }
 
-                .hero-premium-v3 .hero-main-title {
+                .hero-premium-v4 .hero-main-title {
                     max-width: 740px;
                     margin: 0;
                     color: var(--white);
-                    font-size: clamp(35px, 3.35vw, 49px);
+                    font-size: clamp(34px, 3.3vw, 47px);
                     font-weight: 800;
-                    line-height: 1.15;
-                    letter-spacing: -2px;
+                    line-height: 1.16;
+                    letter-spacing: -1.8px;
                 }
 
-                .hero-premium-v3 .hero-main-title span {
+                .hero-premium-v4 .hero-main-title span {
                     display: block;
                     color: var(--cyan);
                 }
 
-                .hero-premium-v3 .hero-summary {
+                .hero-premium-v4 .hero-summary {
                     max-width: 610px;
                     margin: 23px 0 0;
                     color: var(--muted);
                     font-size: 15px;
                     line-height: 1.9;
-                    letter-spacing: 0.08px;
                 }
 
                 /* EXPERIENCE */
 
-                .hero-premium-v3 .hero-proof {
+                .hero-premium-v4 .hero-proof {
                     display: flex;
                     align-items: center;
                     flex-wrap: wrap;
@@ -185,20 +189,20 @@ export const Hero = () => {
                     margin-top: 28px;
                 }
 
-                .hero-premium-v3 .hero-proof-item {
+                .hero-premium-v4 .hero-proof-item {
                     display: flex;
                     flex-direction: column;
                     gap: 5px;
                 }
 
-                .hero-premium-v3 .hero-proof-number {
+                .hero-premium-v4 .hero-proof-number {
                     color: #fff;
                     font-size: 20px;
                     font-weight: 800;
                     letter-spacing: -0.5px;
                 }
 
-                .hero-premium-v3 .hero-proof-label {
+                .hero-premium-v4 .hero-proof-label {
                     color: #a9bfd6;
                     font-size: 10px;
                     font-weight: 600;
@@ -206,7 +210,7 @@ export const Hero = () => {
                     text-transform: uppercase;
                 }
 
-                .hero-premium-v3 .hero-proof-divider {
+                .hero-premium-v4 .hero-proof-divider {
                     width: 1px;
                     height: 37px;
                     background: rgba(255,255,255,0.2);
@@ -214,13 +218,13 @@ export const Hero = () => {
 
                 /* RESUME BUTTON */
 
-                .hero-premium-v3 .hero-cta-row {
+                .hero-premium-v4 .hero-cta-row {
                     display: flex;
                     align-items: center;
                     margin-top: 34px;
                 }
 
-                .hero-premium-v3 .hero-resume-link {
+                .hero-premium-v4 .hero-resume-link {
                     display: inline-flex;
                     justify-content: center;
                     align-items: center;
@@ -230,105 +234,71 @@ export const Hero = () => {
                     padding: 0 24px;
                     border: 1px solid rgba(125, 224, 255, 0.65);
                     border-radius: 8px;
-                    background: linear-gradient(
-                        110deg,
-                        #12a8d7,
-                        #1689cf
-                    );
+                    background: linear-gradient(110deg, #12a8d7, #1689cf);
                     color: #fff;
                     font-size: 14px;
                     font-weight: 700;
                     text-decoration: none;
                     white-space: nowrap;
-                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
                     transition: all 0.3s ease;
                 }
 
-                .hero-premium-v3 .hero-resume-link:hover {
-                    background: linear-gradient(
-                        110deg,
-                        #24bce7,
-                        #209de0
-                    );
-                    box-shadow: 0 12px 32px rgba(28, 175, 226, 0.28);
+                .hero-premium-v4 .hero-resume-link:hover {
+                    background: linear-gradient(110deg, #24bce7, #209de0);
+                    box-shadow: 0 12px 32px rgba(28,175,226,0.28);
                 }
 
-                .hero-premium-v3 .hero-cta-arrow {
+                .hero-premium-v4 .hero-cta-arrow {
                     font-size: 19px;
                     transition: transform 0.3s ease;
                 }
 
-                .hero-premium-v3 .hero-resume-link:hover .hero-cta-arrow {
+                .hero-premium-v4 .hero-resume-link:hover .hero-cta-arrow {
                     transform: translateX(5px);
                 }
 
-                /* RIGHT VISUAL */
+                /* IMAGE - NO FRAME */
 
-                .hero-premium-v3 .hero-visual {
+                .hero-premium-v4 .hero-visual {
                     position: relative;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     width: 100%;
                     min-width: 0;
-                    padding: 13px;
-                    aspect-ratio: 1.12 / 1;
-                    border: 1px solid rgba(147, 211, 255, 0.19);
-                    border-radius: 25px;
-                    background: linear-gradient(
-                        145deg,
-                        rgba(255,255,255,0.075),
-                        rgba(255,255,255,0.015)
-                    );
-                    box-shadow:
-                        0 30px 80px rgba(0,0,0,0.19),
-                        inset 0 1px 0 rgba(255,255,255,0.08);
+                    aspect-ratio: 1.35 / 1;
+                    padding: 0;
+                    border: none;
+                    border-radius: 0;
+                    background: transparent;
+                    box-shadow: none;
                 }
 
-                .hero-premium-v3 .hero-visual-glow {
+                .hero-premium-v4 .hero-visual-glow {
                     position: absolute;
                     z-index: -1;
-                    width: 80%;
-                    height: 80%;
+                    width: 85%;
+                    height: 85%;
                     border-radius: 50%;
-                    background: rgba(42, 198, 236, 0.22);
-                    filter: blur(80px);
+                    background: rgba(38, 174, 255, 0.22);
+                    filter: blur(90px);
                     pointer-events: none;
                 }
 
-                .hero-premium-v3 .hero-visual img {
+                .hero-premium-v4 .hero-visual img {
                     position: relative;
                     z-index: 1;
                     display: block;
                     width: 100%;
                     height: 100%;
-                    max-height: 430px;
+                    max-height: 480px;
                     object-fit: contain;
+                    border: none;
                     border-radius: 16px;
-                    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.22));
+                    mix-blend-mode: lighten;
+                    filter: drop-shadow(0 25px 45px rgba(0,0,0,0.3));
                     animation: imageFloat 7s ease-in-out infinite;
-                }
-
-                .hero-premium-v3 .visual-corner {
-                    position: absolute;
-                    z-index: 2;
-                    width: 14px;
-                    height: 14px;
-                    border-color: rgba(83, 209, 243, 0.8);
-                    border-style: solid;
-                    pointer-events: none;
-                }
-
-                .hero-premium-v3 .visual-corner.top-left {
-                    top: 15px;
-                    left: 15px;
-                    border-width: 1px 0 0 1px;
-                }
-
-                .hero-premium-v3 .visual-corner.bottom-right {
-                    right: 15px;
-                    bottom: 15px;
-                    border-width: 0 1px 1px 0;
                 }
 
                 /* ANIMATIONS */
@@ -356,147 +326,150 @@ export const Hero = () => {
                 @keyframes availabilityPulse {
                     0%, 100% {
                         opacity: 1;
-                        box-shadow: 0 0 13px rgba(69, 214, 161, 0.8);
                     }
                     50% {
                         opacity: 0.55;
-                        box-shadow: 0 0 5px rgba(69, 214, 161, 0.4);
+                    }
+                }
+
+                /* WIDE DESKTOP */
+
+                @media (min-width: 1250px) {
+                    .hero-premium-v4 .hero-main-title span {
+                        white-space: nowrap;
                     }
                 }
 
                 /* TABLET */
 
                 @media (max-width: 1050px) {
-                    .hero-premium-v3 {
-                        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-                        gap: 28px;
-                        padding: 65px 5%;
+                    .hero-premium-v4 {
+                        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+                        gap: 25px;
                         min-height: 600px;
+                        padding: 65px 4%;
                     }
 
-                    .hero-premium-v3 .hero-main-title {
-                        font-size: clamp(34px, 3.6vw, 43px);
+                    .hero-premium-v4 .hero-main-title {
+                        font-size: clamp(32px, 3.5vw, 41px);
                     }
 
-                    .hero-premium-v3 .hero-proof {
-                        gap: 15px;
-                    }
-
-                    .hero-premium-v3 .hero-visual {
-                        border-radius: 21px;
+                    .hero-premium-v4 .hero-proof {
+                        gap: 14px;
                     }
                 }
 
                 /* MOBILE */
 
                 @media (max-width: 760px) {
-                    .hero-premium-v3 {
+                    .hero-premium-v4 {
                         grid-template-columns: minmax(0, 1fr);
-                        gap: 38px;
+                        gap: 30px;
                         min-height: auto;
-                        padding: 58px 7% 52px;
+                        padding: 55px 6% 45px;
                         text-align: center;
                     }
 
-                    .hero-premium-v3 .hero-copy {
+                    .hero-premium-v4 .hero-copy {
                         margin: 0 auto;
                     }
 
-                    .hero-premium-v3 .hero-eyebrow {
+                    .hero-premium-v4 .hero-eyebrow {
                         margin-bottom: 22px;
                         font-size: 10px;
                         letter-spacing: 0.65px;
                     }
 
-                    .hero-premium-v3 .hero-greeting {
+                    .hero-premium-v4 .hero-greeting {
                         font-size: clamp(27px, 6vw, 36px);
                     }
 
-                    .hero-premium-v3 .hero-main-title {
-                        font-size: clamp(33px, 7vw, 46px);
-                        letter-spacing: -1.5px;
+                    .hero-premium-v4 .hero-main-title {
+                        font-size: clamp(32px, 6.5vw, 44px);
+                        letter-spacing: -1.4px;
                     }
 
-                    .hero-premium-v3 .hero-summary {
+                    .hero-premium-v4 .hero-main-title span {
+                        white-space: normal;
+                    }
+
+                    .hero-premium-v4 .hero-summary {
                         margin: 20px auto 0;
                         font-size: 15px;
                     }
 
-                    .hero-premium-v3 .hero-proof {
+                    .hero-premium-v4 .hero-proof {
                         justify-content: center;
-                        gap: 15px;
+                        gap: 14px;
                     }
 
-                    .hero-premium-v3 .hero-cta-row {
+                    .hero-premium-v4 .hero-cta-row {
                         justify-content: center;
                         margin-top: 28px;
                     }
 
-                    .hero-premium-v3 .hero-visual {
-                        width: min(100%, 500px);
+                    .hero-premium-v4 .hero-visual {
+                        width: min(100%, 520px);
                         margin: 0 auto;
-                        aspect-ratio: 1.12 / 1;
+                        aspect-ratio: 1.35 / 1;
+                    }
+
+                    .hero-premium-v4 .hero-visual img {
+                        max-height: 400px;
                     }
                 }
 
                 @media (max-width: 430px) {
-                    .hero-premium-v3 {
-                        padding: 45px 6% 40px;
+                    .hero-premium-v4 {
+                        padding: 45px 5% 38px;
                     }
 
-                    .hero-premium-v3 .hero-eyebrow {
+                    .hero-premium-v4 .hero-eyebrow {
                         padding: 9px 11px;
                         font-size: 9px;
                     }
 
-                    .hero-premium-v3 .hero-main-title {
-                        font-size: 32px;
-                        letter-spacing: -1.2px;
+                    .hero-premium-v4 .hero-main-title {
+                        font-size: 31px;
+                        letter-spacing: -1.1px;
                     }
 
-                    .hero-premium-v3 .hero-summary {
+                    .hero-premium-v4 .hero-summary {
                         font-size: 14px;
                         line-height: 1.8;
                     }
 
-                    .hero-premium-v3 .hero-proof {
+                    .hero-premium-v4 .hero-proof {
                         gap: 10px;
                     }
 
-                    .hero-premium-v3 .hero-proof-number {
+                    .hero-premium-v4 .hero-proof-number {
                         font-size: 16px;
                     }
 
-                    .hero-premium-v3 .hero-proof-label {
+                    .hero-premium-v4 .hero-proof-label {
                         font-size: 8px;
                         letter-spacing: 0.4px;
                     }
 
-                    .hero-premium-v3 .hero-proof-divider {
+                    .hero-premium-v4 .hero-proof-divider {
                         height: 29px;
                     }
 
-                    .hero-premium-v3 .hero-visual {
-                        padding: 9px;
-                        border-radius: 17px;
-                    }
-
-                    .hero-premium-v3 .hero-resume-link {
+                    .hero-premium-v4 .hero-resume-link {
                         min-height: 51px;
                     }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .hero-premium-v3 *,
-                    .hero-premium-v3 *::before,
-                    .hero-premium-v3 *::after {
+                    .hero-premium-v4 *,
+                    .hero-premium-v4 *::before,
+                    .hero-premium-v4 *::after {
                         animation: none !important;
                         transition: none !important;
                     }
                 }
             `}</style>
-
-            {/* LEFT CONTENT */}
 
             <motion.div
                 className="hero-copy"
@@ -504,43 +477,28 @@ export const Hero = () => {
                 initial="hidden"
                 animate="visible"
             >
-                <motion.div
-                    className="hero-eyebrow"
-                    variants={reveal}
-                >
+                <motion.div className="hero-eyebrow" variants={reveal}>
                     <span className="hero-eyebrow-dot" />
                     OPEN TO REMOTE &amp; CONTRACT OPPORTUNITIES
                 </motion.div>
 
-                <motion.h1
-                    className="hero-greeting"
-                    variants={reveal}
-                >
+                <motion.h1 className="hero-greeting" variants={reveal}>
                     Hello, I'm <strong>Fereja Wale</strong>
                 </motion.h1>
 
-                <motion.h2
-                    className="hero-main-title"
-                    variants={reveal}
-                >
+                <motion.h2 className="hero-main-title" variants={reveal}>
                     DevOps, Systems &
                     <span>Full-Stack Software Engineer</span>
                 </motion.h2>
 
-                <motion.p
-                    className="hero-summary"
-                    variants={reveal}
-                >
+                <motion.p className="hero-summary" variants={reveal}>
                     I build scalable software applications and reliable IT
                     infrastructure, combining software engineering, systems
                     administration, and automation to solve real-world
                     technical challenges.
                 </motion.p>
 
-                <motion.div
-                    className="hero-proof"
-                    variants={reveal}
-                >
+                <motion.div className="hero-proof" variants={reveal}>
                     <div className="hero-proof-item">
                         <span className="hero-proof-number">7+</span>
                         <span className="hero-proof-label">
@@ -567,10 +525,7 @@ export const Hero = () => {
                     </div>
                 </motion.div>
 
-                <motion.div
-                    className="hero-cta-row"
-                    variants={reveal}
-                >
+                <motion.div className="hero-cta-row" variants={reveal}>
                     <motion.a
                         className="hero-resume-link"
                         href={Resume}
@@ -584,8 +539,6 @@ export const Hero = () => {
                 </motion.div>
             </motion.div>
 
-            {/* RIGHT ENGINEERING VISUAL */}
-
             <motion.div
                 className="hero-visual"
                 initial={{ opacity: 0, scale: 0.95, x: 25 }}
@@ -597,9 +550,6 @@ export const Hero = () => {
                 }}
             >
                 <div className="hero-visual-glow" />
-
-                <span className="visual-corner top-left" />
-                <span className="visual-corner bottom-right" />
 
                 <img
                     src={hero5}
