@@ -1,3 +1,4 @@
+
 import React from "react";
 import hero5 from "../images/hero-5.png";
 import { motion } from "framer-motion";
@@ -8,7 +9,7 @@ export const Hero = ({ setResumeModal }) => {
     setResumeModal(true);
   };
 
-  // content variants leftside
+  // Content animation - left side
   const contentVariants = {
     hidden: {
       opacity: 0,
@@ -16,13 +17,13 @@ export const Hero = ({ setResumeModal }) => {
     visible: {
       opacity: 1,
       transition: {
-        delay: 1,
+        delay: 0.5,
         duration: 1,
       },
     },
   };
 
-  // img variants rightside
+  // Image animation - right side
   const imgVariants = {
     hidden: {
       x: "100vw",
@@ -30,7 +31,7 @@ export const Hero = ({ setResumeModal }) => {
     visible: {
       x: 0,
       transition: {
-        delay: 1,
+        delay: 0.5,
         type: "spring",
         stiffness: 60,
       },
@@ -48,27 +49,35 @@ export const Hero = ({ setResumeModal }) => {
         <h3 className="hero-heading">
           Hello, I'm <span className="name">Fereja Wale</span>
         </h3>
-        <h3 className="hero-heading">DevOps, Systems & Full-Stack Software Engineer</h3>
+
+        <h3 className="hero-heading">
+          DevOps, Systems & Full-Stack Software Engineer
+        </h3>
+
         <p
           style={{
             color: "#cbd5e1",
             fontSize: "1.05rem",
-            lineHeight: "1.6",
-            maxWidth: "540px",
+            lineHeight: "1.7",
+            maxWidth: "560px",
             margin: "12px 0 24px 0",
             fontWeight: 400,
           }}
         >
-          Building scalable web apps, APIs, and AI integrations with React, TypeScript,
-          Node.js &amp; Python. Available immediately for remote &amp; contract roles.
+          Software Engineer with 6+ years of experience building scalable
+          web applications, managing Windows/Linux server infrastructure,
+          optimizing SQL databases, and delivering reliable software
+          solutions. Experienced in React, TypeScript, Node.js, Python,
+          API integrations, and application deployment. Available for
+          remote, contract, and international opportunities.
         </p>
-        <a href={Resume} download>
-          <button className="view-resume-btn">Get My Resume</button>
+
+        <a href={Resume} download="Fereja_Wale_Nega_Resume.pdf">
+          <button className="view-resume-btn">
+            Get My Resume
+          </button>
         </a>
-        {/* <button className="view-resume-btn" onClick={handleResumeModal}>
-          Get My
-          Resume
-        </button> */}
+
       </motion.div>
 
       <motion.div
@@ -77,7 +86,7 @@ export const Hero = ({ setResumeModal }) => {
         initial="hidden"
         animate="visible"
       >
-        <img src={hero5} alt="hero-5" />
+        <img src={hero5} alt="Fereja Wale - Software Engineer" />
       </motion.div>
     </div>
   );
