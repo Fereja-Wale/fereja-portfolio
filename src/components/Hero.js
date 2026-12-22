@@ -4,487 +4,577 @@ import { motion } from "framer-motion";
 import hero5 from "../images/hero-5.png";
 import Resume from "../images/resume.pdf";
 
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.16,
-            delayChildren: 0.2,
-        },
-    },
-};
-
-const textVariants = {
-    hidden: {
-        opacity: 0,
-        y: 25,
-    },
+const reveal = {
+    hidden: { opacity: 0, y: 24 },
     visible: {
         opacity: 1,
         y: 0,
+        transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+    },
+};
+
+const contentContainer = {
+    hidden: {},
+    visible: {
         transition: {
-            duration: 0.7,
-            ease: "easeOut",
+            staggerChildren: 0.14,
+            delayChildren: 0.15,
         },
     },
 };
 
 export const Hero = () => {
     return (
-        <section className="hero-box hero-premium">
+        <section className="hero-premium-v2">
 
             <style>{`
-                .hero-premium {
+                .hero-premium-v2 {
+                    --hero-cyan: #38c5ed;
+                    --hero-white: #f8fafc;
+                    --hero-muted: #b8c9dc;
+
                     position: relative;
                     isolation: isolate;
                     display: grid;
-                    grid-template-columns: 1.08fr 0.92fr;
+                    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
                     align-items: center;
-                    gap: 35px;
+                    gap: 50px;
                     width: 100%;
-                    min-height: 620px;
+                    min-height: 650px;
                     box-sizing: border-box;
-                    padding: 75px max(7%, calc((100% - 1250px) / 2));
+                    padding: 80px max(7%, calc((100% - 1320px) / 2));
                     overflow: hidden;
+
                     background:
                         radial-gradient(
-                            ellipse at 82% 48%,
-                            rgba(29, 174, 222, 0.13),
+                            ellipse at 78% 46%,
+                            rgba(32, 130, 218, 0.24),
+                            transparent 38%
+                        ),
+                        radial-gradient(
+                            ellipse at 5% 100%,
+                            rgba(17, 91, 156, 0.17),
                             transparent 38%
                         ),
                         linear-gradient(
-                            110deg,
-                            #031a3b 0%,
-                            #123d7c 55%,
-                            #2059ad 100%
+                            115deg,
+                            #03142f 0%,
+                            #092a59 50%,
+                            #174d98 100%
                         );
                 }
 
-                /* Subtle background lighting */
+                /* Background atmosphere */
 
-                .hero-premium::before {
+                .hero-premium-v2::before {
                     content: "";
                     position: absolute;
-                    width: 480px;
-                    height: 480px;
-                    top: 5%;
-                    right: 5%;
-                    border-radius: 50%;
-                    background: rgba(29, 174, 222, 0.09);
-                    filter: blur(100px);
                     z-index: -1;
+                    width: 550px;
+                    height: 550px;
+                    right: 7%;
+                    top: 5%;
+                    border-radius: 50%;
+                    background: rgba(33, 175, 225, 0.10);
+                    filter: blur(110px);
                     pointer-events: none;
+                    animation: premiumGlow 9s ease-in-out infinite alternate;
                 }
 
-                .hero-premium::after {
+                .hero-premium-v2::after {
                     content: "";
                     position: absolute;
                     inset: 0;
-                    background-image: radial-gradient(
-                        rgba(255,255,255,0.12) 0.7px,
-                        transparent 0.7px
-                    );
-                    background-size: 32px 32px;
-                    opacity: 0.16;
                     z-index: -1;
+                    opacity: 0.12;
                     pointer-events: none;
+                    background-image: radial-gradient(
+                        rgba(255,255,255,0.35) 0.6px,
+                        transparent 0.6px
+                    );
+                    background-size: 34px 34px;
+                    mask-image: linear-gradient(
+                        to bottom,
+                        black,
+                        transparent 95%
+                    );
                 }
 
                 /* Left content */
 
-                .hero-premium .content {
+                .hero-premium-v2 .hero-copy {
                     position: relative;
                     z-index: 2;
                     width: 100%;
-                    max-width: 650px;
+                    max-width: 690px;
+                    min-width: 0;
                 }
 
-                .hero-availability {
+                .hero-premium-v2 .hero-eyebrow {
                     display: inline-flex;
                     align-items: center;
-                    gap: 10px;
-                    padding: 9px 15px;
-                    margin-bottom: 25px;
-                    border: 1px solid rgba(56, 189, 248, 0.28);
-                    border-radius: 30px;
-                    background: rgba(8, 30, 60, 0.45);
-                    color: #c9e9f7;
-                    font-size: 12px;
-                    font-weight: 500;
-                    letter-spacing: 0.7px;
+                    gap: 11px;
+                    margin-bottom: 29px;
+                    padding: 10px 16px;
+                    border: 1px solid rgba(125, 211, 252, 0.23);
+                    border-radius: 40px;
+                    background: rgba(4, 24, 53, 0.45);
+                    color: #d5eafa;
+                    font-size: 11px;
+                    font-weight: 600;
+                    letter-spacing: 1.25px;
+                    text-transform: uppercase;
                 }
 
-                .hero-availability-dot {
+                .hero-premium-v2 .hero-eyebrow-dot {
                     width: 8px;
                     height: 8px;
+                    flex-shrink: 0;
                     border-radius: 50%;
-                    background: #35d69a;
-                    box-shadow: 0 0 12px rgba(53, 214, 154, 0.8);
-                    animation: heroPulse 2s ease-in-out infinite;
+                    background: #45d6a1;
+                    box-shadow: 0 0 13px rgba(69, 214, 161, 0.8);
                 }
 
-                .hero-premium .hero-heading {
-                    color: #f8fafc;
-                    font-size: clamp(24px, 3vw, 37px);
-                    font-weight: 600;
+                .hero-premium-v2 .hero-greeting {
+                    margin: 0 0 17px;
+                    color: #d7e5f4;
+                    font-size: clamp(27px, 3vw, 39px);
+                    font-weight: 400;
                     line-height: 1.25;
-                    letter-spacing: -1px;
-                    margin: 0 0 13px;
+                    letter-spacing: -1.1px;
                 }
 
-                .hero-premium .hero-heading:first-of-type {
-                    font-size: clamp(29px, 3.5vw, 43px);
-                    font-weight: 500;
-                }
-
-                .hero-premium .name {
-                    color: #fbbf24;
+                .hero-premium-v2 .hero-greeting strong {
+                    color: #f5bd43;
                     font-weight: 700;
                 }
 
-                .hero-description {
-                    max-width: 560px;
-                    margin: 22px 0 30px;
-                    color: #cbd5e1;
-                    font-size: 16px;
-                    line-height: 1.85;
-                    font-weight: 400;
+                .hero-premium-v2 .hero-main-title {
+                    max-width: 700px;
+                    margin: 0;
+                    color: var(--hero-white);
+                    font-size: clamp(37px, 4.2vw, 57px);
+                    font-weight: 700;
+                    line-height: 1.13;
+                    letter-spacing: -2.1px;
                 }
 
-                .hero-actions {
+                .hero-premium-v2 .hero-main-title span {
+                    display: block;
+                    color: var(--hero-cyan);
+                }
+
+                .hero-premium-v2 .hero-summary {
+                    max-width: 570px;
+                    margin: 26px 0 0;
+                    color: var(--hero-muted);
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.9;
+                    letter-spacing: 0.1px;
+                }
+
+                /* Experience detail */
+
+                .hero-premium-v2 .hero-proof {
                     display: flex;
                     align-items: center;
-                    gap: 18px;
                     flex-wrap: wrap;
+                    gap: 23px;
+                    margin-top: 29px;
                 }
 
-                .hero-premium .view-resume-btn {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 12px;
-                    min-height: 52px;
-                    padding: 0 27px;
-                    border: 1px solid #38bdf8;
-                    border-radius: 6px;
-                    background: #19a9d5;
+                .hero-premium-v2 .hero-proof-item {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .hero-premium-v2 .hero-proof-number {
                     color: #fff;
-                    font-size: 15px;
-                    font-weight: 600;
+                    font-size: 21px;
+                    font-weight: 700;
+                    letter-spacing: -0.5px;
+                }
+
+                .hero-premium-v2 .hero-proof-label {
+                    color: #a9bfd6;
+                    font-size: 11px;
+                    font-weight: 500;
+                    letter-spacing: 0.65px;
+                    text-transform: uppercase;
+                }
+
+                .hero-premium-v2 .hero-proof-divider {
+                    width: 1px;
+                    height: 37px;
+                    background: rgba(255,255,255,0.2);
+                }
+
+                /* CTA */
+
+                .hero-premium-v2 .hero-cta-row {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 16px;
+                    margin-top: 34px;
+                }
+
+                .hero-premium-v2 .hero-resume-link {
+                    display: inline-flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 15px;
+                    min-width: 195px;
+                    min-height: 54px;
+                    box-sizing: border-box;
+                    padding: 0 24px;
+                    border: 1px solid rgba(100, 220, 255, 0.8);
+                    border-radius: 6px;
+                    background: linear-gradient(
+                        110deg,
+                        #16a8d4,
+                        #2089cf
+                    );
+                    color: #fff;
+                    font-size: 14px;
+                    font-weight: 700;
                     text-decoration: none;
-                    cursor: pointer;
-                    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
-                    transition: background 0.25s ease,
-                                box-shadow 0.25s ease;
+                    white-space: nowrap;
+                    box-shadow: 0 9px 30px rgba(0, 0, 0, 0.19);
+                    transition: box-shadow 0.3s ease,
+                                background 0.3s ease;
                 }
 
-                .hero-premium .view-resume-btn:hover {
-                    background: #078fbd;
-                    box-shadow: 0 10px 30px rgba(29, 174, 222, 0.3);
+                .hero-premium-v2 .hero-resume-link:hover {
+                    background: linear-gradient(
+                        110deg,
+                        #20bce7,
+                        #249be0
+                    );
+                    box-shadow: 0 12px 32px rgba(28, 175, 226, 0.25);
                 }
 
-                .hero-resume-arrow {
+                .hero-premium-v2 .hero-cta-arrow {
                     font-size: 19px;
                     line-height: 1;
-                    transition: transform 0.25s ease;
+                    transition: transform 0.3s ease;
                 }
 
-                .hero-premium .view-resume-btn:hover .hero-resume-arrow {
-                    transform: translateX(4px);
+                .hero-premium-v2 .hero-resume-link:hover .hero-cta-arrow {
+                    transform: translateX(5px);
                 }
 
-                /* Right illustration */
+                /* Right visual panel */
 
-                .hero-premium .hero-img {
+                .hero-premium-v2 .hero-visual {
                     position: relative;
                     display: flex;
                     justify-content: center;
                     align-items: center;
                     width: 100%;
                     min-width: 0;
-                    z-index: 1;
+                    aspect-ratio: 1 / 0.95;
+                    border: 1px solid rgba(158, 218, 255, 0.18);
+                    border-radius: 30px;
+                    background: linear-gradient(
+                        145deg,
+                        rgba(255,255,255,0.09),
+                        rgba(255,255,255,0.025)
+                    );
+                    box-shadow:
+                        0 30px 80px rgba(0, 0, 0, 0.16),
+                        inset 0 1px 0 rgba(255,255,255,0.1);
+                    backdrop-filter: blur(12px);
                 }
 
-                .hero-premium .hero-img img {
+                .hero-premium-v2 .hero-visual::before {
+                    content: "";
+                    position: absolute;
+                    inset: 15px;
+                    border: 1px solid rgba(255,255,255,0.055);
+                    border-radius: 22px;
+                    pointer-events: none;
+                }
+
+                .hero-premium-v2 .hero-visual-glow {
+                    position: absolute;
+                    width: 70%;
+                    aspect-ratio: 1;
+                    border-radius: 50%;
+                    background: rgba(42, 198, 236, 0.16);
+                    filter: blur(75px);
+                }
+
+                .hero-premium-v2 .hero-visual img {
                     position: relative;
-                    z-index: 2;
+                    z-index: 1;
                     display: block;
-                    width: 100%;
+                    width: 88%;
                     max-width: 490px;
                     height: auto;
                     object-fit: contain;
-                    filter: drop-shadow(0 25px 35px rgba(0,0,0,0.18));
-                    animation: heroImageFloat 5s ease-in-out infinite;
+                    filter: drop-shadow(0 25px 30px rgba(0,0,0,0.18));
+                    animation: premiumFloat 6s ease-in-out infinite;
                 }
 
-                .hero-image-glow {
+                .hero-premium-v2 .visual-corner {
                     position: absolute;
-                    width: 65%;
-                    aspect-ratio: 1;
-                    border-radius: 50%;
-                    background: rgba(45, 212, 240, 0.13);
-                    filter: blur(65px);
+                    width: 12px;
+                    height: 12px;
+                    border-color: rgba(83, 209, 243, 0.8);
+                    border-style: solid;
+                    z-index: 2;
                 }
 
-                /* Floating technology labels */
-
-                .hero-tech-label {
-                    position: absolute;
-                    z-index: 3;
-                    padding: 9px 14px;
-                    border: 1px solid rgba(125, 211, 252, 0.3);
-                    border-radius: 8px;
-                    background: rgba(4, 26, 58, 0.8);
-                    color: #d8f5ff;
-                    font-size: 12px;
-                    font-weight: 600;
-                    letter-spacing: 0.5px;
-                    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-                    backdrop-filter: blur(10px);
-                    animation: heroLabelFloat 4s ease-in-out infinite;
+                .hero-premium-v2 .visual-corner.top-left {
+                    top: 18px;
+                    left: 18px;
+                    border-width: 1px 0 0 1px;
                 }
 
-                .hero-tech-one {
-                    top: 15%;
-                    left: 2%;
+                .hero-premium-v2 .visual-corner.bottom-right {
+                    right: 18px;
+                    bottom: 18px;
+                    border-width: 0 1px 1px 0;
                 }
 
-                .hero-tech-two {
-                    top: 30%;
-                    right: 0;
-                    animation-delay: 1s;
-                }
-
-                .hero-tech-three {
-                    bottom: 13%;
-                    left: 7%;
-                    animation-delay: 2s;
-                }
-
-                @keyframes heroImageFloat {
+                @keyframes premiumFloat {
                     0%, 100% {
                         transform: translateY(0);
                     }
                     50% {
-                        transform: translateY(-12px);
+                        transform: translateY(-11px);
                     }
                 }
 
-                @keyframes heroLabelFloat {
-                    0%, 100% {
-                        transform: translateY(0);
+                @keyframes premiumGlow {
+                    from {
+                        opacity: 0.55;
+                        transform: scale(0.94);
                     }
-                    50% {
-                        transform: translateY(-9px);
-                    }
-                }
-
-                @keyframes heroPulse {
-                    0%, 100% {
+                    to {
                         opacity: 1;
-                        box-shadow: 0 0 12px rgba(53, 214, 154, 0.8);
-                    }
-                    50% {
-                        opacity: 0.5;
-                        box-shadow: 0 0 4px rgba(53, 214, 154, 0.4);
+                        transform: scale(1.08);
                     }
                 }
 
-                /* Tablet */
+                /* Medium screens */
 
-                @media (max-width: 900px) {
-                    .hero-premium {
-                        grid-template-columns: 1fr 0.8fr;
-                        gap: 15px;
+                @media (max-width: 1050px) {
+                    .hero-premium-v2 {
+                        gap: 30px;
                         padding: 65px 5%;
-                        min-height: 550px;
+                        min-height: 590px;
                     }
 
-                    .hero-premium .hero-img img {
-                        max-width: 380px;
+                    .hero-premium-v2 .hero-main-title {
+                        font-size: clamp(35px, 4.3vw, 47px);
                     }
 
-                    .hero-tech-label {
-                        font-size: 10px;
-                        padding: 7px 10px;
+                    .hero-premium-v2 .hero-visual {
+                        border-radius: 23px;
                     }
 
-                    .hero-description {
-                        font-size: 15px;
+                    .hero-premium-v2 .hero-visual img {
+                        width: 92%;
                     }
                 }
 
-                /* Mobile */
+                /* Mobile and tablet */
 
-                @media (max-width: 650px) {
-                    .hero-premium {
+                @media (max-width: 760px) {
+                    .hero-premium-v2 {
                         grid-template-columns: 1fr;
-                        gap: 25px;
-                        padding: 65px 7% 50px;
+                        gap: 38px;
+                        min-height: auto;
+                        padding: 60px 7% 55px;
                         text-align: center;
                     }
 
-                    .hero-premium .content {
+                    .hero-premium-v2 .hero-copy {
                         margin: 0 auto;
                     }
 
-                    .hero-availability {
-                        margin-bottom: 20px;
-                        font-size: 11px;
+                    .hero-premium-v2 .hero-eyebrow {
+                        margin-bottom: 22px;
+                        font-size: 10px;
                     }
 
-                    .hero-premium .hero-heading,
-                    .hero-premium .hero-heading:first-of-type {
-                        font-size: clamp(25px, 7vw, 34px);
-                        line-height: 1.3;
+                    .hero-premium-v2 .hero-greeting {
+                        font-size: clamp(27px, 6vw, 36px);
                     }
 
-                    .hero-description {
-                        margin: 18px auto 25px;
+                    .hero-premium-v2 .hero-main-title {
+                        font-size: clamp(35px, 7.5vw, 49px);
+                        letter-spacing: -1.4px;
+                    }
+
+                    .hero-premium-v2 .hero-summary {
+                        margin: 21px auto 0;
+                        font-size: 15px;
+                    }
+
+                    .hero-premium-v2 .hero-proof {
+                        justify-content: center;
+                        gap: 17px;
+                    }
+
+                    .hero-premium-v2 .hero-cta-row {
+                        justify-content: center;
+                        margin-top: 29px;
+                    }
+
+                    .hero-premium-v2 .hero-visual {
+                        width: min(100%, 430px);
+                        margin: 0 auto;
+                    }
+                }
+
+                @media (max-width: 430px) {
+                    .hero-premium-v2 {
+                        padding: 48px 6% 42px;
+                    }
+
+                    .hero-premium-v2 .hero-main-title {
+                        font-size: 34px;
+                    }
+
+                    .hero-premium-v2 .hero-summary {
                         font-size: 14px;
                         line-height: 1.8;
                     }
 
-                    .hero-actions {
-                        justify-content: center;
+                    .hero-premium-v2 .hero-proof {
+                        gap: 12px;
                     }
 
-                    .hero-premium .hero-img {
-                        max-width: 400px;
-                        margin: 0 auto;
+                    .hero-premium-v2 .hero-proof-number {
+                        font-size: 18px;
                     }
 
-                    .hero-premium .hero-img img {
-                        max-width: 330px;
-                    }
-
-                    .hero-tech-one {
-                        left: 0;
-                    }
-
-                    .hero-tech-two {
-                        right: 0;
-                    }
-                }
-
-                @media (max-width: 380px) {
-                    .hero-premium {
-                        padding: 50px 5% 40px;
-                    }
-
-                    .hero-premium .hero-img img {
-                        max-width: 270px;
-                    }
-
-                    .hero-tech-label {
+                    .hero-premium-v2 .hero-proof-label {
                         font-size: 9px;
-                        padding: 6px 8px;
+                    }
+
+                    .hero-premium-v2 .hero-proof-divider {
+                        height: 30px;
+                    }
+
+                    .hero-premium-v2 .hero-visual {
+                        border-radius: 18px;
                     }
                 }
-
-                /* Accessibility */
 
                 @media (prefers-reduced-motion: reduce) {
-                    .hero-premium *,
-                    .hero-premium *::before,
-                    .hero-premium *::after {
+                    .hero-premium-v2 *,
+                    .hero-premium-v2 *::before,
+                    .hero-premium-v2 *::after {
                         animation: none !important;
                         transition: none !important;
                     }
                 }
             `}</style>
 
-            {/* Hero content */}
+            {/* Left side */}
 
             <motion.div
-                className="content"
-                variants={containerVariants}
+                className="hero-copy"
+                variants={contentContainer}
                 initial="hidden"
                 animate="visible"
             >
-
                 <motion.div
-                    className="hero-availability"
-                    variants={textVariants}
+                    className="hero-eyebrow"
+                    variants={reveal}
                 >
-                    <span className="hero-availability-dot" />
-                    OPEN TO REMOTE & CONTRACT OPPORTUNITIES
+                    <span className="hero-eyebrow-dot" />
+                    7 YEARS OF PROFESSIONAL EXPERIENCE
                 </motion.div>
 
                 <motion.h1
-                    className="hero-heading"
-                    variants={textVariants}
+                    className="hero-greeting"
+                    variants={reveal}
                 >
-                    Hello, I'm{" "}
-                    <span className="name">Fereja Wale</span>
+                    Hello, I'm <strong>Fereja Wale</strong>
                 </motion.h1>
 
                 <motion.h2
-                    className="hero-heading"
-                    variants={textVariants}
+                    className="hero-main-title"
+                    variants={reveal}
                 >
-                    DevOps, Systems & Full-Stack Software Engineer
+                    Building Software.
+                    <span>Engineering Systems.</span>
                 </motion.h2>
 
                 <motion.p
-                    className="hero-description"
-                    variants={textVariants}
+                    className="hero-summary"
+                    variants={reveal}
                 >
-                    I build scalable software applications and reliable IT
-                    infrastructure, combining software engineering, systems
-                    administration, and automation to solve real-world
-                    technical challenges.
+                    I combine full-stack software development, systems
+                    administration, and infrastructure expertise to build
+                    dependable applications and solve complex technical
+                    challenges.
                 </motion.p>
 
                 <motion.div
-                    className="hero-actions"
-                    variants={textVariants}
+                    className="hero-proof"
+                    variants={reveal}
+                >
+                    <div className="hero-proof-item">
+                        <span className="hero-proof-number">7+</span>
+                        <span className="hero-proof-label">Years experience</span>
+                    </div>
+
+                    <span className="hero-proof-divider" />
+
+                    <div className="hero-proof-item">
+                        <span className="hero-proof-number">Full-Stack</span>
+                        <span className="hero-proof-label">Development</span>
+                    </div>
+
+                    <span className="hero-proof-divider" />
+
+                    <div className="hero-proof-item">
+                        <span className="hero-proof-number">IT &amp; DevOps</span>
+                        <span className="hero-proof-label">Infrastructure</span>
+                    </div>
+                </motion.div>
+
+                <motion.div
+                    className="hero-cta-row"
+                    variants={reveal}
                 >
                     <motion.a
-                        className="view-resume-btn"
+                        className="hero-resume-link"
                         href={Resume}
                         download="Fereja_Wale_Nega_Resume.pdf"
-                        whileHover={{ y: -3, scale: 1.03 }}
+                        whileHover={{ y: -3, scale: 1.025 }}
                         whileTap={{ scale: 0.97 }}
                     >
                         Get My Resume
-                        <span className="hero-resume-arrow">→</span>
+                        <span className="hero-cta-arrow">→</span>
                     </motion.a>
                 </motion.div>
-
             </motion.div>
 
-            {/* Hero illustration */}
+            {/* Right side */}
 
             <motion.div
-                className="hero-img"
-                initial={{
-                    opacity: 0,
-                    x: 70,
-                }}
-                animate={{
-                    opacity: 1,
-                    x: 0,
-                }}
+                className="hero-visual"
+                initial={{ opacity: 0, scale: 0.94, x: 35 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{
-                    duration: 1,
-                    delay: 0.4,
-                    ease: "easeOut",
+                    duration: 0.9,
+                    delay: 0.35,
+                    ease: [0.22, 1, 0.36, 1],
                 }}
             >
-                <div className="hero-image-glow" />
+                <div className="hero-visual-glow" />
 
-                <span className="hero-tech-label hero-tech-one">
-                    SOFTWARE
-                </span>
-
-                <span className="hero-tech-label hero-tech-two">
-                    SYSTEMS
-                </span>
-
-                <span className="hero-tech-label hero-tech-three">
-                    AUTOMATION
-                </span>
+                <span className="visual-corner top-left" />
+                <span className="visual-corner bottom-right" />
 
                 <img
                     src={hero5}
