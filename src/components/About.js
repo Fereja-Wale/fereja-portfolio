@@ -1,13 +1,16 @@
 
 import React from 'react';
 
+// React icons kit
 import { Icon } from 'react-icons-kit';
 import { ic_speed } from 'react-icons-kit/md/ic_speed';
 import { ic_devices_other } from 'react-icons-kit/md/ic_devices_other';
 import { ic_emoji_objects_outline } from 'react-icons-kit/md/ic_emoji_objects_outline';
 
+// Framer Motion
 import { motion } from 'framer-motion';
 
+// Engineering principles
 const principles = [
     {
         title: 'Performance & Reliability',
@@ -34,29 +37,38 @@ const principles = [
 
 export const About = () => {
     return (
-        <section className="section-box">
+        <section className="section-box about-section">
 
-            <h3 className="section-heading">About Me</h3>
+            {/* Section heading */}
+            <h3 className="section-heading">
+                About Me
+            </h3>
 
             <h2 className="tagline">
                 Software, Systems &amp;
                 <span className="color"> Infrastructure</span>
             </h2>
 
-            <p className="info">
-                With 7 years of professional experience across software
-                development, systems administration, and database
-                management, I build dependable applications, manage IT
-                infrastructure, and solve complex technical challenges.
+            {/* About description */}
+            <div className="about-description">
 
-                <br /><br />
+                <p>
+                    With 7 years of professional experience across software
+                    development, systems administration, and database
+                    management, I build dependable applications, manage IT
+                    infrastructure, and solve complex technical challenges.
+                </p>
 
-                I hold a BSc in Software Engineering and a Microsoft
-                MCSA: Windows Server certification, combining software
-                engineering knowledge with practical infrastructure
-                expertise.
-            </p>
+                <p>
+                    I hold a BSc in Software Engineering and a Microsoft
+                    MCSA: Windows Server certification, combining software
+                    engineering knowledge with practical infrastructure
+                    expertise.
+                </p>
 
+            </div>
+
+            {/* Professional profiles */}
             <div className="contact-btns-group">
 
                 <motion.a
@@ -83,6 +95,7 @@ export const About = () => {
 
             </div>
 
+            {/* Core engineering principles */}
             <div className="core-programming-section">
 
                 <h2 className="core-programming-heading">
@@ -92,20 +105,39 @@ export const About = () => {
                 <div className="principles-cards-box">
 
                     {principles.map((item, index) => (
+
                         <motion.div
                             className={item.className}
                             key={item.title}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+                            viewport={{
+                                once: true,
+                                amount: 0.2,
+                            }}
                             transition={{
                                 duration: 0.5,
                                 delay: index * 0.12,
                             }}
-                            whileHover={{ y: -6 }}
+                            whileHover={{
+                                y: -6,
+                                transition: {
+                                    duration: 0.2,
+                                },
+                            }}
                         >
+
                             <span className="card-icon">
-                                <Icon icon={item.icon} size={68} />
+                                <Icon
+                                    icon={item.icon}
+                                    size={68}
+                                />
                             </span>
 
                             <h5 className="card-heading">
@@ -115,7 +147,9 @@ export const About = () => {
                             <p className="card-text">
                                 {item.description}
                             </p>
+
                         </motion.div>
+
                     ))}
 
                 </div>
