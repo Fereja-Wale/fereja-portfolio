@@ -48,7 +48,7 @@ export const Hero = ({ setResumeModal }) => {
         <h3 className="hero-heading">
           Hello, I'm <span className="name">Fereja Wale</span>
         </h3>
-        <h3 className="hero-heading">Full-Stack Software Engineer</h3>
+        <h3 className="hero-heading">DevOps, Systems & Full-Stack Software Engineer</h3>
         <p
           style={{
             color: "#cbd5e1",
