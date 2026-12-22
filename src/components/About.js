@@ -1,4 +1,3 @@
-
 import React from 'react'
 
 // react icons kit
@@ -13,7 +12,7 @@ import { motion } from 'framer-motion'
 // button variants
 const buttonVariants = {
     hover: {
-        scale: 1.1,
+        scale: 1.05,
         transition: {
             yoyo: Infinity
         }
@@ -27,21 +26,17 @@ export const About = () => {
             <h3 className='section-heading'>About Me</h3>
 
             <h2 className='tagline'>
-                DevOps, Systems & Full-Stack Software Engineer &amp;
-                <span className='color'> Product Delivery</span>
+                Engineering Reliable Systems &amp;
+                <span className='color'> Software</span>
             </h2>
 
             <p className='info'>
-                Results-driven DevOps & Systems Engineer with 6+ years of
-                hands-on experience in server infrastructure, database
-                administration, and full-stack application development.
-                Experienced in Windows/Linux server administration, SQL
-                performance optimization, React, TypeScript, Node.js,
-                Python, CI/CD workflows, and production troubleshooting.
-                Proven experience delivering solutions across enterprise
-                environments and international Toptal projects. Holds a
-                BSc in Software Engineering and Microsoft MCSA: Windows
-                Server certification.
+                Software Engineer and IT Specialist with 6+ years of
+                experience in server administration, database management,
+                and full-stack development. Skilled in Windows/Linux, SQL,
+                React, TypeScript, Node.js, and Python. Holds a BSc in
+                Software Engineering and Microsoft MCSA: Windows Server
+                certification.
             </p>
 
             <div className='contact-btns-group'>
@@ -50,7 +45,7 @@ export const About = () => {
                     className='upwork-btn'
                     href="https://upwork.com"
                     target='_blank'
-                    rel='noreferrer'
+                    rel='noopener noreferrer'
                     variants={buttonVariants}
                     whileHover="hover"
                 >
@@ -61,7 +56,7 @@ export const About = () => {
                     className='fiverr-btn'
                     href="https://fiverr.com"
                     target='_blank'
-                    rel='noreferrer'
+                    rel='noopener noreferrer'
                     variants={buttonVariants}
                     whileHover="hover"
                 >
@@ -78,50 +73,48 @@ export const About = () => {
 
                 <div className='principles-cards-box'>
 
-                    {/* Performance & Optimization */}
+                    {/* Performance & Reliability */}
                     <motion.div
                         className='card'
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.05 }}
                     >
                         <span className='card-icon'>
                             <Icon icon={ic_speed} size={88} />
                         </span>
 
                         <h5 className='card-heading'>
-                            Performance & Optimization
+                            Performance & Reliability
                         </h5>
 
                         <p className='card-text'>
-                            Building fast, efficient applications and
-                            optimizing database queries for reliable
-                            performance and scalability.
+                            Building efficient applications and optimizing
+                            databases for reliable performance.
                         </p>
                     </motion.div>
 
-                    {/* Infrastructure & Scalability */}
+                    {/* Systems & Infrastructure */}
                     <motion.div
                         className='card black'
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.05 }}
                     >
                         <span className='card-icon'>
                             <Icon icon={ic_devices_other} size={88} />
                         </span>
 
                         <h5 className='card-heading'>
-                            Infrastructure & Scalability
+                            Systems & Infrastructure
                         </h5>
 
                         <p className='card-text'>
-                            Managing Windows and Linux servers,
-                            enterprise networks, and reliable
-                            infrastructure across environments.
+                            Managing servers, networks, and IT infrastructure
+                            across different environments.
                         </p>
                     </motion.div>
 
                     {/* Automation & Integration */}
                     <motion.div
                         className='card'
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.05 }}
                     >
                         <span className='card-icon'>
                             <Icon icon={ic_emoji_objects_outline} size={88} />
@@ -132,9 +125,8 @@ export const About = () => {
                         </h5>
 
                         <p className='card-text'>
-                            Streamlining deployments with CI/CD,
-                            Docker, REST APIs, and modern
-                            automation and integration tools.
+                            Connecting applications, APIs, and deployment
+                            workflows to improve software delivery.
                         </p>
                     </motion.div>
 
