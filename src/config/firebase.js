@@ -16,9 +16,9 @@ import { getStorage } from "firebase/storage";
 
 const firebaseConfig = initializeApp({
     apiKey: "AIzaSyCwL4mYYGeuqjkYgktTr3fEp4MlUc7GTm4",
-    authDomain: "hamza-portfolio-f30ba.firebaseapp.com",
-    projectId: "hamza-portfolio-f30ba",
-    storageBucket: "hamza-portfolio-f30ba.appspot.com",
+    authDomain: "fereja-portfolio-f30ba.firebaseapp.com",
+    projectId: "fereja-portfolio-f30ba",
+    storageBucket: "fereja-portfolio-f30ba.appspot.com",
     messagingSenderId: "526692752996",
     appId: "1:526692752996:web:f17741db0f840ad5ee4971",
     measurementId: "G-TWBJEEF714"
