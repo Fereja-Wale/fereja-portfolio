@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import './css/Skills.css';
@@ -37,8 +36,8 @@ const containerVariants = {
     hidden: {},
     visible: {
         transition: {
-            staggerChildren: 0.07,
-            delayChildren: 0.15,
+            staggerChildren: 0.06,
+            delayChildren: 0.1,
         },
     },
 };
@@ -46,33 +45,23 @@ const containerVariants = {
 const diamondVariants = {
     hidden: {
         opacity: 0,
-        scale: 0.3,
-        rotate: -45,
-        y: 40,
+        scale: 0.75,
+        y: 25,
     },
-    visible: (index) => ({
+    visible: {
         opacity: 1,
         scale: 1,
-        rotate: 0,
-        y: [0, -5, 0],
+        y: 0,
         transition: {
-            opacity: { duration: 0.5 },
-            scale: { duration: 0.6, type: 'spring', stiffness: 120 },
-            rotate: { duration: 0.6 },
-            y: {
-                duration: 3 + (index % 4) * 0.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: index * 0.04,
-            },
+            duration: 0.55,
+            ease: 'easeOut',
         },
-    }),
+    },
 };
 
 export const Skills = () => {
     return (
-        <div className="section-box">
-
+        <section className="section-box skills-section">
             <h3 className="section-heading">My Skills</h3>
 
             <h2 className="tagline">
@@ -80,37 +69,43 @@ export const Skills = () => {
                 <span className="color"> With</span>
             </h2>
 
+            <p className="skills-description">
+                A practical combination of software development, infrastructure,
+                database management, and deployment technologies.
+            </p>
+
             <motion.div
                 className="circular-progress-box"
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
             >
                 {skillsList.map((skill, index) => (
                     <motion.div
                         className="diamond"
                         key={skill}
-                        custom={index}
                         variants={diamondVariants}
                         whileHover={{
-                            scale: 1.15,
-                            y: -10,
-                            zIndex: 10,
+                            scale: 1.07,
+                            y: -7,
                             transition: {
-                                duration: 0.25,
+                                duration: 0.2,
                                 ease: 'easeOut',
                             },
                         }}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{ scale: 0.97 }}
                     >
-                        <p className="diamond-text">
-                            {skill}
-                        </p>
+                        <div className="diamond-inner">
+                            <span className="diamond-number">
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
+
+                            <p className="diamond-text">{skill}</p>
+                        </div>
                     </motion.div>
                 ))}
             </motion.div>
-
-        </div>
+        </section>
     );
 };
