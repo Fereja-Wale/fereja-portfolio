@@ -1,147 +1,162 @@
+.skills-section {
+    width: 100%;
+    overflow: hidden;
+    padding: 50px 0 70px;
+}
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+.skills-description {
+    max-width: 650px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    color: #94a3b8;
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
 
+/* Skills layout */
 .circular-progress-box {
+    width: min(1100px, 94%);
+    margin: 65px auto 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 45px 55px;
-    margin: 65px auto 40px;
-    width: 95%;
-    max-width: 1250px;
-    padding: 25px 15px;
+    gap: 42px 48px;
     perspective: 1000px;
 }
 
-/* Animated diamond */
+/* Diamond shape */
 .diamond {
     position: relative;
-    width: 145px;
-    height: 145px;
-    margin: 8px;
+    width: 132px;
+    height: 132px;
+    flex: 0 0 132px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    flex-shrink: 0;
+    justify-content: center;
 
-    background: linear-gradient(
-        145deg,
-        rgba(29, 174, 222, 0.12),
-        rgba(8, 28, 55, 0.95)
-    );
+    /* Keep the diamond rotation separate from Framer Motion transforms */
+    rotate: 45deg;
 
-    border: 2px solid #1daede;
-    border-radius: 12px;
+    border: 1.5px solid rgba(29, 174, 222, 0.8);
+    border-radius: 10px;
 
-    transform: rotate(45deg);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 40, 62, 0.98),
+            rgba(8, 20, 36, 0.98)
+        );
 
     box-shadow:
-        0 0 10px rgba(29, 174, 222, 0.18),
-        inset 0 0 18px rgba(29, 174, 222, 0.08);
+        0 0 0 5px rgba(29, 174, 222, 0.035),
+        0 8px 25px rgba(0, 0, 0, 0.22);
 
     transition:
-        box-shadow 0.35s ease,
-        border-color 0.35s ease,
-        background 0.35s ease;
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 
-    cursor: pointer;
+    cursor: default;
     isolation: isolate;
 }
 
-/* Outer glowing frame */
+/* Inner decorative border */
 .diamond::before {
     content: '';
     position: absolute;
-    inset: -7px;
-    border: 1px solid rgba(29, 174, 222, 0.25);
-    border-radius: 14px;
+    inset: 8px;
+    border: 1px solid rgba(29, 174, 222, 0.2);
+    border-radius: 6px;
     pointer-events: none;
-    transition: all 0.35s ease;
 }
 
-/* Inner decorative glow */
+/* Subtle background glow */
 .diamond::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        circle,
-        rgba(29, 174, 222, 0.13),
-        transparent 70%
-    );
-    opacity: 0.5;
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    background: rgba(29, 174, 222, 0.08);
+    filter: blur(25px);
     z-index: -1;
-    transition: opacity 0.35s ease;
+    pointer-events: none;
 }
 
-.diamond:hover {
-    border-color: #67e8f9;
+/* Content inside the diamond */
+.diamond-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    background: linear-gradient(
-        145deg,
-        rgba(29, 174, 222, 0.25),
-        rgba(8, 28, 55, 1)
-    );
+    /* Counter-rotate content so text stays horizontal */
+    rotate: -45deg;
+
+    padding: 12px;
+    text-align: center;
+}
+
+/* Small skill number */
+.diamond-number {
+    margin-bottom: 8px;
+    color: #1daede;
+    font-family: 'Roboto', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+
+/* Skill name */
+.diamond-text {
+    width: 125%;
+    margin: 0;
+    color: #e2e8f0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.1px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Hover effect */
+.diamond:hover {
+    border-color: #38c7f4;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 65, 88, 0.98),
+            rgba(8, 29, 48, 0.98)
+        );
 
     box-shadow:
-        0 0 15px rgba(29, 174, 222, 0.65),
-        0 0 35px rgba(29, 174, 222, 0.35),
-        inset 0 0 25px rgba(29, 174, 222, 0.2);
+        0 0 0 5px rgba(29, 174, 222, 0.07),
+        0 0 22px rgba(29, 174, 222, 0.2),
+        0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
-.diamond:hover::before {
-    inset: -12px;
-    border-color: rgba(103, 232, 249, 0.65);
-}
-
-.diamond:hover::after {
-    opacity: 1;
-}
-
-/* Skill text */
-.diamond-text {
-    position: relative;
-    z-index: 2;
-
-    width: 115%;
-    height: 115%;
-    margin: 0;
-    padding: 8px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transform: rotate(-45deg);
-
-    color: #ffffff;
-    font-family: 'Roboto', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.02em;
-    text-align: center;
-
-    overflow-wrap: anywhere;
-    pointer-events: none;
-    transition: color 0.3s ease;
-}
-
-.diamond:hover .diamond-text {
-    color: #67e8f9;
+.diamond:hover .diamond-number {
+    color: #7ddfff;
 }
 
 /* Tablet */
 @media (max-width: 992px) {
     .circular-progress-box {
-        gap: 35px 30px;
-        width: 100%;
+        gap: 35px 38px;
     }
 
     .diamond {
-        width: 125px;
-        height: 125px;
+        width: 118px;
+        height: 118px;
+        flex-basis: 118px;
     }
 
     .diamond-text {
@@ -151,35 +166,57 @@
 
 /* Mobile */
 @media (max-width: 600px) {
+    .skills-section {
+        padding: 35px 0 50px;
+    }
+
+    .skills-description {
+        font-size: 14px;
+        max-width: 90%;
+    }
+
     .circular-progress-box {
-        gap: 25px 18px;
-        margin-top: 40px;
-        padding: 15px 5px;
+        width: 96%;
+        margin-top: 50px;
+        gap: 30px 28px;
     }
 
     .diamond {
         width: 100px;
         height: 100px;
-        margin: 5px;
-        border-width: 2px;
+        flex-basis: 100px;
+        border-radius: 8px;
+    }
+
+    .diamond::before {
+        inset: 6px;
+    }
+
+    .diamond-inner {
+        padding: 8px;
+    }
+
+    .diamond-number {
+        font-size: 8px;
+        margin-bottom: 5px;
     }
 
     .diamond-text {
         font-size: 10px;
-        letter-spacing: 0;
-        padding: 5px;
+        line-height: 1.3;
     }
 }
 
-/* Small mobile */
+/* Very small screens */
 @media (max-width: 380px) {
     .circular-progress-box {
-        gap: 18px 12px;
+        gap: 25px 22px;
     }
 
     .diamond {
-        width: 85px;
-        height: 85px;
+        width: 86px;
+        height: 86px;
+        flex-basis: 86px;
     }
 
     .diamond-text {
@@ -187,12 +224,9 @@
     }
 }
 
-/* Accessibility */
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
-    .diamond,
-    .diamond::before,
-    .diamond::after,
-    .diamond-text {
-        transition: none !important;
+    .diamond {
+        transition: none;
     }
 }
