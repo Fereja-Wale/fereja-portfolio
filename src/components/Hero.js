@@ -5,33 +5,34 @@ import { motion } from "framer-motion";
 import Resume from "../images/resume.pdf";
 
 export const Hero = ({ setResumeModal }) => {
-  const handleResumeModal = () => {
-    setResumeModal(true);
-  };
 
-  // Content animation - left side
   const contentVariants = {
     hidden: {
       opacity: 0,
+      y: 20,
     },
     visible: {
       opacity: 1,
+      y: 0,
       transition: {
-        delay: 0.5,
-        duration: 1,
+        delay: 0.3,
+        duration: 0.8,
+        ease: "easeOut",
       },
     },
   };
 
-  // Image animation - right side
   const imgVariants = {
     hidden: {
-      x: "100vw",
+      opacity: 0,
+      x: 80,
     },
     visible: {
+      opacity: 1,
       x: 0,
       transition: {
         delay: 0.5,
+        duration: 0.9,
         type: "spring",
         stiffness: 60,
       },
@@ -40,12 +41,14 @@ export const Hero = ({ setResumeModal }) => {
 
   return (
     <div className="hero-box">
+
       <motion.div
         className="content"
         variants={contentVariants}
         initial="hidden"
         animate="visible"
       >
+
         <h3 className="hero-heading">
           Hello, I'm <span className="name">Fereja Wale</span>
         </h3>
@@ -55,24 +58,27 @@ export const Hero = ({ setResumeModal }) => {
         </h3>
 
         <p
+          className="hero-description"
           style={{
             color: "#cbd5e1",
             fontSize: "1.05rem",
-            lineHeight: "1.7",
-            maxWidth: "560px",
-            margin: "12px 0 24px 0",
+            lineHeight: "1.8",
+            maxWidth: "550px",
+            margin: "16px 0 28px",
             fontWeight: 400,
           }}
         >
-          Software Engineer with 7 years of experience building scalable
-          web applications, managing Windows/Linux server infrastructure,
-          optimizing SQL databases, and delivering reliable software
-          solutions. Experienced in React, TypeScript, Node.js, Python,
-          API integrations, and application deployment. Available for
-          remote, contract, and international opportunities.
+          I build scalable software applications and reliable IT
+          infrastructure, combining software engineering, systems
+          administration, and automation to solve real-world technical
+          challenges.
+
         </p>
 
-        <a href={Resume} download="Fereja_Wale_Nega_Resume.pdf">
+        <a
+          href={Resume}
+          download="Fereja_Wale_Nega_Resume.pdf"
+        >
           <button className="view-resume-btn">
             Get My Resume
           </button>
@@ -86,8 +92,12 @@ export const Hero = ({ setResumeModal }) => {
         initial="hidden"
         animate="visible"
       >
-        <img src={hero5} alt="Fereja Wale - Software Engineer" />
+        <img
+          src={hero5}
+          alt="Fereja Wale - DevOps, Systems and Full-Stack Software Engineer"
+        />
       </motion.div>
+
     </div>
   );
 };
