@@ -9,7 +9,10 @@ const reveal = {
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+        transition: {
+            duration: 0.75,
+            ease: [0.22, 1, 0.36, 1],
+        },
     },
 };
 
@@ -64,8 +67,6 @@ export const Hero = () => {
                         );
                 }
 
-                /* Background atmosphere */
-
                 .hero-premium-v2::before {
                     content: "";
                     position: absolute;
@@ -100,7 +101,7 @@ export const Hero = () => {
                     );
                 }
 
-                /* Left content */
+                /* Content */
 
                 .hero-premium-v2 .hero-copy {
                     position: relative;
@@ -122,7 +123,7 @@ export const Hero = () => {
                     color: #d5eafa;
                     font-size: 11px;
                     font-weight: 600;
-                    letter-spacing: 1.25px;
+                    letter-spacing: 1.1px;
                     text-transform: uppercase;
                 }
 
@@ -133,6 +134,7 @@ export const Hero = () => {
                     border-radius: 50%;
                     background: #45d6a1;
                     box-shadow: 0 0 13px rgba(69, 214, 161, 0.8);
+                    animation: availabilityPulse 2s ease-in-out infinite;
                 }
 
                 .hero-premium-v2 .hero-greeting {
@@ -153,10 +155,10 @@ export const Hero = () => {
                     max-width: 700px;
                     margin: 0;
                     color: var(--hero-white);
-                    font-size: clamp(37px, 4.2vw, 57px);
+                    font-size: clamp(36px, 3.8vw, 53px);
                     font-weight: 700;
-                    line-height: 1.13;
-                    letter-spacing: -2.1px;
+                    line-height: 1.16;
+                    letter-spacing: -1.8px;
                 }
 
                 .hero-premium-v2 .hero-main-title span {
@@ -174,7 +176,7 @@ export const Hero = () => {
                     letter-spacing: 0.1px;
                 }
 
-                /* Experience detail */
+                /* Experience */
 
                 .hero-premium-v2 .hero-proof {
                     display: flex;
@@ -211,7 +213,7 @@ export const Hero = () => {
                     background: rgba(255,255,255,0.2);
                 }
 
-                /* CTA */
+                /* Resume button */
 
                 .hero-premium-v2 .hero-cta-row {
                     display: flex;
@@ -266,7 +268,7 @@ export const Hero = () => {
                     transform: translateX(5px);
                 }
 
-                /* Right visual panel */
+                /* Illustration panel */
 
                 .hero-premium-v2 .hero-visual {
                     position: relative;
@@ -360,7 +362,18 @@ export const Hero = () => {
                     }
                 }
 
-                /* Medium screens */
+                @keyframes availabilityPulse {
+                    0%, 100% {
+                        opacity: 1;
+                        box-shadow: 0 0 13px rgba(69, 214, 161, 0.8);
+                    }
+                    50% {
+                        opacity: 0.55;
+                        box-shadow: 0 0 5px rgba(69, 214, 161, 0.4);
+                    }
+                }
+
+                /* Tablet */
 
                 @media (max-width: 1050px) {
                     .hero-premium-v2 {
@@ -370,7 +383,7 @@ export const Hero = () => {
                     }
 
                     .hero-premium-v2 .hero-main-title {
-                        font-size: clamp(35px, 4.3vw, 47px);
+                        font-size: clamp(33px, 3.8vw, 45px);
                     }
 
                     .hero-premium-v2 .hero-visual {
@@ -382,7 +395,7 @@ export const Hero = () => {
                     }
                 }
 
-                /* Mobile and tablet */
+                /* Mobile */
 
                 @media (max-width: 760px) {
                     .hero-premium-v2 {
@@ -400,6 +413,7 @@ export const Hero = () => {
                     .hero-premium-v2 .hero-eyebrow {
                         margin-bottom: 22px;
                         font-size: 10px;
+                        letter-spacing: 0.7px;
                     }
 
                     .hero-premium-v2 .hero-greeting {
@@ -407,8 +421,8 @@ export const Hero = () => {
                     }
 
                     .hero-premium-v2 .hero-main-title {
-                        font-size: clamp(35px, 7.5vw, 49px);
-                        letter-spacing: -1.4px;
+                        font-size: clamp(32px, 7vw, 46px);
+                        letter-spacing: -1.2px;
                     }
 
                     .hero-premium-v2 .hero-summary {
@@ -438,7 +452,7 @@ export const Hero = () => {
                     }
 
                     .hero-premium-v2 .hero-main-title {
-                        font-size: 34px;
+                        font-size: 32px;
                     }
 
                     .hero-premium-v2 .hero-summary {
@@ -451,7 +465,7 @@ export const Hero = () => {
                     }
 
                     .hero-premium-v2 .hero-proof-number {
-                        font-size: 18px;
+                        font-size: 17px;
                     }
 
                     .hero-premium-v2 .hero-proof-label {
@@ -477,7 +491,7 @@ export const Hero = () => {
                 }
             `}</style>
 
-            {/* Left side */}
+            {/* LEFT CONTENT */}
 
             <motion.div
                 className="hero-copy"
@@ -490,7 +504,7 @@ export const Hero = () => {
                     variants={reveal}
                 >
                     <span className="hero-eyebrow-dot" />
-                    7 YEARS OF PROFESSIONAL EXPERIENCE
+                    OPEN TO REMOTE &amp; CONTRACT OPPORTUNITIES
                 </motion.div>
 
                 <motion.h1
@@ -504,18 +518,18 @@ export const Hero = () => {
                     className="hero-main-title"
                     variants={reveal}
                 >
-                    Building Software.
-                    <span>Engineering Systems.</span>
+                    DevOps, Systems &
+                    <span>Full-Stack Software Engineer</span>
                 </motion.h2>
 
                 <motion.p
                     className="hero-summary"
                     variants={reveal}
                 >
-                    I combine full-stack software development, systems
-                    administration, and infrastructure expertise to build
-                    dependable applications and solve complex technical
-                    challenges.
+                    I build scalable software applications and reliable IT
+                    infrastructure, combining software engineering, systems
+                    administration, and automation to solve real-world
+                    technical challenges.
                 </motion.p>
 
                 <motion.div
@@ -559,7 +573,7 @@ export const Hero = () => {
                 </motion.div>
             </motion.div>
 
-            {/* Right side */}
+            {/* RIGHT ILLUSTRATION */}
 
             <motion.div
                 className="hero-visual"
