@@ -64,7 +64,7 @@ export const Hero = ({ setResumeModal }) => {
             fontWeight: 400,
           }}
         >
-          Software Engineer with 6+ years of experience building scalable
+          Software Engineer with 7 years of experience building scalable
           web applications, managing Windows/Linux server infrastructure,
           optimizing SQL databases, and delivering reliable software
           solutions. Experienced in React, TypeScript, Node.js, Python,
