@@ -44,15 +44,17 @@ export const About = () => {
             </h2>
 
             <p className="info">
-                I work across software development and IT infrastructure,
-                building dependable applications, managing systems, and
-                solving technical challenges.
+                With 7 years of professional experience across software
+                development, systems administration, and database
+                management, I build dependable applications, manage IT
+                infrastructure, and solve complex technical challenges.
 
                 <br /><br />
 
-                My background combines a BSc in Software Engineering with
-                Microsoft MCSA: Windows Server certification, giving me
-                a strong foundation in both software and infrastructure.
+                I hold a BSc in Software Engineering and a Microsoft
+                MCSA: Windows Server certification, combining software
+                engineering knowledge with practical infrastructure
+                expertise.
             </p>
 
             <div className="contact-btns-group">
