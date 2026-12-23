@@ -1,12 +1,29 @@
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
 export const Hero = ({ setResumeModal }) => {
     const words = ['DevOps,', 'Systems', '& Full-Stack'];
+
+    const rotatingRoles = [
+        'Software Engineering & Infrastructure',
+        'Full-Stack Development',
+        'Systems & Server Administration',
+        'Cloud & Automation',
+    ];
+
+    const [activeRole, setActiveRole] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveRole((previous) => (previous + 1) % rotatingRoles.length);
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, []);
 
     const container = {
         hidden: {},
@@ -284,14 +301,80 @@ export const Hero = ({ setResumeModal }) => {
                     50% { background-position: 100% center; }
                 }
 
+                /* ROTATING PROFESSIONAL ROLE */
+
                 .hero-role {
-                    display: block;
-                    margin-top: 12px;
-                    color: #596b94;
-                    font-size: clamp(13px, 1.3vw, 16px);
+                    display: flex;
+                    align-items: center;
+                    min-height: 48px;
+                    margin-top: 15px;
+                    perspective: 700px;
+                }
+
+                .hero-role-label {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 9px;
+                    max-width: 100%;
+                    padding: 10px 15px;
+                    overflow: hidden;
+                    border: 1px solid rgba(91, 112, 195, .17);
+                    border-radius: 10px;
+                    background: rgba(255, 255, 255, .62);
+                    box-shadow: 0 7px 22px rgba(62, 88, 160, .07);
+                    backdrop-filter: blur(12px);
+                }
+
+                .hero-role-indicator {
+                    width: 8px;
+                    height: 8px;
+                    flex: 0 0 8px;
+                    border-radius: 50%;
+                    background: #16b9d8;
+                    box-shadow: 0 0 12px rgba(22, 185, 216, .7);
+                    animation: roleIndicatorPulse 1.8s ease-in-out infinite;
+                }
+
+                .hero-role-text {
+                    display: inline-block;
+                    color: transparent;
+                    background: linear-gradient(90deg, #315eea, #8754ed, #16aaca);
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    font-size: clamp(11px, 1.1vw, 14px);
                     font-weight: 900;
-                    letter-spacing: 2.1px;
+                    letter-spacing: 1.5px;
                     text-transform: uppercase;
+                    white-space: nowrap;
+                    transform-origin: center;
+                }
+
+                .hero-role-text::after {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    height: 2px;
+                    margin-top: 3px;
+                    border-radius: 5px;
+                    background: linear-gradient(90deg, #315eea, #8754ed, #16b9d8);
+                    transform: scaleX(0);
+                    transform-origin: left;
+                    animation: roleUnderline .65s .2s ease forwards;
+                }
+
+                @keyframes roleUnderline {
+                    to { transform: scaleX(1); }
+                }
+
+                @keyframes roleIndicatorPulse {
+                    0%, 100% {
+                        transform: scale(1);
+                        opacity: 1;
+                    }
+                    50% {
+                        transform: scale(.7);
+                        opacity: .55;
+                    }
                 }
 
                 .hero-description {
@@ -756,8 +839,17 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-role {
-                        font-size: 11px;
-                        letter-spacing: 1.5px;
+                        min-height: 44px;
+                    }
+
+                    .hero-role-label {
+                        padding: 9px 11px;
+                        gap: 7px;
+                    }
+
+                    .hero-role-text {
+                        font-size: 9px;
+                        letter-spacing: .7px;
                     }
 
                     .hero-description {
@@ -902,14 +994,48 @@ export const Hero = ({ setResumeModal }) => {
                         </h1>
                     </motion.div>
 
-                    <motion.span
+                    {/* CONTINUOUS 3D ROTATING ROLE */}
+                    <motion.div
                         className="hero-role"
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 1.6 }}
                     >
-                        Software Engineering & Infrastructure
-                    </motion.span>
+                        <div className="hero-role-label">
+                            <span className="hero-role-indicator" />
+
+                            <AnimatePresence mode="wait">
+                                <motion.span
+                                    key={activeRole}
+                                    className="hero-role-text"
+                                    initial={{
+                                        opacity: 0,
+                                        rotateX: 90,
+                                        y: 18,
+                                        filter: 'blur(5px)',
+                                    }}
+                                    animate={{
+                                        opacity: 1,
+                                        rotateX: 0,
+                                        y: 0,
+                                        filter: 'blur(0px)',
+                                    }}
+                                    exit={{
+                                        opacity: 0,
+                                        rotateX: -90,
+                                        y: -18,
+                                        filter: 'blur(5px)',
+                                    }}
+                                    transition={{
+                                        duration: 0.55,
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
+                                >
+                                    {rotatingRoles[activeRole]}
+                                </motion.span>
+                            </AnimatePresence>
+                        </div>
+                    </motion.div>
 
                     <motion.p
                         className="hero-description"
