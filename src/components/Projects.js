@@ -93,10 +93,11 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         </h3>
 
                         <p className="projects-intro">
-                            A selection of projects showcasing my experience
-                            in frontend development, full-stack applications,
-                            API integrations, database-driven solutions, and
-                            software delivery.
+                            Explore selected applications and technical work.
+                            Each project highlights the technologies used and
+                            the kind of product, integration, or user experience
+                            I can help deliver. Open a live demo or code sample
+                            to inspect the implementation.
                         </p>
                     </motion.div>
 
@@ -195,6 +196,9 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                                                 {project.title}
                                             </h3>
 
+                                            <span className="project-detail-label">
+                                                PROJECT OVERVIEW
+                                            </span>
                                             <p className="project-description">
                                                 {project.description}
                                             </p>
@@ -236,12 +240,12 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                                                         rel="noopener noreferrer"
                                                         className="project-link github-link"
                                                     >
-                                                        <span>GitHub</span>
+                                                        <span>View Code</span>
                                                         <span aria-hidden="true">↗</span>
                                                     </a>
                                                 ) : (
                                                     <span className="project-unavailable">
-                                                        GitHub Unavailable
+                                                        Code Not Public
                                                     </span>
                                                 )}
 
@@ -253,12 +257,12 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                                                         rel="noopener noreferrer"
                                                         className="project-link demo-link"
                                                     >
-                                                        <span>Live Demo</span>
+                                                        <span>Explore Live Project</span>
                                                         <span aria-hidden="true">↗</span>
                                                     </a>
                                                 ) : (
                                                     <span className="project-unavailable">
-                                                        Demo Unavailable
+                                                        Demo Not Available
                                                     </span>
                                                 )}
 
@@ -630,7 +634,16 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     line-height: 1.85;
                 }
 
-                /* TECHNOLOGY TAGS */
+                /* PROJECT CONTEXT & TECHNOLOGY TAGS */
+
+                .project-detail-label {
+                    display: block;
+                    margin: 0 0 8px;
+                    color: #7786d8;
+                    font-size: 9px;
+                    font-weight: 800;
+                    letter-spacing: 1.7px;
+                }
 
                 .project-tech {
                     display: flex;
