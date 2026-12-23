@@ -9,30 +9,30 @@ import { motion } from "framer-motion";
 const principles = [
     {
         number: "01",
-        title: "Performance & Reliability",
+        title: "Business-Focused Software",
         description:
-            "Developing efficient applications and maintaining reliable, high-performing systems.",
+            "Turning business requirements into useful web applications, clear user journeys, connected data, and workflows that make everyday work easier.",
         icon: ic_speed,
         accent: "#5275e8",
-        tag: "ENGINEERING",
+        tag: "PRODUCT DEVELOPMENT",
     },
     {
         number: "02",
-        title: "Systems & Infrastructure",
+        title: "Cloud & Backend Solutions",
         description:
-            "Managing server environments, databases, networks, and IT infrastructure.",
+            "Building connected application experiences with Firebase Authentication, Firestore, Realtime Database, Hosting, Cloud Functions, APIs, and backend services.",
         icon: ic_devices_other,
         accent: "#9870df",
-        tag: "INFRASTRUCTURE",
+        tag: "CLOUD ENGINEERING",
     },
     {
         number: "03",
-        title: "Automation & Integration",
+        title: "Reliable Systems & Delivery",
         description:
-            "Connecting services, automating workflows, and simplifying software delivery.",
+            "Bringing software, databases, servers, networking, and deployment practices together to support maintainable applications and dependable IT operations.",
         icon: ic_emoji_objects_outline,
         accent: "#35a9b7",
-        tag: "INNOVATION",
+        tag: "SYSTEMS & DELIVERY",
     },
 ];
 
@@ -204,8 +204,8 @@ export const About = () => {
                     background: linear-gradient(100deg, #5274e6, #9067df, #4b9ed8);
                     background-clip: text;
                     -webkit-background-clip: text;
-                    background-size: 200% auto;
-                    animation: aboutGradient 7s linear infinite;
+                    background-size: 100% auto;
+                    animation: none;
                 }
 
                 @keyframes aboutGradient {
@@ -814,18 +814,22 @@ export const About = () => {
                             variants={fadeUp}
                         >
                             <p>
-                                With <strong>7 years of professional experience</strong>{" "}
-                                across software development, systems administration,
-                                and database management, I build dependable applications,
-                                manage IT infrastructure, and solve complex technical
-                                challenges.
+                                With <strong>7+ years of professional experience</strong>{" "}
+                                across software development, systems administration, and
+                                database management, I help turn technical requirements
+                                into <strong>working software and dependable IT solutions</strong>.
+                                My work spans frontend and full-stack development, backend
+                                and API integration, cloud-connected applications, databases,
+                                and infrastructure.
                             </p>
 
                             <p>
-                                I hold a <strong>BSc in Software Engineering</strong>{" "}
-                                and a <strong>Microsoft MCSA: Windows Server certification</strong>,
-                                combining software engineering knowledge with practical
-                                infrastructure expertise.
+                                I have hands-on experience with <strong>Firebase Authentication,
+                                Cloud Firestore, Realtime Database, Firebase Hosting, and
+                                Cloud Functions</strong>—alongside practical experience
+                                administering systems and supporting application delivery.
+                                I hold a <strong>BSc in Software Engineering</strong> and
+                                <strong> Microsoft MCSA: Windows Server</strong> certification.
                             </p>
                         </motion.div>
                     </motion.div>
@@ -859,9 +863,9 @@ export const About = () => {
 
                         <p className="profile-quote">
                             <span className="profile-quote-mark">“</span>
-                            I bring software engineering and infrastructure
-                            together to create practical, dependable
-                            technology solutions.
+                            I connect application development, cloud services,
+                            databases, and IT infrastructure to deliver solutions
+                            that solve practical business and technical problems.
                         </p>
 
                         <div className="profile-links">
