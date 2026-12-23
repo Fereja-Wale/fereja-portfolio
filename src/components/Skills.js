@@ -11,24 +11,28 @@ import { ic_settings } from 'react-icons-kit/md/ic_settings';
 const skillCategories = [
     {
         number: '01',
-        label: 'BUSINESS & APPLICATIONS',
-        title: 'Functional Software Solutions',
+        label: 'BUSINESS & APPLICATION DEVELOPMENT',
+        title: 'Full-Stack Software Solutions',
         description:
-            'Turning practical requirements into dependable software that supports business operations, improves workflows and makes information easier to manage.',
+            'I build responsive, user-focused applications that translate real requirements into practical features, connected workflows, and maintainable software.',
         icon: ic_code,
         accent: 'blue',
         capabilities: [
+            'Requirements-to-Feature Translation',
             'Business Application Development',
-            'Responsive Web Interfaces',
-            'Workflow Improvement',
-            'API Integration',
-            'Data-Driven Applications',
+            'Responsive User Experiences',
+            'Frontend & Backend Integration',
+            'REST API Integration',
+            'Data-Driven Features',
         ],
         technologies: [
             'React',
             'JavaScript',
             'TypeScript',
             'Next.js',
+            'Node.js',
+            'Python',
+            'Java',
             'HTML5',
             'CSS3',
             'Tailwind CSS',
@@ -36,25 +40,28 @@ const skillCategories = [
     },
     {
         number: '02',
-        label: 'CLOUD & BACKEND',
-        title: 'Cloud & Backend Engineering',
+        label: 'CLOUD & BACKEND ENGINEERING',
+        title: 'Firebase & Cloud Applications',
         description:
-            'Connecting applications to backend services, managing data and using cloud-based platforms to support application functionality and access.',
+            'I connect applications to cloud-backed services for secure user access, structured and real-time data, server-side functionality, and web hosting.',
         icon: ic_storage,
         accent: 'violet',
         capabilities: [
-            'Cloud-Based Application Services',
-            'Backend Integration',
-            'Database Management',
-            'Authentication Integration',
-            'Data Organization',
+            'User Authentication',
+            'Cloud Data Storage',
+            'Real-Time Data Synchronization',
+            'Server-Side Cloud Functions',
+            'Cloud Hosting & Deployment',
+            'Backend & API Integration',
         ],
         technologies: [
-            'Firebase',
-            'Node.js',
-            'Python',
-            'Java',
+            'Firebase Authentication',
+            'Cloud Firestore',
+            'Realtime Database',
+            'Firebase Hosting',
+            'Cloud Functions',
             'REST APIs',
+            'Node.js',
             'PostgreSQL',
             'MySQL',
             'SQL Server',
@@ -62,18 +69,19 @@ const skillCategories = [
     },
     {
         number: '03',
-        label: 'SYSTEMS & OPERATIONS',
-        title: 'Systems & Infrastructure',
+        label: 'SYSTEMS, DATABASES & OPERATIONS',
+        title: 'IT Systems & Infrastructure',
         description:
-            'Managing IT environments and infrastructure with attention to system availability, administration, access control and reliable operations.',
+            'I administer and troubleshoot IT environments, servers, networks, and databases with a focus on availability, access, security, and reliable day-to-day operations.',
         icon: ic_dns,
         accent: 'cyan',
         capabilities: [
-            'Server Administration',
-            'IT Infrastructure Management',
+            'Windows Server Administration',
+            'Linux System Administration',
             'Network Troubleshooting',
             'Database Administration',
-            'System Maintenance',
+            'Access & System Management',
+            'IT Support & Maintenance',
         ],
         technologies: [
             'Windows Server',
@@ -81,28 +89,30 @@ const skillCategories = [
             'Networking',
             'Server Administration',
             'Database Administration',
+            'Microsoft MCSA',
         ],
     },
     {
         number: '04',
-        label: 'DELIVERY & AUTOMATION',
-        title: 'DevOps & Software Delivery',
+        label: 'SOFTWARE DELIVERY & AUTOMATION',
+        title: 'Development & Deployment Practices',
         description:
-            'Working across development and operations to support source control, application packaging, deployment and more consistent software delivery.',
+            'I use practical development and delivery workflows to organize code, prepare application environments, package services, and support dependable releases.',
         icon: ic_settings,
         accent: 'orange',
         capabilities: [
-            'Source Code Management',
-            'Application Containerization',
-            'Deployment Workflows',
-            'Development Automation',
-            'Application Integration',
+            'Git-Based Source Control',
+            'Code Collaboration & Versioning',
+            'Docker-Based Containerization',
+            'Application Deployment',
+            'Environment Configuration',
+            'Release & Maintenance Workflows',
         ],
         technologies: [
-            'Docker',
-            'CI/CD',
             'Git',
             'GitHub',
+            'Docker',
+            'CI/CD',
             'Application Deployment',
             'AI Integration',
         ],
@@ -112,28 +122,28 @@ const skillCategories = [
 const deliveryStages = [
     {
         number: '01',
-        title: 'DEVELOP',
-        description: 'Build and improve applications.',
+        title: 'UNDERSTAND',
+        description: 'Clarify requirements, users, and the problem to solve.',
     },
     {
         number: '02',
-        title: 'MANAGE',
-        description: 'Organize code and dependencies.',
+        title: 'BUILD',
+        description: 'Develop the interface, application logic, and data layer.',
     },
     {
         number: '03',
-        title: 'PACKAGE',
-        description: 'Prepare consistent environments.',
+        title: 'INTEGRATE',
+        description: 'Connect APIs, authentication, databases, and cloud services.',
     },
     {
         number: '04',
-        title: 'DEPLOY',
-        description: 'Release applications into use.',
+        title: 'PREPARE & RELEASE',
+        description: 'Manage code, configure environments, and prepare deployment.',
     },
     {
         number: '05',
-        title: 'MAINTAIN',
-        description: 'Support reliable operations.',
+        title: 'SUPPORT',
+        description: 'Test, troubleshoot, maintain, and improve the solution.',
     },
 ];
 
@@ -150,12 +160,10 @@ const cardVariants = {
     hidden: {
         opacity: 0,
         y: 55,
-        filter: 'blur(8px)',
     },
     visible: {
         opacity: 1,
         y: 0,
-        filter: 'blur(0px)',
         transition: {
             duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
@@ -289,10 +297,10 @@ export const Skills = () => {
                         #9270e7 48%,
                         #43a5d6 95%
                     );
-                    background-size: 200% auto;
+                    background-size: 100% auto;
                     background-clip: text;
                     -webkit-background-clip: text;
-                    animation: skillsGradient 7s ease-in-out infinite alternate;
+                    animation: none;
                 }
 
                 @keyframes skillsGradient {
@@ -949,8 +957,8 @@ export const Skills = () => {
                                 <motion.span
                                     className="skill-tag"
                                     key={skill}
-                                    initial={{ opacity: 0, scale: 0.85 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    initial={{ opacity: 0, y: 6 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{
                                         delay: 0.04 * index,
@@ -977,13 +985,13 @@ export const Skills = () => {
                 <div className="skills-workflow-heading">
                     <div>
                         <span>BEYOND THE TOOLS</span>
-                        <h3>Understanding the delivery lifecycle.</h3>
+                        <h3>From requirements to a supported release.</h3>
                     </div>
 
                     <p>
-                        Software development is more than writing code.
-                        It also involves preparing, releasing and
-                        maintaining applications.
+                        I approach delivery as a complete process: understand
+                        the need, build the solution, connect the services,
+                        prepare a release, and support the application.
                     </p>
                 </div>
 
