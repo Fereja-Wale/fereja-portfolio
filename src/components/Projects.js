@@ -41,26 +41,12 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
 
     const handleImageModal = (img) => {
         if (!img) return;
-
         setImgModal(true);
         setProjectImg(img);
     };
 
-    const sectionVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.12
-            }
-        }
-    };
-
     const cardVariants = {
-        hidden: {
-            opacity: 0,
-            y: 35
-        },
+        hidden: { opacity: 0, y: 25 },
         visible: {
             opacity: 1,
             y: 0,
@@ -71,16 +57,15 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
         },
         exit: {
             opacity: 0,
-            y: 20,
-            transition: {
-                duration: 0.25
-            }
+            y: 15,
+            transition: { duration: 0.2 }
         }
     };
 
     return (
         <>
             <section className="projects-premium" id="projects">
+
                 <div className="projects-background-glow glow-one" />
                 <div className="projects-background-glow glow-two" />
 
@@ -89,13 +74,13 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     {/* SECTION HEADING */}
                     <motion.div
                         className="projects-header"
-                        initial={{ opacity: 0, y: 35 }}
+                        initial={{ opacity: 0, y: 25 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.7 }}
                     >
                         <span className="projects-eyebrow">
-                            MY PORTFOLIO
+                            SELECTED WORK
                         </span>
 
                         <h2 className="projects-main-title">
@@ -104,7 +89,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         </h2>
 
                         <h3 className="projects-subtitle">
-                            Selected Projects &amp; Engineering Solutions
+                            Selected Projects & Engineering Solutions
                         </h3>
 
                         <p className="projects-intro">
@@ -118,12 +103,12 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     {/* FILTER BUTTONS */}
                     <motion.div
                         className="projects-filter"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        {categories.map((category) => (
+                        {categories.map(category => (
                             <button
                                 key={category.value}
                                 type="button"
@@ -137,7 +122,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         ))}
                     </motion.div>
 
-                    {/* PROJECT COUNT AND CATEGORY */}
+                    {/* PROJECT TOOLBAR */}
                     <div className="projects-toolbar">
                         <h3 className="projects-category-title">
                             {categories.find(
@@ -146,26 +131,27 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         </h3>
 
                         <span className="projects-total">
-                            Total Projects: <strong>{projects.length}</strong>
+                            Total Projects:{' '}
+                            <strong>{projects.length}</strong>
                         </span>
                     </div>
 
-                    {/* PROJECT CARDS */}
-                    <motion.div
-                        className="projects-grid"
-                        variants={sectionVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.05 }}
-                    >
+                    {/* PROJECT GRID */}
+                    <motion.div className="projects-grid" layout>
                         <AnimatePresence mode="popLayout">
                             {projects.length > 0 ? (
-                                projects.map((project) => (
+                                projects.map((project, index) => (
                                     <motion.article
                                         className="project-card"
-                                        key={project.id}
+                                        key={project.id || project.title}
                                         variants={cardVariants}
+                                        initial="hidden"
+                                        animate="visible"
+                                        exit="exit"
                                         layout
+                                        transition={{
+                                            layout: { duration: 0.35 }
+                                        }}
                                     >
                                         {/* PROJECT IMAGE */}
                                         {project.img && (
@@ -199,7 +185,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
 
                                             <div className="project-card-top">
                                                 <span className="project-number">
-                                                    PROJECT
+                                                    PROJECT {String(index + 1).padStart(2, '0')}
                                                 </span>
 
                                                 <span className="project-dot" />
@@ -213,23 +199,33 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                                                 {project.description}
                                             </p>
 
+                                            {/* TECHNOLOGIES */}
                                             {project.tech && (
                                                 <div className="project-tech">
                                                     {Array.isArray(project.tech)
-                                                        ? project.tech.map((technology, index) => (
-                                                            <span key={`${technology}-${index}`}>
-                                                                {technology}
-                                                            </span>
-                                                        ))
-                                                        : project.tech.split('/').map((technology, index) => (
-                                                            <span key={`${technology.trim()}-${index}`}>
-                                                                {technology.trim()}
-                                                            </span>
-                                                        ))
+                                                        ? project.tech.map(
+                                                            (technology, techIndex) => (
+                                                                <span
+                                                                    key={`${technology}-${techIndex}`}
+                                                                >
+                                                                    {technology}
+                                                                </span>
+                                                            )
+                                                        )
+                                                        : project.tech.split('/').map(
+                                                            (technology, techIndex) => (
+                                                                <span
+                                                                    key={`${technology.trim()}-${techIndex}`}
+                                                                >
+                                                                    {technology.trim()}
+                                                                </span>
+                                                            )
+                                                        )
                                                     }
                                                 </div>
                                             )}
 
+                                            {/* PROJECT LINKS */}
                                             <div className="project-actions">
 
                                                 {project.github &&
@@ -294,7 +290,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
             </section>
 
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
                 .projects-premium {
                     position: relative;
@@ -306,8 +302,14 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         radial-gradient(ellipse at 8% 12%, rgba(183, 197, 255, 0.30), transparent 36%),
                         radial-gradient(ellipse at 92% 65%, rgba(208, 190, 255, 0.25), transparent 35%),
                         linear-gradient(135deg, #f8faff 0%, #f0f4ff 48%, #fbf9ff 100%);
-                    font-family: 'Manrope', sans-serif;
+                    font-family: 'DM Sans', sans-serif;
                     color: #17233e;
+                }
+
+                .projects-premium *,
+                .projects-premium *::before,
+                .projects-premium *::after {
+                    box-sizing: border-box;
                 }
 
                 .projects-background-glow {
@@ -343,6 +345,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     margin: 0 auto;
                 }
 
+                /* HEADER */
+
                 .projects-header {
                     max-width: 850px;
                     margin: 0 auto;
@@ -353,7 +357,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     display: inline-flex;
                     align-items: center;
                     gap: 9px;
-                    margin-bottom: 18px;
+                    margin-bottom: 20px;
                     padding: 9px 16px;
                     border: 1px solid rgba(89, 108, 220, 0.17);
                     border-radius: 50px;
@@ -368,6 +372,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     content: '';
                     width: 7px;
                     height: 7px;
+                    flex-shrink: 0;
                     border-radius: 50%;
                     background: #6b71ed;
                     box-shadow: 0 0 0 4px rgba(107, 113, 237, 0.12);
@@ -378,17 +383,17 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     display: inline-block;
                     margin: 0 0 20px;
                     color: #17233e;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-family: 'Manrope', sans-serif;
                     font-size: clamp(42px, 5.5vw, 66px);
                     font-weight: 800;
-                    letter-spacing: -3px;
-                    line-height: 1.12;
+                    letter-spacing: -2.5px;
+                    line-height: 1.15;
                 }
 
                 .title-decoration {
                     position: absolute;
                     width: 54px;
-                    height: 6px;
+                    height: 5px;
                     bottom: -12px;
                     left: 50%;
                     transform: translateX(-50%);
@@ -402,11 +407,11 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     background-clip: text;
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-family: 'Manrope', sans-serif;
                     font-size: clamp(21px, 3vw, 35px);
                     font-weight: 800;
-                    letter-spacing: -1px;
-                    line-height: 1.35;
+                    letter-spacing: -0.8px;
+                    line-height: 1.4;
                 }
 
                 .projects-intro {
@@ -417,6 +422,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     font-weight: 500;
                     line-height: 1.9;
                 }
+
+                /* FILTERS */
 
                 .projects-filter {
                     display: flex;
@@ -435,18 +442,21 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     border-radius: 13px;
                     background: rgba(255, 255, 255, 0.85);
                     color: #56627c;
-                    font-family: 'Manrope', sans-serif;
+                    font-family: 'DM Sans', sans-serif;
                     font-size: 13px;
                     font-weight: 800;
                     cursor: pointer;
                     box-shadow: 0 5px 18px rgba(49, 68, 116, 0.055);
-                    transition: color 0.3s ease, background 0.3s ease,
-                        border-color 0.3s ease, transform 0.3s ease,
+                    transition:
+                        color 0.3s ease,
+                        background 0.3s ease,
+                        border-color 0.3s ease,
+                        transform 0.3s ease,
                         box-shadow 0.3s ease;
                 }
 
                 .project-filter-btn:hover {
-                    transform: translateY(-4px);
+                    transform: translateY(-3px);
                     border-color: #aab9f6;
                     color: #4d61d6;
                     box-shadow: 0 12px 25px rgba(74, 96, 190, 0.12);
@@ -459,9 +469,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     box-shadow: 0 10px 25px rgba(86, 105, 220, 0.27);
                 }
 
-                .project-filter-btn.active:hover {
-                    box-shadow: 0 14px 30px rgba(86, 105, 220, 0.36);
-                }
+                /* TOOLBAR */
 
                 .projects-toolbar {
                     display: flex;
@@ -474,10 +482,10 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                 .projects-category-title {
                     margin: 0;
                     color: #202d49;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-family: 'Manrope', sans-serif;
                     font-size: 23px;
                     font-weight: 800;
-                    letter-spacing: -0.7px;
+                    letter-spacing: -0.5px;
                 }
 
                 .projects-total {
@@ -490,6 +498,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     color: #5969d8;
                     font-weight: 800;
                 }
+
+                /* PROJECT GRID */
 
                 .projects-grid {
                     display: grid;
@@ -510,17 +520,21 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     box-shadow:
                         0 12px 35px rgba(46, 62, 110, 0.075),
                         0 2px 7px rgba(46, 62, 110, 0.025);
-                    transition: transform 0.35s ease, box-shadow 0.35s ease,
+                    transition:
+                        transform 0.35s ease,
+                        box-shadow 0.35s ease,
                         border-color 0.35s ease;
                 }
 
                 .project-card:hover {
-                    transform: translateY(-8px);
+                    transform: translateY(-7px);
                     border-color: rgba(133, 145, 235, 0.55);
                     box-shadow:
                         0 22px 48px rgba(59, 76, 143, 0.13),
                         0 5px 12px rgba(59, 76, 143, 0.05);
                 }
+
+                /* IMAGE */
 
                 .project-image-wrapper {
                     position: relative;
@@ -531,11 +545,11 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                 }
 
                 .project-image {
+                    display: block;
                     width: 100%;
                     height: 100%;
-                    display: block;
                     object-fit: cover;
-                    transition: transform 0.65s ease;
+                    transition: transform 0.7s ease;
                 }
 
                 .project-card:hover .project-image {
@@ -552,20 +566,21 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     padding: 11px 15px;
                     border: 1px solid rgba(255,255,255,0.7);
                     border-radius: 10px;
-                    background: rgba(255,255,255,0.93);
+                    background: rgba(255,255,255,0.95);
                     color: #4e5fc9;
-                    font-family: 'Manrope', sans-serif;
+                    font-family: 'DM Sans', sans-serif;
                     font-size: 12px;
                     font-weight: 800;
                     cursor: pointer;
                     box-shadow: 0 5px 18px rgba(22, 35, 68, 0.12);
-                    transition: transform 0.25s ease, background 0.25s ease;
+                    transition: transform 0.25s ease;
                 }
 
                 .project-image-action:hover {
                     transform: translateY(-3px);
-                    background: #fff;
                 }
+
+                /* CONTENT */
 
                 .project-content {
                     display: flex;
@@ -599,11 +614,12 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                 .project-title {
                     margin: 0 0 13px;
                     color: #1b2946;
-                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    font-family: 'Manrope', sans-serif;
                     font-size: 22px;
                     font-weight: 800;
-                    letter-spacing: -0.65px;
-                    line-height: 1.35;
+                    letter-spacing: -0.45px;
+                    line-height: 1.4;
+                    overflow-wrap: anywhere;
                 }
 
                 .project-description {
@@ -613,6 +629,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     font-weight: 500;
                     line-height: 1.85;
                 }
+
+                /* TECHNOLOGY TAGS */
 
                 .project-tech {
                     display: flex;
@@ -632,7 +650,16 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     font-size: 11px;
                     font-weight: 800;
                     line-height: 1.4;
+                    transition: all 0.25s ease;
                 }
+
+                .project-tech span:hover {
+                    transform: translateY(-2px);
+                    border-color: #b8c4f5;
+                    background: #e9edff;
+                }
+
+                /* ACTIONS */
 
                 .project-actions {
                     display: flex;
@@ -655,7 +682,9 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     text-decoration: none;
                     font-size: 12px;
                     font-weight: 800;
-                    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                    transition:
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease,
                         background 0.25s ease;
                 }
 
@@ -689,6 +718,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     font-size: 11px;
                     font-weight: 700;
                 }
+
+                /* EMPTY STATE */
 
                 .projects-empty {
                     grid-column: 1 / -1;
@@ -727,6 +758,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     line-height: 1.8;
                 }
 
+                /* ANIMATION */
+
                 @keyframes projectGlow {
                     from {
                         transform: translate3d(0, 0, 0) scale(1);
@@ -735,6 +768,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         transform: translate3d(30px, -25px, 0) scale(1.12);
                     }
                 }
+
+                /* TABLET */
 
                 @media (max-width: 900px) {
                     .projects-premium {
@@ -750,18 +785,16 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     }
                 }
 
+                /* MOBILE */
+
                 @media (max-width: 680px) {
                     .projects-premium {
                         padding: 72px 17px 75px;
                     }
 
-                    .projects-header {
-                        text-align: center;
-                    }
-
                     .projects-main-title {
                         font-size: 45px;
-                        letter-spacing: -2px;
+                        letter-spacing: -1.8px;
                     }
 
                     .projects-subtitle {
@@ -837,10 +870,9 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     .projects-premium *,
                     .projects-premium *::before,
                     .projects-premium *::after {
-                        animation-duration: 0.01ms !important;
-                        animation-iteration-count: 1 !important;
+                        animation: none !important;
+                        transition: none !important;
                         scroll-behavior: auto !important;
-                        transition-duration: 0.01ms !important;
                     }
                 }
             `}</style>
