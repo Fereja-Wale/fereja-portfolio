@@ -47,7 +47,7 @@ const initialState = {
             title: 'CRM Dashboard',
             category: 'React-JS',
             description:
-                'Developed a CRM dashboard that helps organizations manage donor information and donor portal operations through an organized interface.',
+                'Developed a donor management dashboard that brings organizational donor information and portal operations into one interface. Focused on structured data presentation, frontend state management, and integration with a Laravel API.',
             tech: 'React / CSS / Redux Toolkit / Laravel API',
             github: 'Confidential',
             link: 'Confidential',
@@ -60,7 +60,7 @@ const initialState = {
             title: 'DonateNOW',
             category: 'React-JS',
             description:
-                'A donation management platform that allows users to support campaigns, track donations, create recurring contributions, follow charities, and download donation receipts.',
+                'Developed a donation management platform that connects donors with charitable campaigns. Implemented experiences for campaign discovery, donations, recurring contributions, charity following, donation tracking, and receipt downloads, with backend integration through a Laravel API.',
             tech: 'React / CSS / Redux / Laravel API',
             github: 'Confidential',
             link: 'Confidential',
@@ -73,7 +73,7 @@ const initialState = {
             title: 'TRADEMATE',
             category: 'React-JS',
             description:
-                'An e-commerce platform for discovering and purchasing technology and lifestyle products, featuring product browsing and a streamlined shopping experience.',
+                'Built an e-commerce experience for browsing and purchasing technology and lifestyle products. Focused on product discovery, organized product presentation, and a streamlined shopping interface using React and Redux Toolkit.',
             tech: 'React / Redux Toolkit',
             github: '',
             link: 'https://trademate-e9bdc.web.app/',
@@ -86,7 +86,7 @@ const initialState = {
             title: 'Email Templates',
             category: 'UI-Development',
             description:
-                'Designed and developed responsive HTML email templates with structured layouts and reusable CSS styling.',
+                'Designed and developed HTML email templates with structured layouts and reusable CSS styling. Focused on presenting information clearly and creating consistent email interfaces for common user communications.',
             tech: 'HTML / CSS',
             github: '',
             link: '',
@@ -99,7 +99,7 @@ const initialState = {
             title: 'Metronic Dashboard',
             category: 'UI-Development',
             description:
-                'Recreated a modern administrative dashboard using React and CSS, focusing on layout consistency and reusable interface components.',
+                'Recreated an administrative dashboard interface with React and CSS. Translated an established dashboard design into reusable components, organized page layouts, and consistent interface elements.',
             tech: 'React / CSS',
             github: 'https://github.com/Fereja-Wale/metronic-dashboard-main',
             link: 'https://metronic-dashboard-5d523.web.app/',
@@ -112,7 +112,7 @@ const initialState = {
             title: 'Azeel Solutions',
             category: 'UI-Development',
             description:
-                'Converted a PSD design into a responsive website using HTML and CSS, translating design specifications into a functional interface.',
+                'Transformed a PSD design into a functional website using HTML and CSS. Converted visual design specifications into structured page layouts and a responsive frontend experience.',
             tech: 'HTML / CSS',
             github: '',
             link: 'https://azeelsolutions.web.app/',
@@ -125,7 +125,7 @@ const initialState = {
             title: 'Simplex Pharmacy',
             category: 'UI-Development',
             description:
-                'Developed a pharmacy website interface using React and CSS, translating a provided design into reusable frontend components.',
+                'Developed a pharmacy website interface using React and CSS. Focused on translating the supplied design into reusable frontend components and a clear, organized user experience.',
             tech: 'React / CSS',
             github: 'https://github.com/Fereja-Wale/simplex-pharmacy-',
             link: 'https://github.com/Fereja-Wale/simplex-pharmacy-',
@@ -138,7 +138,7 @@ const initialState = {
             title: 'Virtual Exhibition',
             category: 'UI-Development',
             description:
-                'Developed the landing page and authentication flows for an online exhibition platform, including signup and login interfaces.',
+                'Developed the landing page and user authentication interfaces for an online exhibition platform. Implemented signup and login experiences and translated the platform design into reusable React components.',
             tech: 'React / CSS',
             github: '',
             link: 'https://virtualexhibitionwithevents.web.app/',
@@ -151,7 +151,7 @@ const initialState = {
             title: 'Build My Ummah',
             category: 'UI-Development',
             description:
-                'Converted a PSD design into a website using HTML and CSS, focusing on responsive layouts and structured page styling.',
+                'Converted a PSD design into a complete website interface using HTML and CSS. Focused on responsive page structure, visual consistency, and translating design requirements into a working frontend.',
             tech: 'HTML / CSS',
             github: 'https://github.com/Fereja-Wale/Ummah-website',
             link: 'https://github.com/Fereja-Wale/Ummah-website',
@@ -164,7 +164,7 @@ const initialState = {
             title: 'Jobya',
             category: 'UI-Development',
             description:
-                'Built a job search website landing page using React and CSS, creating a clean interface for presenting job search services.',
+                'Built a job search service landing page using React and CSS. Organized the interface to present the service clearly, guide visitors through its content, and create an accessible user experience.',
             tech: 'React / CSS',
             github: 'https://github.com/Fereja-Wale/JOBYA-fere',
             link: '',
@@ -177,7 +177,7 @@ const initialState = {
             title: 'Book Store',
             category: 'React-JS',
             description:
-                'Developed a book listing application that connects to an API and allows users to retrieve and create book records.',
+                'Developed an API-connected book management application. Implemented book listing and data operations for retrieving and creating book records, demonstrating frontend state management and REST API integration.',
             tech: 'React / Redux / REST API',
             github: 'https://github.com/Fereja-Wale/book-store',
             link: '',
@@ -190,7 +190,7 @@ const initialState = {
             title: 'Travel Agency',
             category: 'UI-Development',
             description:
-                'Converted a travel agency design into a React website, building structured page layouts and reusable interface components.',
+                'Converted a travel agency design into a React website, building structured page layouts and reusable interface components. Focused on presenting travel-related information through a clear and organized website experience.',
             tech: 'React / CSS',
             github: 'https://github.com/Fereja-Wale/Travel-agency',
             link: 'https://reactsite-483eb.web.app/',
@@ -203,7 +203,7 @@ const initialState = {
             title: 'Saylani Home Page',
             category: 'UI-Development',
             description:
-                'Developed a website homepage as part of practical frontend training, using HTML and CSS to implement the provided design.',
+                'Implemented a website homepage as part of practical frontend development work. Translated the provided design into a structured HTML and CSS interface, focusing on layout, styling, and visual consistency.',
             tech: 'HTML / CSS',
             github: 'https://github.com/Fereja-Wale/Saylani-homepage',
             link: 'https://saylani-template.web.app/',
@@ -216,7 +216,7 @@ const initialState = {
             title: 'E-commerce Application',
             category: 'Firebase',
             description:
-                'Built an e-commerce application with user registration, product purchasing, Firebase integration, and payment options through Stripe or cash on delivery.',
+                'Built a full-stack e-commerce application with user registration, product purchasing, and Firebase integration. Connected the frontend with backend functionality and implemented payment options through Stripe and cash on delivery.',
             tech: 'React / Firebase / Node.js / Stripe',
             github: 'https://github.com/Fereja-Wale/e-commerce-app',
             link: 'https://ecommerce-app-with-react-hooks.herokuapp.com/',
@@ -229,7 +229,7 @@ const initialState = {
             title: 'COVID Statistics',
             category: 'React-JS',
             description:
-                'Developed a dashboard that allows users to explore COVID-19 statistics for Asian countries using external API data.',
+                'Developed a data-driven dashboard that retrieves COVID-19 statistics through an external REST API. Used React and Redux to organize application data and present statistics for countries across Asia.',
             tech: 'React / Redux / REST API',
             github: 'https://github.com/Fereja-Wale/covid-stats-dev',
             link: 'https://covid-stats-debc3.web.app/',
@@ -242,7 +242,7 @@ const initialState = {
             title: 'Space Travelers Hub',
             category: 'React-JS',
             description:
-                'Built a space travel web application using live SpaceX API data, allowing users to explore commercial and scientific space travel services.',
+                'Built a space travel web application powered by SpaceX API data. Integrated external data into a React and Redux application to let users explore commercial and scientific space travel services.',
             tech: 'React / Redux / SpaceX API',
             github: 'https://github.com/Fereja-Wale/space-traveler-hub',
             link: 'https://space-travelers-s-hub.web.app/',
