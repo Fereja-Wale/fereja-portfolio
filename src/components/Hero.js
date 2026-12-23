@@ -4,880 +4,1072 @@ import { motion } from "framer-motion";
 import hero5 from "../images/hero-5.png";
 import Resume from "../images/resume.pdf";
 
-const reveal = {
-    hidden: { opacity: 0, y: 28 },
+const technologies = [
+    "React.js",
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "Docker",
+    "Linux",
+    "Windows Server",
+    "DevOps",
+    "PostgreSQL"
+];
+
+const letterVariants = {
+    hidden: {
+        opacity: 0,
+        y: 65,
+        rotateX: -70
+    },
     visible: {
         opacity: 1,
         y: 0,
+        rotateX: 0,
         transition: {
-            duration: 0.75,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1]
+        }
+    }
 };
 
-const contentContainer = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.15,
-            delayChildren: 0.15,
-        },
-    },
-};
+const AnimatedText = ({ text, delay = 0, className = "" }) => (
+    <span className={className} aria-label={text}>
+        <span aria-hidden="true">
+            {Array.from(text).map((letter, index) => (
+                <motion.span
+                    key={`${letter}-${index}`}
+                    className="hero-letter"
+                    variants={letterVariants}
+                    initial="hidden"
+                    animate="visible"
+                    transition={{
+                        delay: delay + index * 0.035
+                    }}
+                >
+                    {letter === " " ? "\u00A0" : letter}
+                </motion.span>
+            ))}
+        </span>
+    </span>
+);
 
 export const Hero = () => {
     return (
-        <section className="hero-premium-final">
+        <>
+            <section className="hero-motion" id="home">
+
+                {/* BACKGROUND */}
+                <div className="hero-grid-pattern" />
+                <div className="hero-light hero-light-one" />
+                <div className="hero-light hero-light-two" />
+                <div className="hero-light hero-light-three" />
+
+                <div className="hero-top-line">
+                    <span>PORTFOLIO / 2026</span>
+                    <span>SOFTWARE · SYSTEMS · ENGINEERING</span>
+                </div>
+
+                <div className="hero-main">
+
+                    {/* LEFT CONTENT */}
+                    <div className="hero-content">
+
+                        <motion.div
+                            className="hero-status"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7 }}
+                        >
+                            <span className="status-pulse" />
+                            OPEN TO REMOTE &amp; CONTRACT OPPORTUNITIES
+                        </motion.div>
+
+                        <motion.p
+                            className="hero-greeting"
+                            initial={{ opacity: 0, x: -30 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                        >
+                            Hello, I'm <strong>Fereja Wale</strong>
+                        </motion.p>
+
+                        <h1 className="hero-title">
+                            <span className="hero-title-first">
+                                <AnimatedText
+                                    text="DevOps, Systems &"
+                                    delay={0.35}
+                                />
+                            </span>
+
+                            <span className="hero-title-gradient">
+                                <AnimatedText
+                                    text="Full-Stack"
+                                    delay={0.85}
+                                />
+                            </span>
+
+                            <span className="hero-title-gradient hero-title-last">
+                                <AnimatedText
+                                    text="Software Engineer"
+                                    delay={1.2}
+                                />
+                            </span>
+                        </h1>
+
+                        <motion.p
+                            className="hero-description"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 1.5 }}
+                        >
+                            I build scalable software applications and reliable
+                            IT infrastructure, combining software engineering,
+                            systems administration, and automation to solve
+                            real-world technical challenges.
+                        </motion.p>
+
+                        {/* EXPERIENCE */}
+                        <motion.div
+                            className="hero-stats"
+                            initial={{ opacity: 0, y: 25 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 1.7 }}
+                        >
+                            <div className="hero-stat">
+                                <strong>7+</strong>
+                                <span>Years experience</span>
+                            </div>
+
+                            <div className="hero-stat-divider" />
+
+                            <div className="hero-stat">
+                                <strong>Full-Stack</strong>
+                                <span>Development</span>
+                            </div>
+
+                            <div className="hero-stat-divider" />
+
+                            <div className="hero-stat">
+                                <strong>IT &amp; DevOps</strong>
+                                <span>Infrastructure</span>
+                            </div>
+                        </motion.div>
+
+                        {/* RESUME */}
+                        <motion.div
+                            className="hero-actions"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 1.9 }}
+                        >
+                            <motion.a
+                                href={Resume}
+                                download="Fereja_Wale_Nega_Resume.pdf"
+                                className="hero-resume"
+                                whileHover={{
+                                    y: -5,
+                                    scale: 1.025
+                                }}
+                                whileTap={{ scale: 0.96 }}
+                            >
+                                Get My Resume
+                                <span>↗</span>
+                            </motion.a>
+
+                            <a href="#projects" className="hero-work-link">
+                                Explore my work
+                                <span>↓</span>
+                            </a>
+                        </motion.div>
+                    </div>
+
+                    {/* RIGHT VISUAL */}
+                    <motion.div
+                        className="hero-art"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85,
+                            x: 70
+                        }}
+                        animate={{
+                            opacity: 1,
+                            scale: 1,
+                            x: 0
+                        }}
+                        transition={{
+                            duration: 1.2,
+                            delay: 0.4,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+                    >
+                        <div className="hero-art-glow" />
+
+                        <div className="hero-orbit hero-orbit-one" />
+                        <div className="hero-orbit hero-orbit-two" />
+
+                        <div className="hero-art-frame">
+                            <img
+                                src={hero5}
+                                alt="Software engineering and IT infrastructure"
+                            />
+                        </div>
+
+                        {/* FLOATING TECH LABELS */}
+                        <motion.div
+                            className="hero-float-card hero-float-top"
+                            animate={{
+                                y: [0, -13, 0],
+                                rotate: [0, 2, 0]
+                            }}
+                            transition={{
+                                duration: 5,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                        >
+                            <span className="float-symbol">✦</span>
+                            <span>Software Engineering</span>
+                        </motion.div>
+
+                        <motion.div
+                            className="hero-float-card hero-float-bottom"
+                            animate={{
+                                y: [0, 12, 0],
+                                rotate: [0, -2, 0]
+                            }}
+                            transition={{
+                                duration: 5.5,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                        >
+                            <span className="float-symbol">✓</span>
+                            <span>Systems &amp; DevOps</span>
+                        </motion.div>
+
+                        <motion.div
+                            className="hero-floating-code code-one"
+                            animate={{
+                                y: [0, -15, 0],
+                                rotate: [0, 8, 0]
+                            }}
+                            transition={{
+                                duration: 6,
+                                repeat: Infinity
+                            }}
+                        >
+                            {"</>"}
+                        </motion.div>
+
+                        <motion.div
+                            className="hero-floating-code code-two"
+                            animate={{
+                                y: [0, 12, 0],
+                                rotate: [0, -8, 0]
+                            }}
+                            transition={{
+                                duration: 5,
+                                repeat: Infinity
+                            }}
+                        >
+                            {"{ }"}
+                        </motion.div>
+                    </motion.div>
+                </div>
+
+                {/* TECHNOLOGY MARQUEE */}
+                <div className="hero-marquee">
+                    <div className="hero-marquee-heading">
+                        TECHNOLOGIES &amp; EXPERTISE
+                    </div>
+
+                    <div className="hero-marquee-window">
+                        <div className="hero-marquee-track">
+                            {[...technologies, ...technologies].map(
+                                (technology, index) => (
+                                    <span
+                                        className="hero-marquee-item"
+                                        key={`${technology}-${index}`}
+                                    >
+                                        {technology}
+                                        <i>✳</i>
+                                    </span>
+                                )
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                {/* SCROLL INDICATOR */}
+                <motion.a
+                    href="#about"
+                    className="hero-scroll"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 2.2 }}
+                >
+                    <span className="scroll-line">
+                        <span />
+                    </span>
+                    SCROLL TO EXPLORE
+                </motion.a>
+            </section>
 
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-                .hero-premium-final {
+                .hero-motion {
+                    --hero-ink: #172440;
+                    --hero-muted: #68758d;
+                    --hero-blue: #496ce2;
+                    --hero-purple: #9160df;
+
                     position: relative;
                     isolation: isolate;
-                    display: grid;
-                    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-                    align-items: center;
-                    gap: clamp(25px, 4vw, 65px);
-
                     width: 100%;
-                    min-width: 0;
-                    min-height: min(760px, calc(100svh - 75px));
-
-                    padding: clamp(65px, 8vw, 105px) clamp(25px, 7vw, 105px);
-                    margin: 0;
-
+                    min-height: 760px;
+                    padding: 30px clamp(25px, 7vw, 110px) 35px;
                     overflow: hidden;
                     box-sizing: border-box;
-
                     background:
-                        radial-gradient(
-                            ellipse at 8% 10%,
-                            rgba(126, 158, 255, .20),
-                            transparent 38%
-                        ),
-                        radial-gradient(
-                            ellipse at 90% 12%,
-                            rgba(188, 150, 255, .20),
-                            transparent 34%
-                        ),
-                        radial-gradient(
-                            ellipse at 78% 95%,
-                            rgba(91, 193, 245, .16),
-                            transparent 40%
-                        ),
-                        linear-gradient(
-                            125deg,
-                            #fbfcff 0%,
-                            #f1f4ff 48%,
-                            #faf7ff 100%
-                        );
-
-                    font-family: 'Inter', sans-serif;
+                        radial-gradient(ellipse at 12% 20%, rgba(125, 163, 255, .22), transparent 35%),
+                        radial-gradient(ellipse at 90% 10%, rgba(193, 158, 255, .22), transparent 36%),
+                        linear-gradient(125deg, #fbfcff 0%, #f0f4ff 50%, #fcf8ff 100%);
+                    color: var(--hero-ink);
+                    font-family: 'DM Sans', sans-serif;
                 }
 
-                .hero-premium-final *,
-                .hero-premium-final *::before,
-                .hero-premium-final *::after {
+                .hero-motion *,
+                .hero-motion *::before,
+                .hero-motion *::after {
                     box-sizing: border-box;
                 }
 
-                /* BACKGROUND LIGHT EFFECTS */
+                .hero-grid-pattern {
+                    position: absolute;
+                    inset: 0;
+                    z-index: -1;
+                    pointer-events: none;
+                    opacity: .23;
+                    background-image:
+                        linear-gradient(rgba(104, 126, 196, .09) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(104, 126, 196, .09) 1px, transparent 1px);
+                    background-size: 65px 65px;
+                    mask-image: linear-gradient(to bottom, black, transparent 90%);
+                    animation: heroGridMove 28s linear infinite;
+                }
 
-                .hero-premium-final .hero-orb {
+                @keyframes heroGridMove {
+                    from { background-position: 0 0; }
+                    to { background-position: 65px 65px; }
+                }
+
+                .hero-light {
                     position: absolute;
                     z-index: -1;
                     border-radius: 50%;
+                    filter: blur(65px);
                     pointer-events: none;
-                    filter: blur(3px);
+                    animation: heroLightDrift 13s ease-in-out infinite alternate;
                 }
 
-                .hero-premium-final .hero-orb-one {
-                    width: 250px;
-                    height: 250px;
-                    top: 8%;
-                    left: 35%;
-                    background: rgba(117, 145, 255, .09);
-                    animation: heroOrbFloat 10s ease-in-out infinite;
+                .hero-light-one {
+                    width: 320px;
+                    height: 320px;
+                    top: 5%;
+                    left: 30%;
+                    background: rgba(109, 139, 255, .13);
                 }
 
-                .hero-premium-final .hero-orb-two {
-                    width: 190px;
-                    height: 190px;
-                    right: 5%;
+                .hero-light-two {
+                    width: 280px;
+                    height: 280px;
+                    right: -90px;
+                    bottom: 4%;
+                    background: rgba(174, 122, 255, .16);
+                    animation-delay: -5s;
+                }
+
+                .hero-light-three {
+                    width: 200px;
+                    height: 200px;
+                    left: -100px;
                     bottom: 5%;
-                    background: rgba(180, 135, 255, .12);
-                    animation: heroOrbFloat 12s ease-in-out infinite reverse;
+                    background: rgba(67, 190, 238, .13);
+                    animation-delay: -8s;
                 }
 
-                .hero-premium-final .hero-orb-three {
-                    width: 130px;
-                    height: 130px;
-                    top: 65%;
-                    left: 3%;
-                    background: rgba(64, 193, 235, .10);
-                    animation: heroOrbFloat 9s ease-in-out infinite;
+                @keyframes heroLightDrift {
+                    from { transform: translate(0, 0) scale(.9); }
+                    to { transform: translate(35px, -35px) scale(1.2); }
                 }
 
-                @keyframes heroOrbFloat {
-                    0%, 100% {
-                        transform: translate(0, 0) scale(1);
-                    }
-                    50% {
-                        transform: translate(25px, -30px) scale(1.12);
-                    }
+                .hero-top-line {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 20px;
+                    max-width: 1500px;
+                    margin: 0 auto;
+                    padding-bottom: 18px;
+                    border-bottom: 1px solid rgba(105, 123, 171, .15);
+                    color: #8994aa;
+                    font-size: 9px;
+                    font-weight: 800;
+                    letter-spacing: 2px;
                 }
 
-                /* COPY */
+                .hero-main {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+                    align-items: center;
+                    gap: clamp(35px, 5vw, 80px);
+                    max-width: 1500px;
+                    min-height: 590px;
+                    margin: 0 auto;
+                    padding: 65px 0 50px;
+                }
 
-                .hero-premium-final .hero-copy {
+                .hero-content {
                     position: relative;
-                    z-index: 2;
-                    width: 100%;
-                    max-width: 730px;
+                    z-index: 3;
                     min-width: 0;
                 }
 
-                /* AVAILABILITY BADGE */
-
-                .hero-premium-final .hero-eyebrow {
+                .hero-status {
                     display: inline-flex;
                     align-items: center;
-                    gap: 10px;
-                    max-width: 100%;
-                    margin-bottom: 28px;
-                    padding: 11px 17px;
-
-                    color: #435dba;
-                    background: rgba(255, 255, 255, .75);
-                    border: 1px solid rgba(83, 104, 232, .19);
+                    gap: 11px;
+                    margin-bottom: 30px;
+                    padding: 12px 17px;
+                    border: 1px solid rgba(84, 111, 216, .17);
                     border-radius: 50px;
-
-                    box-shadow: 0 6px 20px rgba(66, 88, 170, .07);
-
+                    background: rgba(255, 255, 255, .78);
+                    box-shadow: 0 8px 25px rgba(64, 84, 150, .07);
+                    color: #4e63b7;
                     font-size: 10px;
                     font-weight: 800;
-                    letter-spacing: 1.2px;
+                    letter-spacing: 1.1px;
                 }
 
-                .hero-premium-final .hero-eyebrow-dot {
+                .status-pulse {
                     position: relative;
                     width: 8px;
                     height: 8px;
                     flex-shrink: 0;
                     border-radius: 50%;
                     background: #20c997;
-                    box-shadow: 0 0 12px rgba(32, 201, 151, .55);
+                    box-shadow: 0 0 0 5px rgba(32, 201, 151, .13);
                 }
 
-                .hero-premium-final .hero-eyebrow-dot::after {
-                    content: '';
+                .status-pulse::after {
                     position: absolute;
-                    inset: -4px;
-                    border: 1px solid rgba(32, 201, 151, .5);
+                    content: '';
+                    inset: -5px;
+                    border: 1px solid #20c997;
                     border-radius: 50%;
-                    animation: heroPulse 2s infinite;
+                    animation: statusPulse 2s infinite;
                 }
 
-                @keyframes heroPulse {
-                    0% {
-                        transform: scale(.8);
-                        opacity: 1;
-                    }
-                    100% {
-                        transform: scale(1.9);
-                        opacity: 0;
-                    }
+                @keyframes statusPulse {
+                    to { transform: scale(2); opacity: 0; }
                 }
 
-                /* GREETING */
-
-                .hero-premium-final .hero-greeting {
-                    margin: 0 0 14px;
-                    color: #465575;
+                .hero-greeting {
+                    margin: 0 0 13px;
+                    color: #586681;
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(26px, 3vw, 37px);
+                    font-size: clamp(25px, 3vw, 36px);
                     font-weight: 600;
-                    line-height: 1.3;
-                    letter-spacing: -1.3px;
+                    letter-spacing: -1.5px;
                 }
 
-                .hero-premium-final .hero-greeting strong {
-                    color: #536be0;
+                .hero-greeting strong {
+                    color: #536ce0;
                     font-weight: 800;
                 }
 
-                /* MAIN ANIMATED TITLE */
-
-                .hero-premium-final .hero-main-title {
-                    max-width: 750px;
+                .hero-title {
                     margin: 0;
-
-                    color: #182541;
+                    color: var(--hero-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(37px, 4.2vw, 59px);
+                    font-size: clamp(42px, 5.1vw, 72px);
                     font-weight: 800;
-                    line-height: 1.16;
-                    letter-spacing: -2.4px;
-
-                    overflow-wrap: break-word;
+                    letter-spacing: -3.8px;
+                    line-height: 1.12;
+                    perspective: 700px;
                 }
 
-                .hero-premium-final .hero-title-line {
+                .hero-title-first,
+                .hero-title-gradient {
                     display: block;
+                    overflow: hidden;
+                    padding-bottom: 3px;
                 }
 
-                .hero-premium-final .hero-title-highlight {
-                    display: block;
+                .hero-title-gradient {
                     width: fit-content;
                     max-width: 100%;
-
-                    color: #536de5;
                     background: linear-gradient(
-                        100deg,
-                        #4965db 0%,
-                        #8460e7 35%,
-                        #389bdc 65%,
-                        #4965db 100%
+                        105deg,
+                        #4269df,
+                        #8b5fdf,
+                        #389fda,
+                        #4269df
                     );
-
-                    background-size: 250% auto;
+                    background-size: 300% 100%;
                     background-clip: text;
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
-
-                    animation: heroGradientMove 6s linear infinite;
+                    animation: heroTextFlow 7s linear infinite;
                 }
 
-                @keyframes heroGradientMove {
-                    0% {
-                        background-position: 0% center;
-                    }
-                    100% {
-                        background-position: 250% center;
-                    }
+                .hero-letter {
+                    display: inline-block;
+                    transform-origin: 50% 100%;
                 }
 
-                /* SUMMARY */
+                @keyframes heroTextFlow {
+                    from { background-position: 0% center; }
+                    to { background-position: 300% center; }
+                }
 
-                .hero-premium-final .hero-summary {
-                    max-width: 600px;
-                    margin: 24px 0 0;
-
-                    color: #63718b;
-                    font-family: 'Inter', sans-serif;
+                .hero-description {
+                    max-width: 620px;
+                    margin: 25px 0 0;
+                    color: var(--hero-muted);
                     font-size: 15px;
                     font-weight: 400;
                     line-height: 1.95;
                 }
 
-                /* PROOF POINTS */
-
-                .hero-premium-final .hero-proof {
+                .hero-stats {
                     display: flex;
-                    align-items: center;
                     flex-wrap: wrap;
-                    gap: 20px;
+                    align-items: center;
+                    gap: 22px;
                     margin-top: 32px;
                 }
 
-                .hero-premium-final .hero-proof-item {
+                .hero-stat {
                     display: flex;
                     flex-direction: column;
                     gap: 6px;
                 }
 
-                .hero-premium-final .hero-proof-number {
-                    color: #263657;
+                .hero-stat strong {
+                    color: #263653;
                     font-family: 'Manrope', sans-serif;
                     font-size: 18px;
                     font-weight: 800;
-                    letter-spacing: -.5px;
                 }
 
-                .hero-premium-final .hero-proof-label {
-                    color: #8490a8;
+                .hero-stat span {
+                    color: #8490a6;
                     font-size: 9px;
                     font-weight: 800;
                     letter-spacing: .8px;
                     text-transform: uppercase;
                 }
 
-                .hero-premium-final .hero-proof-divider {
+                .hero-stat-divider {
                     width: 1px;
-                    height: 38px;
-                    background: linear-gradient(
-                        to bottom,
-                        transparent,
-                        #c8d1eb,
-                        transparent
-                    );
+                    height: 37px;
+                    background: #d4dcef;
                 }
 
-                /* RESUME BUTTON */
-
-                .hero-premium-final .hero-cta-row {
+                .hero-actions {
                     display: flex;
-                    margin-top: 37px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 25px;
+                    margin-top: 36px;
                 }
 
-                .hero-premium-final .hero-resume-link {
-                    position: relative;
+                .hero-resume {
                     display: inline-flex;
-                    justify-content: center;
                     align-items: center;
-                    gap: 20px;
-
-                    min-width: 205px;
-                    min-height: 57px;
-                    padding: 0 25px;
-
-                    overflow: hidden;
-
-                    color: #ffffff;
-                    background: linear-gradient(
-                        110deg,
-                        #536de5,
-                        #8460e6,
-                        #429bdf
-                    );
-
-                    background-size: 200% auto;
-                    border: 0;
-                    border-radius: 13px;
-
-                    font-family: 'Inter', sans-serif;
-                    font-size: 14px;
+                    justify-content: center;
+                    gap: 22px;
+                    min-height: 56px;
+                    padding: 0 23px;
+                    border-radius: 12px;
+                    background: linear-gradient(110deg, #456de4, #8b60e2);
+                    box-shadow: 0 12px 28px rgba(83, 104, 220, .24);
+                    color: white;
+                    font-size: 13px;
                     font-weight: 800;
                     text-decoration: none;
-                    white-space: nowrap;
-
-                    box-shadow: 0 12px 28px rgba(83, 104, 232, .25);
-
-                    transition:
-                        background-position .5s ease,
-                        box-shadow .3s ease,
-                        transform .3s ease;
+                    transition: box-shadow .3s ease;
                 }
 
-                .hero-premium-final .hero-resume-link:hover {
-                    background-position: right center;
-                    color: #ffffff;
-                    box-shadow: 0 17px 35px rgba(83, 104, 232, .35);
-                    transform: translateY(-4px);
+                .hero-resume span {
+                    display: grid;
+                    place-items: center;
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,.2);
+                    font-size: 17px;
                 }
 
-                .hero-premium-final .hero-cta-arrow {
+                .hero-resume:hover {
+                    color: white;
+                    box-shadow: 0 17px 35px rgba(83, 104, 220, .35);
+                }
+
+                .hero-work-link {
                     display: inline-flex;
                     align-items: center;
-                    justify-content: center;
-                    width: 27px;
-                    height: 27px;
-                    color: #ffffff;
-                    background: rgba(255,255,255,.18);
-                    border-radius: 50%;
-                    font-size: 17px;
-                    transition: transform .3s ease;
+                    gap: 10px;
+                    color: #5367bb;
+                    font-size: 12px;
+                    font-weight: 800;
+                    text-decoration: none;
+                    transition: gap .3s ease;
                 }
 
-                .hero-premium-final .hero-resume-link:hover .hero-cta-arrow {
-                    transform: translateX(4px);
+                .hero-work-link:hover {
+                    gap: 16px;
                 }
 
-                /* IMAGE AREA */
-
-                .hero-premium-final .hero-visual {
+                .hero-art {
                     position: relative;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-
-                    width: 100%;
+                    display: grid;
+                    place-items: center;
                     min-width: 0;
-                    aspect-ratio: 1.15 / 1;
-                }
-
-                .hero-premium-final .hero-visual-glow {
-                    position: absolute;
-                    width: 82%;
-                    height: 82%;
-                    border-radius: 50%;
-
-                    background: radial-gradient(
-                        circle,
-                        rgba(112, 143, 255, .25),
-                        rgba(167, 131, 255, .12) 45%,
-                        transparent 72%
-                    );
-
-                    filter: blur(35px);
-                    animation: heroImageGlow 6s ease-in-out infinite alternate;
-                }
-
-                @keyframes heroImageGlow {
-                    from {
-                        transform: scale(.9);
-                        opacity: .65;
-                    }
-                    to {
-                        transform: scale(1.12);
-                        opacity: 1;
-                    }
-                }
-
-                .hero-premium-final .hero-image-frame {
-                    position: relative;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-
                     width: 100%;
-                    max-width: 550px;
-                    aspect-ratio: 1 / .9;
-
-                    border: 1px solid rgba(255,255,255,.85);
-                    border-radius: 35px;
-
-                    background: linear-gradient(
-                        145deg,
-                        rgba(255,255,255,.62),
-                        rgba(255,255,255,.22)
-                    );
-
-                    box-shadow:
-                        0 25px 65px rgba(70, 88, 160, .12),
-                        inset 0 1px 0 rgba(255,255,255,.9);
-
-                    backdrop-filter: blur(10px);
-                    -webkit-backdrop-filter: blur(10px);
+                    aspect-ratio: 1 / 1;
+                    perspective: 1000px;
                 }
 
-                .hero-premium-final .hero-visual img {
-                    position: relative;
-                    display: block;
+                .hero-art-glow {
+                    position: absolute;
+                    width: 85%;
+                    height: 85%;
+                    border-radius: 50%;
+                    background: radial-gradient(circle, rgba(104, 132, 255, .27), rgba(164, 128, 255, .12) 50%, transparent 72%);
+                    filter: blur(35px);
+                    animation: artGlow 5s ease-in-out infinite alternate;
+                }
 
+                @keyframes artGlow {
+                    from { transform: scale(.85); opacity: .65; }
+                    to { transform: scale(1.15); opacity: 1; }
+                }
+
+                .hero-art-frame {
+                    position: relative;
+                    z-index: 1;
+                    display: grid;
+                    place-items: center;
+                    width: 91%;
+                    height: 83%;
+                    overflow: hidden;
+                    border: 1px solid rgba(255,255,255,.9);
+                    border-radius: 30px;
+                    background: rgba(255,255,255,.58);
+                    box-shadow: 0 30px 75px rgba(66, 82, 145, .15);
+                    backdrop-filter: blur(12px);
+                    animation: artFloat 7s ease-in-out infinite;
+                }
+
+                .hero-art-frame img {
+                    display: block;
                     width: 100%;
                     height: 100%;
-                    max-height: 480px;
-
                     object-fit: contain;
-                    border: 0;
-                    border-radius: 20px;
-
-                    filter: drop-shadow(0 20px 25px rgba(63, 82, 140, .13));
-
-                    animation: heroImageFloat 6s ease-in-out infinite;
+                    filter: drop-shadow(0 15px 25px rgba(48, 70, 140, .12));
                 }
 
-                @keyframes heroImageFloat {
-                    0%, 100% {
-                        transform: translateY(0);
-                    }
-                    50% {
-                        transform: translateY(-12px);
-                    }
+                @keyframes artFloat {
+                    0%, 100% { transform: translateY(0) rotate(-1deg); }
+                    50% { transform: translateY(-12px) rotate(1deg); }
                 }
 
-                /* DECORATIVE IMAGE DETAILS */
-
-                .hero-premium-final .hero-floating-label {
+                .hero-orbit {
                     position: absolute;
-                    z-index: 2;
+                    z-index: 0;
+                    width: 105%;
+                    height: 105%;
+                    border: 1px solid rgba(108, 130, 221, .18);
+                    border-radius: 50%;
+                    pointer-events: none;
+                }
+
+                .hero-orbit-one {
+                    transform: rotate(-22deg) scaleY(.55);
+                    animation: orbitSpin 25s linear infinite;
+                }
+
+                .hero-orbit-two {
+                    width: 115%;
+                    height: 115%;
+                    transform: rotate(35deg) scaleY(.6);
+                    border-style: dashed;
+                    opacity: .6;
+                    animation: orbitSpin 40s linear infinite reverse;
+                }
+
+                @keyframes orbitSpin {
+                    from { rotate: 0deg; }
+                    to { rotate: 360deg; }
+                }
+
+                .hero-float-card {
+                    position: absolute;
+                    z-index: 4;
                     display: flex;
                     align-items: center;
-                    gap: 9px;
-
+                    gap: 10px;
                     padding: 12px 16px;
-
-                    color: #40527c;
-                    background: rgba(255,255,255,.92);
-                    border: 1px solid rgba(83,104,232,.12);
+                    border: 1px solid rgba(255,255,255,.9);
                     border-radius: 13px;
-
-                    box-shadow: 0 12px 28px rgba(63, 82, 140, .12);
-
+                    background: rgba(255,255,255,.94);
+                    box-shadow: 0 12px 30px rgba(47, 64, 120, .13);
+                    color: #435474;
                     font-size: 11px;
                     font-weight: 800;
                     white-space: nowrap;
-
-                    animation: heroLabelFloat 5s ease-in-out infinite;
                 }
 
-                .hero-premium-final .hero-floating-label-one {
-                    top: 14%;
-                    left: -5%;
+                .hero-float-top {
+                    top: 15%;
+                    left: -4%;
                 }
 
-                .hero-premium-final .hero-floating-label-two {
-                    right: -4%;
-                    bottom: 15%;
-                    animation-delay: -2.5s;
+                .hero-float-bottom {
+                    right: -3%;
+                    bottom: 14%;
                 }
 
-                .hero-premium-final .hero-label-icon {
+                .float-symbol {
+                    display: grid;
+                    place-items: center;
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 8px;
+                    background: linear-gradient(135deg, #526fe3, #9865df);
+                    color: white;
+                }
+
+                .hero-floating-code {
+                    position: absolute;
+                    z-index: 3;
+                    display: grid;
+                    place-items: center;
+                    width: 57px;
+                    height: 57px;
+                    border: 1px solid rgba(255,255,255,.9);
+                    border-radius: 16px;
+                    background: rgba(255,255,255,.85);
+                    box-shadow: 0 10px 25px rgba(65, 80, 145, .1);
+                    color: #6474d9;
+                    font-family: monospace;
+                    font-size: 22px;
+                    font-weight: 800;
+                }
+
+                .code-one {
+                    top: 4%;
+                    right: 16%;
+                }
+
+                .code-two {
+                    bottom: 3%;
+                    left: 13%;
+                }
+
+                .hero-marquee {
+                    position: relative;
+                    max-width: 1500px;
+                    margin: 5px auto 0;
+                    padding: 21px 0 16px;
+                    overflow: hidden;
+                    border-top: 1px solid rgba(105, 123, 171, .16);
+                    border-bottom: 1px solid rgba(105, 123, 171, .16);
+                }
+
+                .hero-marquee-heading {
+                    margin-bottom: 17px;
+                    color: #8b96ac;
+                    font-size: 9px;
+                    font-weight: 800;
+                    letter-spacing: 2px;
+                }
+
+                .hero-marquee-window {
+                    overflow: hidden;
+                    width: 100%;
+                    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+                }
+
+                .hero-marquee-track {
+                    display: flex;
+                    align-items: center;
+                    width: max-content;
+                    animation: marqueeMove 35s linear infinite;
+                }
+
+                .hero-marquee-window:hover .hero-marquee-track {
+                    animation-play-state: paused;
+                }
+
+                .hero-marquee-item {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 34px;
+                    padding-right: 34px;
+                    color: #52617f;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 14px;
+                    font-weight: 800;
+                    white-space: nowrap;
+                }
+
+                .hero-marquee-item i {
+                    color: #8b6be0;
+                    font-size: 14px;
+                    font-style: normal;
+                }
+
+                @keyframes marqueeMove {
+                    from { transform: translateX(0); }
+                    to { transform: translateX(-50%); }
+                }
+
+                .hero-scroll {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 25px;
-                    height: 25px;
-                    color: #ffffff;
-                    background: linear-gradient(135deg,#536de5,#956be7);
-                    border-radius: 8px;
-                    font-size: 13px;
+                    gap: 11px;
+                    width: fit-content;
+                    margin: 23px auto 0;
+                    color: #8490a6;
+                    font-size: 9px;
+                    font-weight: 800;
+                    letter-spacing: 1.8px;
+                    text-decoration: none;
                 }
 
-                @keyframes heroLabelFloat {
-                    0%, 100% {
-                        transform: translateY(0);
-                    }
-                    50% {
-                        transform: translateY(-9px);
-                    }
+                .scroll-line {
+                    position: relative;
+                    width: 18px;
+                    height: 29px;
+                    overflow: hidden;
+                    border: 1px solid #aeb9d5;
+                    border-radius: 20px;
                 }
 
-                /* TABLET */
+                .scroll-line span {
+                    position: absolute;
+                    top: 5px;
+                    left: 7px;
+                    width: 3px;
+                    height: 6px;
+                    border-radius: 5px;
+                    background: #6876df;
+                    animation: scrollDown 1.5s ease-in-out infinite;
+                }
 
-                @media (max-width: 1000px) {
-                    .hero-premium-final {
+                @keyframes scrollDown {
+                    0% { transform: translateY(0); opacity: 0; }
+                    30% { opacity: 1; }
+                    100% { transform: translateY(12px); opacity: 0; }
+                }
+
+                @media (max-width: 1050px) {
+                    .hero-motion {
+                        padding-right: 4%;
+                        padding-left: 4%;
+                    }
+
+                    .hero-main {
                         gap: 25px;
-                        padding: 65px 4%;
                     }
 
-                    .hero-premium-final .hero-main-title {
-                        font-size: clamp(34px, 4.5vw, 47px);
+                    .hero-title {
+                        font-size: clamp(38px, 5vw, 57px);
                     }
 
-                    .hero-premium-final .hero-proof {
-                        gap: 12px;
-                    }
-
-                    .hero-premium-final .hero-floating-label-one {
-                        left: -2%;
-                    }
-
-                    .hero-premium-final .hero-floating-label-two {
-                        right: -2%;
-                    }
+                    .hero-float-top { left: -1%; }
+                    .hero-float-bottom { right: -1%; }
                 }
-
-                /* MOBILE */
 
                 @media (max-width: 760px) {
-                    .hero-premium-final {
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: center;
-                        align-items: center;
-                        gap: 35px;
-
+                    .hero-motion {
                         min-height: auto;
-                        padding: 65px 23px 50px;
+                        padding: 23px 20px 30px;
+                    }
+
+                    .hero-top-line {
+                        font-size: 8px;
+                        letter-spacing: 1px;
+                    }
+
+                    .hero-main {
+                        grid-template-columns: 1fr;
+                        gap: 45px;
+                        padding: 65px 0 35px;
+                    }
+
+                    .hero-content {
                         text-align: center;
                     }
 
-                    .hero-premium-final .hero-copy {
-                        width: 100%;
-                        max-width: 640px;
-                    }
-
-                    .hero-premium-final .hero-eyebrow {
+                    .hero-status {
                         margin-bottom: 23px;
                         font-size: 9px;
-                        letter-spacing: .8px;
                     }
 
-                    .hero-premium-final .hero-greeting {
-                        font-size: clamp(25px, 5.5vw, 34px);
+                    .hero-greeting {
+                        font-size: 29px;
                     }
 
-                    .hero-premium-final .hero-main-title {
-                        font-size: clamp(32px, 6.5vw, 46px);
-                        line-height: 1.2;
-                        letter-spacing: -1.5px;
+                    .hero-title {
+                        font-size: clamp(37px, 7.5vw, 54px);
+                        letter-spacing: -2px;
                     }
 
-                    .hero-premium-final .hero-title-highlight {
+                    .hero-title-gradient {
                         width: 100%;
                     }
 
-                    .hero-premium-final .hero-summary {
-                        max-width: 550px;
-                        margin: 20px auto 0;
+                    .hero-description {
+                        margin-right: auto;
+                        margin-left: auto;
                         font-size: 14px;
                     }
 
-                    .hero-premium-final .hero-proof {
+                    .hero-stats {
                         justify-content: center;
-                        gap: 13px;
+                        gap: 15px;
                     }
 
-                    .hero-premium-final .hero-cta-row {
+                    .hero-actions {
                         justify-content: center;
-                        margin-top: 28px;
                     }
 
-                    .hero-premium-final .hero-visual {
+                    .hero-art {
                         width: min(100%, 480px);
-                        aspect-ratio: 1.1 / 1;
                         margin: 0 auto;
                     }
 
-                    .hero-premium-final .hero-image-frame {
-                        max-width: 440px;
-                    }
-
-                    .hero-premium-final .hero-visual img {
-                        max-height: 370px;
-                    }
-
-                    .hero-premium-final .hero-floating-label-one {
-                        left: 0;
-                    }
-
-                    .hero-premium-final .hero-floating-label-two {
-                        right: 0;
+                    .hero-marquee {
+                        margin-top: 5px;
                     }
                 }
 
-                /* SMALL MOBILE */
-
                 @media (max-width: 480px) {
-                    .hero-premium-final {
-                        gap: 25px;
-                        padding: 48px 16px 38px;
+                    .hero-motion {
+                        padding-right: 15px;
+                        padding-left: 15px;
                     }
 
-                    .hero-premium-final .hero-eyebrow {
-                        gap: 7px;
+                    .hero-top-line {
+                        gap: 8px;
+                        font-size: 7px;
+                        letter-spacing: .6px;
+                    }
+
+                    .hero-main {
+                        padding-top: 48px;
+                    }
+
+                    .hero-status {
+                        max-width: 100%;
                         padding: 10px 12px;
                         font-size: 8px;
                         letter-spacing: .4px;
                     }
 
-                    .hero-premium-final .hero-greeting {
+                    .hero-greeting {
                         font-size: 25px;
                     }
 
-                    .hero-premium-final .hero-main-title {
-                        font-size: clamp(28px, 7vw, 35px);
-                        letter-spacing: -1.1px;
+                    .hero-title {
+                        font-size: clamp(30px, 8vw, 39px);
+                        letter-spacing: -1.6px;
                     }
 
-                    .hero-premium-final .hero-summary {
+                    .hero-description {
                         font-size: 13px;
                         line-height: 1.8;
                     }
 
-                    .hero-premium-final .hero-proof {
-                        gap: 9px;
-                        margin-top: 25px;
+                    .hero-stats {
+                        gap: 10px;
                     }
 
-                    .hero-premium-final .hero-proof-number {
-                        font-size: 14px;
-                    }
-
-                    .hero-premium-final .hero-proof-label {
-                        font-size: 7px;
-                        letter-spacing: .2px;
-                    }
-
-                    .hero-premium-final .hero-proof-divider {
-                        height: 28px;
-                    }
-
-                    .hero-premium-final .hero-resume-link {
-                        min-width: 190px;
-                        min-height: 52px;
+                    .hero-stat strong {
                         font-size: 13px;
                     }
 
-                    .hero-premium-final .hero-visual {
-                        max-width: 370px;
+                    .hero-stat span {
+                        font-size: 7px;
+                        letter-spacing: .3px;
                     }
 
-                    .hero-premium-final .hero-floating-label {
+                    .hero-stat-divider {
+                        height: 29px;
+                    }
+
+                    .hero-actions {
+                        gap: 17px;
+                        margin-top: 28px;
+                    }
+
+                    .hero-resume {
+                        min-height: 50px;
+                        padding: 0 17px;
+                        font-size: 12px;
+                    }
+
+                    .hero-work-link {
+                        font-size: 11px;
+                    }
+
+                    .hero-art {
+                        width: 100%;
+                    }
+
+                    .hero-float-card {
+                        gap: 7px;
                         padding: 9px 11px;
                         font-size: 9px;
                     }
 
-                    .hero-premium-final .hero-floating-label-one {
-                        top: 8%;
+                    .hero-float-top { top: 9%; }
+                    .hero-float-bottom { bottom: 8%; }
+
+                    .hero-floating-code {
+                        width: 42px;
+                        height: 42px;
+                        font-size: 17px;
                     }
 
-                    .hero-premium-final .hero-floating-label-two {
-                        bottom: 8%;
-                    }
-                }
-
-                @media (max-width: 350px) {
-                    .hero-premium-final {
-                        padding-left: 12px;
-                        padding-right: 12px;
-                    }
-
-                    .hero-premium-final .hero-main-title {
-                        font-size: 26px;
-                    }
-
-                    .hero-premium-final .hero-proof {
-                        gap: 7px;
+                    .hero-marquee-item {
+                        font-size: 12px;
+                        gap: 20px;
+                        padding-right: 20px;
                     }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .hero-premium-final *,
-                    .hero-premium-final *::before,
-                    .hero-premium-final *::after {
-                        animation: none !important;
-                        transition: none !important;
+                    .hero-motion *,
+                    .hero-motion *::before,
+                    .hero-motion *::after {
+                        animation-duration: .01ms !important;
+                        animation-iteration-count: 1 !important;
+                        scroll-behavior: auto !important;
+                        transition-duration: .01ms !important;
                     }
                 }
             `}</style>
-
-            {/* ANIMATED BACKGROUND ELEMENTS */}
-
-            <div className="hero-orb hero-orb-one" />
-            <div className="hero-orb hero-orb-two" />
-            <div className="hero-orb hero-orb-three" />
-
-            {/* HERO TEXT */}
-
-            <motion.div
-                className="hero-copy"
-                variants={contentContainer}
-                initial="hidden"
-                animate="visible"
-            >
-                <motion.div className="hero-eyebrow" variants={reveal}>
-                    <span className="hero-eyebrow-dot" />
-                    OPEN TO REMOTE &amp; CONTRACT OPPORTUNITIES
-                </motion.div>
-
-                <motion.h1 className="hero-greeting" variants={reveal}>
-                    Hello, I'm <strong>Fereja Wale</strong>
-                </motion.h1>
-
-                <motion.h2 className="hero-main-title" variants={reveal}>
-                    <span className="hero-title-line">
-                        DevOps, Systems &
-                    </span>
-
-                    <motion.span
-                        className="hero-title-highlight"
-                        initial={{ opacity: 0, x: -30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                            duration: 1,
-                            delay: 0.8,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
-                    >
-                        Full-Stack Software Engineer
-                    </motion.span>
-                </motion.h2>
-
-                <motion.p className="hero-summary" variants={reveal}>
-                    I build scalable software applications and reliable IT
-                    infrastructure, combining software engineering, systems
-                    administration, and automation to solve real-world
-                    technical challenges.
-                </motion.p>
-
-                {/* PROFESSIONAL HIGHLIGHTS */}
-
-                <motion.div className="hero-proof" variants={reveal}>
-                    <div className="hero-proof-item">
-                        <span className="hero-proof-number">7+</span>
-                        <span className="hero-proof-label">
-                            Years experience
-                        </span>
-                    </div>
-
-                    <span className="hero-proof-divider" />
-
-                    <div className="hero-proof-item">
-                        <span className="hero-proof-number">Full-Stack</span>
-                        <span className="hero-proof-label">
-                            Development
-                        </span>
-                    </div>
-
-                    <span className="hero-proof-divider" />
-
-                    <div className="hero-proof-item">
-                        <span className="hero-proof-number">IT &amp; DevOps</span>
-                        <span className="hero-proof-label">
-                            Infrastructure
-                        </span>
-                    </div>
-                </motion.div>
-
-                {/* RESUME BUTTON */}
-
-                <motion.div className="hero-cta-row" variants={reveal}>
-                    <motion.a
-                        className="hero-resume-link"
-                        href={Resume}
-                        download="Fereja_Wale_Nega_Resume.pdf"
-                        whileHover={{ y: -4 }}
-                        whileTap={{ scale: 0.96 }}
-                    >
-                        Get My Resume
-                        <span className="hero-cta-arrow">→</span>
-                    </motion.a>
-                </motion.div>
-            </motion.div>
-
-            {/* HERO IMAGE */}
-
-            <motion.div
-                className="hero-visual"
-                initial={{ opacity: 0, scale: .92, x: 35 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{
-                    duration: 1,
-                    delay: .3,
-                    ease: [0.22, 1, 0.36, 1],
-                }}
-            >
-                <div className="hero-visual-glow" />
-
-                <div className="hero-image-frame">
-                    <img
-                        src={hero5}
-                        alt="Software engineering and IT infrastructure"
-                    />
-                </div>
-
-                <motion.div
-                    className="hero-floating-label hero-floating-label-one"
-                    animate={{ y: [0, -9, 0] }}
-                    transition={{
-                        duration: 4,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                >
-                    <span className="hero-label-icon">✦</span>
-                    Software Engineering
-                </motion.div>
-
-                <motion.div
-                    className="hero-floating-label hero-floating-label-two"
-                    animate={{ y: [0, 9, 0] }}
-                    transition={{
-                        duration: 4.5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                >
-                    <span className="hero-label-icon">✓</span>
-                    Systems &amp; DevOps
-                </motion.div>
-            </motion.div>
-
-        </section>
+        </>
     );
 };
+
+export default Hero;
