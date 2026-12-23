@@ -10,67 +10,146 @@ import { ic_settings } from 'react-icons-kit/md/ic_settings';
 
 const skillCategories = [
     {
-        title: 'Front-End Development',
-        description: 'Building responsive, modern user interfaces.',
-        icon: ic_code,
         number: '01',
-        accent: '#5275e8',
-        label: 'INTERFACES & EXPERIENCE',
-        skills: [
-            'React', 'TypeScript', 'Next.js', 'JavaScript',
-            'HTML5', 'CSS3', 'Tailwind CSS',
+        label: 'BUSINESS & APPLICATIONS',
+        title: 'Functional Software Solutions',
+        description:
+            'Turning practical requirements into dependable software that supports business operations, improves workflows and makes information easier to manage.',
+        icon: ic_code,
+        accent: 'blue',
+        capabilities: [
+            'Business Application Development',
+            'Responsive Web Interfaces',
+            'Workflow Improvement',
+            'API Integration',
+            'Data-Driven Applications',
+        ],
+        technologies: [
+            'React',
+            'JavaScript',
+            'TypeScript',
+            'Next.js',
+            'HTML5',
+            'CSS3',
+            'Tailwind CSS',
         ],
     },
     {
-        title: 'Backend & Databases',
-        description: 'Developing APIs and managing data systems.',
-        icon: ic_storage,
         number: '02',
-        accent: '#936bdc',
-        label: 'LOGIC & DATA',
-        skills: [
-            'Node.js', 'Python', 'Java', 'REST APIs',
-            'Firebase', 'PostgreSQL', 'MySQL', 'SQL Server',
-            'Database Administration', 'API Integration',
+        label: 'CLOUD & BACKEND',
+        title: 'Cloud & Backend Engineering',
+        description:
+            'Connecting applications to backend services, managing data and using cloud-based platforms to support application functionality and access.',
+        icon: ic_storage,
+        accent: 'violet',
+        capabilities: [
+            'Cloud-Based Application Services',
+            'Backend Integration',
+            'Database Management',
+            'Authentication Integration',
+            'Data Organization',
+        ],
+        technologies: [
+            'Firebase',
+            'Node.js',
+            'Python',
+            'Java',
+            'REST APIs',
+            'PostgreSQL',
+            'MySQL',
+            'SQL Server',
         ],
     },
     {
-        title: 'Systems & Infrastructure',
-        description: 'Managing reliable systems and IT infrastructure.',
-        icon: ic_dns,
         number: '03',
-        accent: '#299eaa',
-        label: 'SYSTEMS & NETWORKS',
-        skills: [
-            'Windows Server', 'Linux', 'Networking',
+        label: 'SYSTEMS & OPERATIONS',
+        title: 'Systems & Infrastructure',
+        description:
+            'Managing IT environments and infrastructure with attention to system availability, administration, access control and reliable operations.',
+        icon: ic_dns,
+        accent: 'cyan',
+        capabilities: [
             'Server Administration',
+            'IT Infrastructure Management',
+            'Network Troubleshooting',
+            'Database Administration',
+            'System Maintenance',
+        ],
+        technologies: [
+            'Windows Server',
+            'Linux',
+            'Networking',
+            'Server Administration',
+            'Database Administration',
         ],
     },
     {
-        title: 'DevOps & Engineering Tools',
-        description: 'Supporting delivery, automation and deployment.',
-        icon: ic_settings,
         number: '04',
-        accent: '#d18a48',
         label: 'DELIVERY & AUTOMATION',
-        skills: [
-            'Docker', 'CI/CD', 'Git', 'GitHub',
-            'Application Deployment', 'AI Integration',
+        title: 'DevOps & Software Delivery',
+        description:
+            'Working across development and operations to support source control, application packaging, deployment and more consistent software delivery.',
+        icon: ic_settings,
+        accent: 'orange',
+        capabilities: [
+            'Source Code Management',
+            'Application Containerization',
+            'Deployment Workflows',
+            'Development Automation',
+            'Application Integration',
+        ],
+        technologies: [
+            'Docker',
+            'CI/CD',
+            'Git',
+            'GitHub',
+            'Application Deployment',
+            'AI Integration',
         ],
     },
 ];
 
-const allSkills = [
-    'React', 'JavaScript', 'TypeScript', 'Next.js',
-    'Node.js', 'Python', 'Java', 'PostgreSQL',
-    'MySQL', 'Firebase', 'Docker', 'Linux',
-    'Windows Server', 'Git', 'CI/CD',
+const deliveryStages = [
+    {
+        number: '01',
+        title: 'DEVELOP',
+        description: 'Build and improve applications.',
+    },
+    {
+        number: '02',
+        title: 'MANAGE',
+        description: 'Organize code and dependencies.',
+    },
+    {
+        number: '03',
+        title: 'PACKAGE',
+        description: 'Prepare consistent environments.',
+    },
+    {
+        number: '04',
+        title: 'DEPLOY',
+        description: 'Release applications into use.',
+    },
+    {
+        number: '05',
+        title: 'MAINTAIN',
+        description: 'Support reliable operations.',
+    },
 ];
 
-const reveal = {
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.15,
+        },
+    },
+};
+
+const cardVariants = {
     hidden: {
         opacity: 0,
-        y: 45,
+        y: 55,
         filter: 'blur(8px)',
     },
     visible: {
@@ -78,680 +157,878 @@ const reveal = {
         y: 0,
         filter: 'blur(0px)',
         transition: {
-            duration: 0.85,
+            duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
-        },
-    },
-};
-
-const stagger = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.12,
         },
     },
 };
 
 export const Skills = () => {
     return (
-        <section className="skills-cinema">
+        <section className="section-box skills-section">
 
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
 
-                .skills-cinema {
-                    --skills-ink: #192542;
+                .skills-section {
                     position: relative;
                     isolation: isolate;
                     width: 100%;
-                    padding: 115px 7% 120px;
+                    padding: 115px 24px 120px;
                     overflow: hidden;
                     background:
-                        radial-gradient(ellipse at 5% 12%, rgba(170, 191, 255, .28), transparent 33%),
-                        radial-gradient(ellipse at 95% 80%, rgba(216, 184, 255, .24), transparent 34%),
-                        linear-gradient(135deg, #fbfcff, #f0f4ff 55%, #fcfaff);
+                        radial-gradient(ellipse at 8% 15%, rgba(116, 155, 255, .16), transparent 32%),
+                        radial-gradient(ellipse at 95% 45%, rgba(173, 137, 255, .14), transparent 35%),
+                        linear-gradient(135deg, #f9fbff 0%, #f0f4ff 48%, #fbfaff 100%);
                     font-family: 'DM Sans', sans-serif;
                 }
 
-                .skills-cinema *,
-                .skills-cinema *::before,
-                .skills-cinema *::after {
+                .skills-section *,
+                .skills-section *::before,
+                .skills-section *::after {
                     box-sizing: border-box;
                 }
 
-                /* MOVING BACKGROUND */
-
-                .skills-cinema::before {
+                .skills-section::before {
                     content: '';
                     position: absolute;
                     z-index: -1;
                     inset: 0;
-                    opacity: .27;
+                    opacity: .22;
                     pointer-events: none;
                     background-image:
-                        linear-gradient(rgba(95, 119, 194, .08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(95, 119, 194, .08) 1px, transparent 1px);
-                    background-size: 62px 62px;
+                        linear-gradient(rgba(94, 115, 180, .08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(94, 115, 180, .08) 1px, transparent 1px);
+                    background-size: 65px 65px;
                     mask-image: linear-gradient(to bottom, black, transparent 90%);
-                    animation: skillsGridMove 25s linear infinite;
                 }
 
-                @keyframes skillsGridMove {
-                    from { background-position: 0 0; }
-                    to { background-position: 62px 62px; }
-                }
-
-                .skills-cinema .skills-light {
+                .skills-ambient {
                     position: absolute;
                     z-index: -1;
-                    width: 360px;
-                    height: 360px;
+                    width: 340px;
+                    height: 340px;
                     border-radius: 50%;
                     filter: blur(95px);
                     pointer-events: none;
-                    animation: skillsLightMove 12s ease-in-out infinite alternate;
+                    animation: skillsFloat 15s ease-in-out infinite alternate;
                 }
 
-                .skills-cinema .skills-light-one {
+                .skills-ambient-one {
                     top: 15%;
-                    right: -150px;
-                    background: rgba(119, 145, 255, .22);
+                    left: -210px;
+                    background: rgba(98, 145, 255, .23);
                 }
 
-                .skills-cinema .skills-light-two {
+                .skills-ambient-two {
+                    right: -210px;
                     bottom: 8%;
-                    left: -180px;
-                    background: rgba(187, 142, 255, .18);
-                    animation-delay: -5s;
+                    background: rgba(164, 116, 255, .19);
+                    animation-delay: -6s;
                 }
 
-                @keyframes skillsLightMove {
-                    from { transform: translate(0, 0) scale(.9); }
-                    to { transform: translate(-45px, 55px) scale(1.2); }
-                }
-
-                .skills-cinema .skills-shell {
-                    position: relative;
-                    z-index: 1;
-                    width: 100%;
-                    max-width: 1380px;
-                    margin: 0 auto;
+                @keyframes skillsFloat {
+                    from {
+                        transform: translate3d(0, 0, 0) scale(.95);
+                    }
+                    to {
+                        transform: translate3d(65px, 45px, 0) scale(1.18);
+                    }
                 }
 
                 /* INTRO */
 
-                .skills-cinema .skills-intro {
-                    display: grid;
-                    grid-template-columns: 1fr .7fr;
-                    align-items: end;
-                    gap: 35px;
-                    margin-bottom: 60px;
+                .skills-header {
+                    position: relative;
+                    z-index: 1;
+                    max-width: 1100px;
+                    margin: 0 auto 75px;
+                    text-align: center;
                 }
 
-                .skills-cinema .skills-kicker {
-                    display: flex;
+                .skills-eyebrow {
+                    display: inline-flex;
                     align-items: center;
-                    gap: 12px;
-                    margin-bottom: 22px;
-                    color: #6176d7;
-                    font-size: 10px;
+                    gap: 11px;
+                    margin-bottom: 23px;
+                    color: #526bd5;
+                    font-size: 11px;
                     font-weight: 800;
-                    letter-spacing: 3px;
+                    letter-spacing: 3.2px;
                 }
 
-                .skills-cinema .skills-kicker::before {
+                .skills-eyebrow::before,
+                .skills-eyebrow::after {
                     content: '';
-                    width: 38px;
-                    height: 2px;
-                    background: linear-gradient(90deg, #536fe5, #a17ce9);
+                    width: 27px;
+                    height: 1px;
+                    background: linear-gradient(90deg, transparent, #788ee9);
                 }
 
-                .skills-cinema .skills-title {
+                .skills-eyebrow::after {
+                    transform: rotate(180deg);
+                }
+
+                .skills-main-title {
                     margin: 0;
-                    color: var(--skills-ink);
+                    color: #172442;
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(55px, 7.2vw, 94px);
+                    font-size: clamp(42px, 7vw, 82px);
                     font-weight: 800;
-                    line-height: .98;
-                    letter-spacing: -6px;
+                    line-height: 1.08;
+                    letter-spacing: -5px;
                 }
 
-                .skills-cinema .skills-title span {
-                    display: block;
+                .skills-main-title .title-highlight {
+                    display: inline-block;
+                    padding-right: 8px;
                     color: transparent;
-                    background: linear-gradient(100deg, #5275e8, #936bdc, #43a3d6);
+                    background: linear-gradient(
+                        100deg,
+                        #536fe4 5%,
+                        #9270e7 48%,
+                        #43a5d6 95%
+                    );
                     background-size: 200% auto;
                     background-clip: text;
                     -webkit-background-clip: text;
-                    animation: skillsGradient 7s linear infinite;
+                    animation: skillsGradient 7s ease-in-out infinite alternate;
                 }
 
                 @keyframes skillsGradient {
-                    to { background-position: 200% center; }
+                    from { background-position: 0% center; }
+                    to { background-position: 100% center; }
                 }
 
-                .skills-cinema .skills-intro-description {
-                    max-width: 390px;
-                    justify-self: end;
-                    margin: 0 0 7px;
-                    color: #74819a;
-                    font-size: 14px;
+                .skills-script-line {
+                    margin: 16px 0 0;
+                    color: #8173c8;
+                    font-family: 'Playfair Display', serif;
+                    font-size: clamp(20px, 3vw, 29px);
+                    font-style: italic;
+                    font-weight: 500;
+                }
+
+                .skills-description {
+                    max-width: 660px;
+                    margin: 22px auto 0;
+                    color: #687691;
+                    font-size: 15px;
                     line-height: 1.95;
                 }
 
-                .skills-cinema .skills-intro-description strong {
-                    color: #40558d;
-                    font-weight: 800;
+                .skills-intro-line {
+                    width: 75px;
+                    height: 3px;
+                    margin: 30px auto 0;
+                    border-radius: 20px;
+                    background: linear-gradient(90deg, #536fe4, #a47ce8, #58a9d5);
                 }
 
-                /* MOVING SKILLS TICKER */
+                /* CAPABILITY INTRO */
 
-                .skills-cinema .skills-ticker {
-                    position: relative;
+                .skills-capability-intro {
+                    max-width: 1080px;
+                    margin: 0 auto 28px;
                     display: flex;
-                    width: calc(100% + 14%);
-                    margin-left: -7%;
-                    margin-bottom: 65px;
-                    padding: 17px 0;
-                    overflow: hidden;
-                    border-top: 1px solid rgba(94, 115, 181, .17);
-                    border-bottom: 1px solid rgba(94, 115, 181, .17);
-                    background: rgba(255, 255, 255, .48);
-                    transform: rotate(-1.1deg);
+                    align-items: end;
+                    justify-content: space-between;
+                    gap: 20px;
                 }
 
-                .skills-cinema .skills-ticker-track {
-                    display: flex;
-                    align-items: center;
-                    width: max-content;
-                    flex-shrink: 0;
-                    animation: skillsTicker 38s linear infinite;
-                }
-
-                .skills-cinema .skills-ticker:hover .skills-ticker-track {
-                    animation-play-state: paused;
-                }
-
-                @keyframes skillsTicker {
-                    from { transform: translateX(0); }
-                    to { transform: translateX(-50%); }
-                }
-
-                .skills-cinema .ticker-item {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 22px;
-                    padding: 0 22px;
-                    color: #566584;
+                .skills-capability-intro h3 {
+                    margin: 0;
+                    color: #1c2945;
                     font-family: 'Manrope', sans-serif;
-                    font-size: 13px;
+                    font-size: clamp(23px, 3vw, 34px);
                     font-weight: 800;
-                    letter-spacing: 1px;
-                    white-space: nowrap;
-                    text-transform: uppercase;
+                    letter-spacing: -1.4px;
                 }
 
-                .skills-cinema .ticker-star {
-                    color: #7d79df;
-                    font-size: 18px;
+                .skills-capability-intro p {
+                    max-width: 360px;
+                    margin: 0;
+                    color: #79849b;
+                    font-size: 12px;
+                    line-height: 1.8;
+                    text-align: right;
                 }
 
                 /* CATEGORY GRID */
 
-                .skills-cinema .skills-grid {
+                .skills-category-grid {
+                    position: relative;
+                    z-index: 1;
                     display: grid;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
-                    gap: 23px;
+                    gap: 22px;
+                    width: 100%;
+                    max-width: 1080px;
+                    margin: 0 auto;
                 }
 
-                /* CATEGORY PANEL */
-
-                .skills-cinema .skill-panel {
-                    --skill-accent: #5275e8;
+                .skills-category-card {
+                    --accent: #536fe4;
+                    --accent-light: rgba(83, 111, 228, .09);
                     position: relative;
                     min-width: 0;
-                    min-height: 315px;
-                    padding: 31px;
+                    padding: 32px;
                     overflow: hidden;
-                    border: 1px solid rgba(102, 122, 194, .17);
+                    background: rgba(255, 255, 255, .82);
+                    border: 1px solid rgba(111, 130, 194, .16);
                     border-radius: 22px;
-                    background: rgba(255, 255, 255, .78);
                     box-shadow:
-                        0 13px 38px rgba(59, 76, 142, .065),
-                        inset 0 1px 0 rgba(255, 255, 255, .95);
-                    backdrop-filter: blur(12px);
-                    transition: border-color .4s ease, box-shadow .4s ease;
+                        0 15px 45px rgba(45, 64, 120, .055),
+                        inset 0 1px 0 white;
+                    transition:
+                        box-shadow .4s ease,
+                        border-color .4s ease,
+                        background .4s ease;
                 }
 
-                .skills-cinema .skill-panel::before {
+                .skills-category-card.accent-violet {
+                    --accent: #9168d8;
+                    --accent-light: rgba(145, 104, 216, .10);
+                }
+
+                .skills-category-card.accent-cyan {
+                    --accent: #2999b9;
+                    --accent-light: rgba(41, 153, 185, .10);
+                }
+
+                .skills-category-card.accent-orange {
+                    --accent: #d58a55;
+                    --accent-light: rgba(213, 138, 85, .11);
+                }
+
+                .skills-category-card::before {
                     content: '';
                     position: absolute;
                     top: 0;
                     left: 0;
-                    width: 0;
+                    width: 100%;
                     height: 3px;
-                    background: var(--skill-accent);
-                    transition: width .55s cubic-bezier(.22, 1, .36, 1);
+                    background: linear-gradient(90deg, var(--accent), transparent 80%);
+                    transform: scaleX(.25);
+                    transform-origin: left;
+                    transition: transform .5s ease;
                 }
 
-                .skills-cinema .skill-panel::after {
+                .skills-category-card::after {
                     content: '';
                     position: absolute;
-                    right: -100px;
-                    bottom: -120px;
-                    width: 260px;
-                    height: 260px;
-                    border: 1px solid color-mix(in srgb, var(--skill-accent) 18%, transparent);
+                    top: -90px;
+                    right: -90px;
+                    width: 180px;
+                    height: 180px;
                     border-radius: 50%;
-                    box-shadow: 0 0 0 25px color-mix(in srgb, var(--skill-accent) 4%, transparent);
-                    transition: transform .6s ease;
+                    background: var(--accent-light);
+                    filter: blur(2px);
                     pointer-events: none;
+                    transition: transform .6s ease;
                 }
 
-                .skills-cinema .skill-panel:hover {
-                    border-color: color-mix(in srgb, var(--skill-accent) 45%, white);
-                    box-shadow: 0 23px 50px rgba(59, 76, 142, .12);
+                .skills-category-card:hover {
+                    background: rgba(255, 255, 255, .97);
+                    border-color: color-mix(in srgb, var(--accent) 40%, white);
+                    box-shadow: 0 24px 55px rgba(49, 68, 132, .12);
                 }
 
-                .skills-cinema .skill-panel:hover::before {
-                    width: 100%;
+                .skills-category-card:hover::before {
+                    transform: scaleX(1);
                 }
 
-                .skills-cinema .skill-panel:hover::after {
-                    transform: scale(1.22);
+                .skills-category-card:hover::after {
+                    transform: scale(1.5);
                 }
 
-                .skills-cinema .skill-panel-top {
+                .skills-card-top {
                     position: relative;
                     z-index: 1;
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    margin-bottom: 30px;
+                    margin-bottom: 27px;
                 }
 
-                .skills-cinema .skill-icon-box {
+                .skills-category-icon {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 57px;
-                    height: 57px;
-                    border-radius: 17px;
+                    width: 51px;
+                    height: 51px;
                     color: white;
-                    background: var(--skill-accent);
-                    box-shadow: 0 9px 22px color-mix(in srgb, var(--skill-accent) 24%, transparent);
+                    background: linear-gradient(140deg, var(--accent), #a18be9);
+                    border-radius: 16px;
+                    box-shadow: 0 8px 20px var(--accent-light);
                     transition: transform .4s ease;
                 }
 
-                .skills-cinema .skill-panel:hover .skill-icon-box {
-                    transform: rotate(-8deg) scale(1.08);
+                .skills-category-card:hover .skills-category-icon {
+                    transform: translateY(-5px) rotate(-6deg);
                 }
 
-                .skills-cinema .skill-index {
-                    color: #a4aec3;
+                .skills-category-number {
+                    color: #b2bbce;
                     font-family: 'Manrope', sans-serif;
-                    font-size: 18px;
+                    font-size: 36px;
                     font-weight: 800;
+                    letter-spacing: -2px;
                 }
 
-                .skills-cinema .skill-label {
+                .skills-category-label {
+                    display: block;
                     position: relative;
                     z-index: 1;
-                    display: block;
                     margin-bottom: 10px;
-                    color: var(--skill-accent);
+                    color: var(--accent);
                     font-size: 9px;
                     font-weight: 800;
                     letter-spacing: 2px;
                 }
 
-                .skills-cinema .skill-panel h3 {
+                .skills-category-card h3 {
                     position: relative;
                     z-index: 1;
-                    margin: 0;
-                    color: #243451;
+                    margin: 0 0 12px;
+                    color: #202d49;
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(19px, 2vw, 24px);
+                    font-size: clamp(20px, 2.5vw, 25px);
                     font-weight: 800;
-                    line-height: 1.4;
-                    letter-spacing: -.7px;
+                    line-height: 1.3;
+                    letter-spacing: -1px;
                 }
 
-                .skills-cinema .skill-description {
+                .skills-category-description {
                     position: relative;
                     z-index: 1;
-                    margin: 9px 0 22px;
-                    color: #78859d;
+                    min-height: 76px;
+                    margin: 0 0 22px;
+                    color: #71809a;
                     font-size: 13px;
-                    line-height: 1.8;
+                    line-height: 1.9;
                 }
 
-                /* ANIMATED SKILL TAGS */
+                /* CAPABILITIES */
 
-                .skills-cinema .skill-tags {
+                .skills-capabilities {
                     position: relative;
                     z-index: 1;
                     display: flex;
                     flex-wrap: wrap;
-                    gap: 9px;
+                    gap: 8px;
+                    margin-bottom: 23px;
                 }
 
-                .skills-cinema .skill-pill {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-height: 35px;
-                    padding: 8px 13px;
-                    border: 1px solid rgba(101, 121, 191, .15);
-                    border-radius: 9px;
-                    color: #4b5d7e;
-                    background: #f2f5ff;
-                    font-size: 11px;
+                .skills-capability {
+                    padding: 7px 10px;
+                    color: #425779;
+                    background: var(--accent-light);
+                    border: 1px solid color-mix(in srgb, var(--accent) 15%, white);
+                    border-radius: 7px;
+                    font-size: 10px;
                     font-weight: 700;
-                    line-height: 1.4;
-                    transition:
-                        color .25s ease,
-                        background .25s ease,
-                        transform .25s ease,
-                        box-shadow .25s ease;
-                    cursor: default;
+                    line-height: 1.5;
                 }
 
-                .skills-cinema .skill-pill:hover {
-                    color: white;
-                    background: var(--skill-accent);
-                    border-color: var(--skill-accent);
-                    box-shadow: 0 7px 16px color-mix(in srgb, var(--skill-accent) 25%, transparent);
-                    transform: translateY(-4px) scale(1.03);
-                }
+                /* TECHNOLOGY TAGS */
 
-                /* BOTTOM STATEMENT */
-
-                .skills-cinema .skills-bottom {
+                .skills-tech-divider {
+                    position: relative;
+                    z-index: 1;
                     display: flex;
                     align-items: center;
-                    justify-content: space-between;
-                    gap: 25px;
-                    margin-top: 65px;
-                    padding: 28px 0 0;
-                    border-top: 1px solid rgba(94, 115, 181, .17);
-                }
-
-                .skills-cinema .skills-bottom-text {
-                    color: #72809a;
-                    font-size: 12px;
-                    font-weight: 600;
-                    line-height: 1.8;
-                }
-
-                .skills-cinema .skills-bottom-text strong {
-                    color: #344b85;
+                    gap: 12px;
+                    margin-bottom: 13px;
+                    color: #98a3b7;
+                    font-size: 9px;
                     font-weight: 800;
+                    letter-spacing: 1.8px;
                 }
 
-                .skills-cinema .skills-bottom-mark {
-                    color: #7785a4;
-                    font-family: 'Manrope', sans-serif;
+                .skills-tech-divider::after {
+                    content: '';
+                    flex: 1;
+                    height: 1px;
+                    background: #e8ecf5;
+                }
+
+                .skills-tags {
+                    position: relative;
+                    z-index: 1;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                }
+
+                .skill-tag {
+                    display: inline-flex;
+                    align-items: center;
+                    min-height: 32px;
+                    padding: 7px 11px;
+                    color: #586985;
+                    background: #f7f8fc;
+                    border: 1px solid #e7ebf5;
+                    border-radius: 8px;
+                    font-size: 10px;
+                    font-weight: 700;
+                    transition: all .25s ease;
+                }
+
+                .skill-tag:hover {
+                    color: white;
+                    background: var(--accent);
+                    border-color: var(--accent);
+                    transform: translateY(-3px);
+                    box-shadow: 0 6px 14px var(--accent-light);
+                }
+
+                /* DEVOPS WORKFLOW */
+
+                .skills-workflow {
+                    position: relative;
+                    max-width: 1080px;
+                    margin: 100px auto 0;
+                    padding: 42px 38px;
+                    overflow: hidden;
+                    background: linear-gradient(115deg, #ffffff 0%, #f4f6ff 55%, #f9f6ff 100%);
+                    border: 1px solid rgba(112, 129, 192, .17);
+                    border-radius: 25px;
+                    box-shadow: 0 20px 55px rgba(49, 68, 132, .07);
+                }
+
+                .skills-workflow::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 4px;
+                    height: 100%;
+                    background: linear-gradient(#536fe4, #9b75e7, #48a6cb);
+                }
+
+                .skills-workflow-heading {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: end;
+                    gap: 20px;
+                    margin-bottom: 35px;
+                }
+
+                .skills-workflow-heading span {
+                    display: block;
+                    margin-bottom: 9px;
+                    color: #7869ce;
                     font-size: 10px;
                     font-weight: 800;
                     letter-spacing: 2px;
-                    white-space: nowrap;
                 }
 
-                /* TABLET */
-
-                @media (max-width: 900px) {
-                    .skills-cinema {
-                        padding-left: 5%;
-                        padding-right: 5%;
-                    }
-
-                    .skills-cinema .skills-intro {
-                        grid-template-columns: 1fr .8fr;
-                        gap: 20px;
-                    }
-
-                    .skills-cinema .skills-title {
-                        font-size: clamp(55px, 8vw, 75px);
-                        letter-spacing: -4px;
-                    }
-
-                    .skills-cinema .skill-panel {
-                        padding: 25px;
-                    }
+                .skills-workflow-heading h3 {
+                    margin: 0;
+                    color: #1e2b47;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: clamp(22px, 3vw, 31px);
+                    font-weight: 800;
+                    letter-spacing: -1.2px;
                 }
 
-                /* MOBILE */
+                .skills-workflow-heading p {
+                    max-width: 340px;
+                    margin: 0;
+                    color: #79859d;
+                    font-size: 12px;
+                    line-height: 1.8;
+                    text-align: right;
+                }
 
-                @media (max-width: 650px) {
-                    .skills-cinema {
-                        padding: 80px 6% 85px;
+                .skills-workflow-grid {
+                    display: grid;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    gap: 13px;
+                }
+
+                .skills-workflow-step {
+                    position: relative;
+                    min-width: 0;
+                    padding: 19px 13px;
+                    background: rgba(255, 255, 255, .85);
+                    border: 1px solid #e8ebf5;
+                    border-radius: 13px;
+                    transition: transform .3s ease, box-shadow .3s ease;
+                }
+
+                .skills-workflow-step:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 12px 25px rgba(67, 88, 158, .10);
+                }
+
+                .skills-workflow-step strong {
+                    display: block;
+                    margin-bottom: 12px;
+                    color: #9b8bd9;
+                    font-size: 11px;
+                    letter-spacing: 1px;
+                }
+
+                .skills-workflow-step h4 {
+                    margin: 0 0 8px;
+                    color: #283654;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 12px;
+                    font-weight: 800;
+                    letter-spacing: .5px;
+                }
+
+                .skills-workflow-step p {
+                    margin: 0;
+                    color: #8490a6;
+                    font-size: 10px;
+                    line-height: 1.7;
+                }
+
+                /* CLOSING */
+
+                .skills-closing {
+                    max-width: 760px;
+                    margin: 75px auto 0;
+                    text-align: center;
+                }
+
+                .skills-closing p {
+                    margin: 0;
+                    color: #65738e;
+                    font-size: 14px;
+                    line-height: 2;
+                }
+
+                .skills-closing strong {
+                    color: #344d9c;
+                    font-weight: 800;
+                }
+
+                .skills-closing .skills-closing-script {
+                    display: block;
+                    margin-top: 15px;
+                    color: #8876cb;
+                    font-family: 'Playfair Display', serif;
+                    font-size: 23px;
+                    font-style: italic;
+                }
+
+                /* RESPONSIVE */
+
+                @media (max-width: 850px) {
+                    .skills-section {
+                        padding: 90px 20px;
                     }
 
-                    .skills-cinema .skills-intro {
-                        grid-template-columns: 1fr;
-                        gap: 20px;
-                        margin-bottom: 40px;
-                    }
-
-                    .skills-cinema .skills-title {
-                        font-size: clamp(56px, 12vw, 75px);
-                        letter-spacing: -4px;
-                    }
-
-                    .skills-cinema .skills-intro-description {
-                        justify-self: start;
-                        font-size: 13px;
-                    }
-
-                    .skills-cinema .skills-ticker {
-                        width: calc(100% + 12%);
-                        margin-left: -6%;
-                        margin-bottom: 45px;
-                    }
-
-                    .skills-cinema .skills-grid {
-                        grid-template-columns: 1fr;
-                        gap: 17px;
-                    }
-
-                    .skills-cinema .skill-panel {
-                        min-height: auto;
+                    .skills-category-card {
                         padding: 26px;
                     }
 
-                    .skills-cinema .skills-bottom {
+                    .skills-workflow {
+                        padding: 32px 25px;
+                    }
+
+                    .skills-workflow-grid {
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                    }
+                }
+
+                @media (max-width: 650px) {
+                    .skills-section {
+                        padding: 75px 17px;
+                    }
+
+                    .skills-header {
+                        margin-bottom: 55px;
+                    }
+
+                    .skills-main-title {
+                        letter-spacing: -2.5px;
+                    }
+
+                    .skills-description {
+                        font-size: 13px;
+                    }
+
+                    .skills-capability-intro {
                         align-items: flex-start;
                         flex-direction: column;
-                        gap: 12px;
-                        margin-top: 45px;
+                        gap: 9px;
+                    }
+
+                    .skills-capability-intro p {
+                        text-align: left;
+                    }
+
+                    .skills-category-grid {
+                        grid-template-columns: 1fr;
+                        max-width: 490px;
+                        gap: 17px;
+                    }
+
+                    .skills-category-card {
+                        padding: 26px;
+                    }
+
+                    .skills-category-description {
+                        min-height: 0;
+                    }
+
+                    .skills-workflow {
+                        margin-top: 70px;
+                        padding: 28px 21px;
+                    }
+
+                    .skills-workflow-heading {
+                        align-items: flex-start;
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+
+                    .skills-workflow-heading p {
+                        text-align: left;
+                    }
+
+                    .skills-workflow-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+
+                    .skills-closing {
+                        margin-top: 55px;
                     }
                 }
 
                 @media (max-width: 380px) {
-                    .skills-cinema {
-                        padding-left: 15px;
-                        padding-right: 15px;
+                    .skills-section {
+                        padding-left: 13px;
+                        padding-right: 13px;
                     }
 
-                    .skills-cinema .skills-title {
-                        font-size: 52px;
-                        letter-spacing: -3px;
-                    }
-
-                    .skills-cinema .skill-panel {
+                    .skills-category-card {
                         padding: 22px;
                     }
 
-                    .skills-cinema .skill-pill {
-                        font-size: 10px;
-                        padding: 7px 10px;
+                    .skills-workflow-grid {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .skills-category-number {
+                        font-size: 29px;
                     }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .skills-cinema *,
-                    .skills-cinema *::before,
-                    .skills-cinema *::after {
+                    .skills-section *,
+                    .skills-section *::before,
+                    .skills-section *::after {
                         animation: none !important;
                         transition: none !important;
+                        scroll-behavior: auto !important;
                     }
                 }
             `}</style>
 
-            <div className="skills-light skills-light-one" />
-            <div className="skills-light skills-light-two" />
+            <div className="skills-ambient skills-ambient-one" />
+            <div className="skills-ambient skills-ambient-two" />
 
-            <div className="skills-shell">
+            {/* INTRODUCTION */}
 
-                {/* CINEMATIC HEADING */}
+            <motion.header
+                className="skills-header"
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: 'easeOut' }}
+            >
+                <span className="skills-eyebrow">
+                    WHAT I BRING TO THE TABLE
+                </span>
 
-                <motion.div
-                    className="skills-intro"
-                    variants={stagger}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: .2 }}
-                >
-                    <div>
-                        <motion.span
-                            className="skills-kicker"
-                            variants={reveal}
-                        >
-                            MY TECHNICAL UNIVERSE
-                        </motion.span>
-
-                        <motion.h2
-                            className="skills-title"
-                            variants={reveal}
-                        >
-                            Skills &
-                            <span>Expertise.</span>
-                        </motion.h2>
-                    </div>
-
-                    <motion.p
-                        className="skills-intro-description"
-                        variants={reveal}
+                <h2 className="skills-main-title">
+                    Skills &amp;
+                    <br />
+                    <motion.span
+                        className="title-highlight"
+                        initial={{ opacity: 0, y: 25 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.25, duration: 0.8 }}
                     >
-                        Technology is more than a collection of tools.
-                        It's how I turn ideas into <strong>working,
-                        scalable solutions</strong> across software,
-                        infrastructure, and engineering.
-                    </motion.p>
-                </motion.div>
+                        Expertise.
+                    </motion.span>
+                </h2>
 
-                {/* CONTINUOUS MOVING TECHNOLOGY STRIP */}
+                <p className="skills-script-line">
+                    Technology with a purpose.
+                </p>
 
-                <div
-                    className="skills-ticker"
-                    aria-label="Technologies including React, JavaScript, TypeScript, Node.js, Python, Docker and Linux"
-                >
-                    <div className="skills-ticker-track">
-                        {[...allSkills, ...allSkills].map((skill, index) => (
-                            <span className="ticker-item" key={`${skill}-${index}`}>
-                                {skill}
-                                <span className="ticker-star">✳</span>
-                            </span>
-                        ))}
-                    </div>
-                </div>
+                <p className="skills-description">
+                    I bring together software engineering, cloud services,
+                    database management and IT infrastructure to build
+                    practical solutions and support dependable technology
+                    environments.
+                </p>
 
-                {/* SKILL CATEGORIES */}
+                <div className="skills-intro-line" />
+            </motion.header>
 
-                <motion.div
-                    className="skills-grid"
-                    variants={stagger}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: .08 }}
-                >
-                    {skillCategories.map((category) => (
-                        <motion.article
-                            className="skill-panel"
-                            key={category.number}
-                            style={{ '--skill-accent': category.accent }}
-                            variants={reveal}
-                            whileHover={{ y: -8 }}
-                        >
-                            <div className="skill-panel-top">
-                                <motion.div
-                                    className="skill-icon-box"
-                                    whileHover={{ rotate: -10, scale: 1.1 }}
-                                >
-                                    <Icon icon={category.icon} size={29} />
-                                </motion.div>
+            {/* CAPABILITY AREAS */}
 
-                                <span className="skill-index">
-                                    {category.number}
-                                </span>
+            <div className="skills-capability-intro">
+                <h3>What I can do</h3>
+                <p>
+                    A combination of technical knowledge and practical
+                    capabilities across the software and IT lifecycle.
+                </p>
+            </div>
+
+            <motion.div
+                className="skills-category-grid"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.08 }}
+            >
+                {skillCategories.map((category) => (
+                    <motion.article
+                        className={`skills-category-card accent-${category.accent}`}
+                        key={category.number}
+                        variants={cardVariants}
+                        whileHover={{
+                            y: -7,
+                            transition: { duration: 0.3 },
+                        }}
+                    >
+                        <div className="skills-card-top">
+                            <div className="skills-category-icon">
+                                <Icon icon={category.icon} size={27} />
                             </div>
 
-                            <span className="skill-label">
-                                {category.label}
+                            <span className="skills-category-number">
+                                {category.number}
                             </span>
+                        </div>
 
-                            <h3>{category.title}</h3>
+                        <span className="skills-category-label">
+                            {category.label}
+                        </span>
 
-                            <p className="skill-description">
-                                {category.description}
-                            </p>
+                        <h3>{category.title}</h3>
 
-                            <motion.div
-                                className="skill-tags"
-                                variants={stagger}
-                            >
-                                {category.skills.map((skill, index) => (
-                                    <motion.span
-                                        className="skill-pill"
-                                        key={skill}
-                                        initial={{
-                                            opacity: 0,
-                                            y: 12,
-                                            scale: .92,
-                                        }}
-                                        whileInView={{
-                                            opacity: 1,
-                                            y: 0,
-                                            scale: 1,
-                                        }}
-                                        viewport={{ once: true }}
-                                        transition={{
-                                            duration: .4,
-                                            delay: index * .055,
-                                            ease: 'easeOut',
-                                        }}
-                                    >
-                                        {skill}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-                        </motion.article>
-                    ))}
-                </motion.div>
+                        <p className="skills-category-description">
+                            {category.description}
+                        </p>
 
-                {/* CLOSING STATEMENT */}
+                        <div className="skills-capabilities">
+                            {category.capabilities.map((capability, index) => (
+                                <motion.span
+                                    className="skills-capability"
+                                    key={capability}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{
+                                        delay: 0.08 * index,
+                                        duration: 0.4,
+                                    }}
+                                >
+                                    {capability}
+                                </motion.span>
+                            ))}
+                        </div>
 
-                <motion.div
-                    className="skills-bottom"
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: .8 }}
-                >
-                    <p className="skills-bottom-text">
-                        Combining <strong>development, systems, and automation</strong>
-                        <br />
-                        to build technology that works.
+                        <div className="skills-tech-divider">
+                            TECHNOLOGIES
+                        </div>
+
+                        <div className="skills-tags">
+                            {category.technologies.map((skill, index) => (
+                                <motion.span
+                                    className="skill-tag"
+                                    key={skill}
+                                    initial={{ opacity: 0, scale: 0.85 }}
+                                    whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{
+                                        delay: 0.04 * index,
+                                        duration: 0.35,
+                                    }}
+                                >
+                                    {skill}
+                                </motion.span>
+                            ))}
+                        </div>
+                    </motion.article>
+                ))}
+            </motion.div>
+
+            {/* DELIVERY WORKFLOW */}
+
+            <motion.div
+                className="skills-workflow"
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8 }}
+            >
+                <div className="skills-workflow-heading">
+                    <div>
+                        <span>BEYOND THE TOOLS</span>
+                        <h3>Understanding the delivery lifecycle.</h3>
+                    </div>
+
+                    <p>
+                        Software development is more than writing code.
+                        It also involves preparing, releasing and
+                        maintaining applications.
                     </p>
+                </div>
 
-                    <span className="skills-bottom-mark">
-                        CONTINUOUSLY LEARNING · ALWAYS BUILDING
-                    </span>
-                </motion.div>
+                <div className="skills-workflow-grid">
+                    {deliveryStages.map((stage, index) => (
+                        <motion.div
+                            className="skills-workflow-step"
+                            key={stage.number}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{
+                                delay: index * 0.12,
+                                duration: 0.5,
+                            }}
+                        >
+                            <strong>{stage.number}</strong>
+                            <h4>{stage.title}</h4>
+                            <p>{stage.description}</p>
+                        </motion.div>
+                    ))}
+                </div>
+            </motion.div>
 
-            </div>
+            {/* CLOSING STATEMENT */}
+
+            <motion.div
+                className="skills-closing"
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+            >
+                <p>
+                    My focus is not simply on knowing technologies.
+                    It is on combining them to deliver
+                    <strong> useful applications, reliable systems
+                    and practical technical solutions.</strong>
+                </p>
+
+                <span className="skills-closing-script">
+                    Engineering that makes a difference.
+                </span>
+            </motion.div>
+
         </section>
     );
 };
