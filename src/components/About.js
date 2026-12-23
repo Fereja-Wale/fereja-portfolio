@@ -36,8 +36,17 @@ const fadeUp = {
         opacity: 1,
         y: 0,
         transition: {
-            duration: 0.65,
+            duration: 0.7,
             ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.13,
         },
     },
 };
@@ -45,32 +54,26 @@ const fadeUp = {
 export const About = () => {
     return (
         <section className="about-premium">
-            <style>{`
-                .about-premium {
-                    --about-cyan: #38c5ed;
-                    --about-white: #f8fafc;
-                    --about-muted: #aebfd3;
 
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+                .about-premium {
                     position: relative;
                     isolation: isolate;
                     width: 100%;
-                    padding: 100px 6% 105px;
+                    padding: 105px 6% 110px;
                     overflow: hidden;
                     box-sizing: border-box;
                     text-align: center;
 
                     background:
-                        radial-gradient(
-                            ellipse at 50% 0%,
-                            rgba(21, 111, 184, 0.13),
-                            transparent 55%
-                        ),
-                        linear-gradient(
-                            145deg,
-                            #041630 0%,
-                            #061b39 55%,
-                            #071b35 100%
-                        );
+                        radial-gradient(ellipse at 8% 15%, rgba(120, 153, 255, .16), transparent 36%),
+                        radial-gradient(ellipse at 92% 20%, rgba(180, 143, 255, .15), transparent 35%),
+                        radial-gradient(ellipse at 50% 100%, rgba(105, 193, 241, .12), transparent 40%),
+                        linear-gradient(135deg, #fbfcff 0%, #f1f4ff 52%, #faf8ff 100%);
+
+                    font-family: 'Inter', sans-serif;
                 }
 
                 .about-premium *,
@@ -79,107 +82,127 @@ export const About = () => {
                     box-sizing: border-box;
                 }
 
-                .about-premium::before {
-                    content: "";
-                    position: absolute;
-                    z-index: -1;
-                    width: 450px;
-                    height: 450px;
-                    top: 12%;
-                    left: -250px;
-                    border-radius: 50%;
-                    background: rgba(20, 151, 220, 0.09);
-                    filter: blur(100px);
-                    pointer-events: none;
-                }
+                /* ANIMATED BACKGROUND */
 
+                .about-premium::before,
                 .about-premium::after {
                     content: "";
                     position: absolute;
                     z-index: -1;
-                    width: 450px;
-                    height: 450px;
-                    right: -250px;
-                    bottom: 0;
+                    width: 390px;
+                    height: 390px;
                     border-radius: 50%;
-                    background: rgba(20, 151, 220, 0.08);
-                    filter: blur(100px);
+                    filter: blur(85px);
                     pointer-events: none;
+                    animation: aboutAurora 13s ease-in-out infinite alternate;
+                }
+
+                .about-premium::before {
+                    top: 10%;
+                    left: -230px;
+                    background: rgba(104, 146, 255, .18);
+                }
+
+                .about-premium::after {
+                    right: -230px;
+                    bottom: 5%;
+                    background: rgba(173, 130, 255, .17);
+                    animation-delay: -6s;
+                }
+
+                @keyframes aboutAurora {
+                    from {
+                        transform: translate(0, 0) scale(1);
+                    }
+                    to {
+                        transform: translate(45px, 40px) scale(1.15);
+                    }
                 }
 
                 .about-premium .about-container {
+                    position: relative;
+                    z-index: 1;
                     width: 100%;
-                    max-width: 1200px;
+                    max-width: 1180px;
                     margin: 0 auto;
                 }
 
-                /* SECTION INTRO */
+                /* INTRODUCTION */
 
                 .about-premium .about-kicker {
                     display: inline-flex;
                     align-items: center;
-                    gap: 9px;
-                    margin-bottom: 18px;
-                    color: var(--about-cyan);
+                    gap: 10px;
+                    margin-bottom: 19px;
+                    color: #586fe0;
                     font-size: 11px;
                     font-weight: 800;
-                    letter-spacing: 2px;
+                    letter-spacing: 2.5px;
                     text-transform: uppercase;
                 }
 
                 .about-premium .about-kicker::before,
                 .about-premium .about-kicker::after {
                     content: "";
-                    width: 22px;
-                    height: 1px;
-                    background: var(--about-cyan);
-                    opacity: 0.65;
+                    width: 24px;
+                    height: 2px;
+                    border-radius: 5px;
+                    background: linear-gradient(90deg, #536de5, #a17ce9);
                 }
 
                 .about-premium .about-heading {
                     margin: 0;
-                    color: var(--about-white);
-                    font-size: clamp(32px, 4vw, 46px);
+                    color: #192542;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: clamp(34px, 4.3vw, 49px);
                     font-weight: 800;
                     line-height: 1.2;
-                    letter-spacing: -1.5px;
+                    letter-spacing: -1.9px;
                 }
 
                 .about-premium .about-heading span {
-                    color: var(--about-cyan);
+                    display: inline-block;
+                    background: linear-gradient(100deg, #536de5, #9164e5, #429bdc);
+                    background-size: 200% auto;
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    animation: aboutTextGradient 6s linear infinite;
+                }
+
+                @keyframes aboutTextGradient {
+                    to {
+                        background-position: 200% center;
+                    }
                 }
 
                 .about-premium .about-heading-line {
-                    width: 55px;
-                    height: 3px;
+                    width: 65px;
+                    height: 4px;
                     margin: 23px auto 0;
                     border-radius: 10px;
-                    background: linear-gradient(
-                        90deg,
-                        #168dca,
-                        #48d4ee
-                    );
+                    background: linear-gradient(90deg, #536de5, #a17ce9);
                 }
 
-                /* INTRODUCTION */
+                /* DESCRIPTION */
 
                 .about-premium .about-description {
                     max-width: 850px;
-                    margin: 27px auto 0;
+                    margin: 28px auto 0;
                 }
 
                 .about-premium .about-description p {
                     margin: 0 0 15px;
-                    color: var(--about-muted);
+                    color: #63718a;
+                    font-family: 'Inter', sans-serif;
                     font-size: 15px;
                     font-weight: 400;
-                    line-height: 1.9;
-                    letter-spacing: 0.1px;
+                    line-height: 1.95;
                 }
 
                 .about-premium .about-description strong {
-                    color: #e8f5ff;
-                    font-weight: 700;
+                    color: #354d9d;
+                    font-weight: 800;
                 }
 
                 /* CREDENTIALS */
@@ -187,29 +210,50 @@ export const About = () => {
                 .about-premium .about-credentials {
                     display: grid;
                     grid-template-columns: repeat(3, minmax(0, 1fr));
-                    gap: 16px;
-                    max-width: 950px;
-                    margin: 38px auto 0;
+                    gap: 17px;
+                    max-width: 970px;
+                    margin: 40px auto 0;
                 }
 
                 .about-premium .credential-item {
+                    position: relative;
                     display: flex;
                     align-items: center;
-                    justify-content: center;
-                    gap: 13px;
+                    justify-content: flex-start;
+                    gap: 15px;
                     min-width: 0;
-                    padding: 20px 14px;
-                    border: 1px solid rgba(116, 194, 232, 0.17);
-                    border-radius: 12px;
-                    background: rgba(255, 255, 255, 0.035);
+                    padding: 21px 18px;
+                    overflow: hidden;
+
+                    background: rgba(255, 255, 255, .78);
+                    border: 1px solid rgba(91, 112, 210, .15);
+                    border-radius: 17px;
+
+                    box-shadow: 0 10px 28px rgba(62, 78, 145, .07);
+
                     text-align: left;
-                    transition: all 0.3s ease;
+                    transition: all .35s ease;
+                }
+
+                .about-premium .credential-item::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 0;
+                    height: 3px;
+                    background: linear-gradient(90deg, #536de5, #a17ce9);
+                    transition: width .35s ease;
                 }
 
                 .about-premium .credential-item:hover {
-                    transform: translateY(-4px);
-                    border-color: rgba(56, 197, 237, 0.5);
-                    background: rgba(35, 137, 188, 0.09);
+                    transform: translateY(-6px);
+                    border-color: rgba(83, 104, 232, .32);
+                    box-shadow: 0 17px 35px rgba(62, 78, 145, .12);
+                }
+
+                .about-premium .credential-item:hover::before {
+                    width: 100%;
                 }
 
                 .about-premium .credential-icon {
@@ -217,13 +261,18 @@ export const About = () => {
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    width: 43px;
-                    height: 43px;
-                    border-radius: 10px;
-                    background: rgba(56, 197, 237, 0.11);
-                    color: var(--about-cyan);
-                    font-size: 20px;
+                    width: 49px;
+                    height: 49px;
+                    border-radius: 14px;
+
+                    background: linear-gradient(135deg, #536de5, #9470e8);
+                    color: #fff;
+
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 17px;
                     font-weight: 800;
+
+                    box-shadow: 0 7px 16px rgba(83, 104, 232, .2);
                 }
 
                 .about-premium .credential-content {
@@ -233,15 +282,18 @@ export const About = () => {
                 .about-premium .credential-title {
                     display: block;
                     margin-bottom: 5px;
-                    color: #f3f8ff;
-                    font-size: 14px;
-                    font-weight: 750;
+                    color: #253453;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 13px;
+                    font-weight: 800;
+                    line-height: 1.4;
                 }
 
                 .about-premium .credential-subtitle {
                     display: block;
-                    color: #91a9c2;
+                    color: #8290a8;
                     font-size: 11px;
+                    font-weight: 500;
                     line-height: 1.5;
                 }
 
@@ -253,78 +305,91 @@ export const About = () => {
                     align-items: center;
                     gap: 14px;
                     flex-wrap: wrap;
-                    margin-top: 30px;
+                    margin-top: 31px;
                 }
 
                 .about-premium .about-profile-links a {
                     display: inline-flex;
                     justify-content: center;
                     align-items: center;
+                    gap: 10px;
                     min-width: 155px;
-                    min-height: 47px;
+                    min-height: 49px;
                     padding: 0 23px;
-                    border: 1px solid rgba(56, 197, 237, 0.55);
-                    border-radius: 7px;
-                    background: rgba(56, 197, 237, 0.07);
-                    color: #eaf8ff;
+
+                    color: #fff;
+                    background: linear-gradient(110deg, #536de5, #8464e3);
+                    border: 1px solid transparent;
+                    border-radius: 12px;
+
+                    box-shadow: 0 8px 20px rgba(83, 104, 232, .19);
+
+                    font-family: 'Inter', sans-serif;
                     font-size: 13px;
-                    font-weight: 700;
+                    font-weight: 800;
                     text-decoration: none;
-                    transition: all 0.3s ease;
+
+                    transition: all .3s ease;
                 }
 
                 .about-premium .about-profile-links a:hover {
-                    transform: translateY(-3px);
-                    background: rgba(56, 197, 237, 0.17);
-                    border-color: var(--about-cyan);
-                    box-shadow: 0 8px 24px rgba(12, 160, 216, 0.12);
+                    color: #fff;
+                    transform: translateY(-4px);
+                    box-shadow: 0 13px 27px rgba(83, 104, 232, .27);
                 }
 
                 .about-premium .about-profile-links .fiverr-link {
-                    border-color: rgba(45, 190, 129, 0.6);
-                    background: rgba(45, 190, 129, 0.1);
+                    color: #16845b;
+                    background: rgba(37, 190, 128, .09);
+                    border-color: rgba(37, 190, 128, .28);
+                    box-shadow: none;
                 }
 
                 .about-premium .about-profile-links .fiverr-link:hover {
-                    border-color: #2fce91;
-                    background: rgba(45, 190, 129, 0.2);
+                    color: #fff;
+                    background: linear-gradient(110deg, #1ca879, #27c58c);
+                    border-color: transparent;
+                    box-shadow: 0 12px 25px rgba(37, 190, 128, .2);
                 }
 
-                /* ENGINEERING PRINCIPLES */
+                /* PRINCIPLES SECTION */
 
                 .about-premium .about-principles {
-                    margin-top: 100px;
+                    margin-top: 105px;
                 }
 
                 .about-premium .principles-header {
-                    margin-bottom: 35px;
+                    margin-bottom: 39px;
                 }
 
                 .about-premium .principles-eyebrow {
                     display: block;
-                    margin-bottom: 12px;
-                    color: var(--about-cyan);
+                    margin-bottom: 13px;
+                    color: #6277dc;
                     font-size: 10px;
                     font-weight: 800;
-                    letter-spacing: 2px;
+                    letter-spacing: 2.3px;
                     text-transform: uppercase;
                 }
 
                 .about-premium .principles-heading {
                     margin: 0;
-                    color: var(--about-white);
-                    font-size: clamp(25px, 3vw, 34px);
+                    color: #1c2946;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: clamp(27px, 3.4vw, 37px);
                     font-weight: 800;
-                    letter-spacing: -0.9px;
+                    letter-spacing: -1.2px;
                 }
 
                 .about-premium .principles-subtitle {
-                    max-width: 550px;
-                    margin: 12px auto 0;
-                    color: #94a9c1;
+                    max-width: 570px;
+                    margin: 13px auto 0;
+                    color: #75829a;
                     font-size: 14px;
-                    line-height: 1.7;
+                    line-height: 1.85;
                 }
+
+                /* PRINCIPLE CARDS */
 
                 .about-premium .principles-grid {
                     display: grid;
@@ -336,21 +401,24 @@ export const About = () => {
                 .about-premium .principle-card {
                     position: relative;
                     min-width: 0;
-                    min-height: 245px;
-                    padding: 30px 27px;
+                    min-height: 255px;
+                    padding: 29px 27px;
                     overflow: hidden;
-                    border: 1px solid rgba(112, 183, 221, 0.17);
-                    border-radius: 15px;
-                    background: linear-gradient(
-                        145deg,
-                        rgba(17, 47, 78, 0.82),
-                        rgba(6, 25, 49, 0.96)
-                    );
-                    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+
+                    background:
+                        linear-gradient(145deg, rgba(255,255,255,.96), rgba(246,248,255,.91));
+
+                    border: 1px solid rgba(92, 112, 208, .15);
+                    border-radius: 20px;
+
+                    box-shadow:
+                        0 12px 32px rgba(56, 72, 140, .07),
+                        inset 0 1px 0 rgba(255,255,255,.95);
+
                     transition:
-                        border-color 0.35s ease,
-                        background 0.35s ease,
-                        box-shadow 0.35s ease;
+                        border-color .35s ease,
+                        box-shadow .35s ease,
+                        background .35s ease;
                 }
 
                 .about-premium .principle-card::before {
@@ -359,84 +427,111 @@ export const About = () => {
                     top: 0;
                     left: 0;
                     width: 0;
-                    height: 2px;
-                    background: linear-gradient(
-                        90deg,
-                        #168dca,
-                        #4de0f2
-                    );
-                    transition: width 0.35s ease;
+                    height: 3px;
+                    background: linear-gradient(90deg, #536de5, #a17ce9);
+                    transition: width .4s ease;
+                }
+
+                .about-premium .principle-card::after {
+                    content: "";
+                    position: absolute;
+                    right: -55px;
+                    bottom: -75px;
+                    width: 160px;
+                    height: 160px;
+                    border-radius: 50%;
+                    background: rgba(130, 151, 255, .07);
+                    transition: transform .4s ease;
+                    pointer-events: none;
                 }
 
                 .about-premium .principle-card:hover {
-                    border-color: rgba(56, 197, 237, 0.5);
-                    background: linear-gradient(
-                        145deg,
-                        rgba(20, 57, 91, 0.95),
-                        rgba(7, 29, 54, 0.98)
-                    );
-                    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.23);
+                    border-color: rgba(83, 104, 232, .32);
+                    box-shadow: 0 21px 42px rgba(56, 72, 140, .13);
                 }
 
                 .about-premium .principle-card:hover::before {
                     width: 100%;
                 }
 
+                .about-premium .principle-card:hover::after {
+                    transform: scale(1.5);
+                }
+
                 .about-premium .principle-card-top {
+                    position: relative;
+                    z-index: 1;
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    margin-bottom: 26px;
+                    margin-bottom: 27px;
                 }
 
                 .about-premium .principle-icon {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 54px;
-                    height: 54px;
-                    border: 1px solid rgba(56, 197, 237, 0.22);
-                    border-radius: 13px;
-                    background: rgba(56, 197, 237, 0.09);
-                    color: var(--about-cyan);
+                    width: 55px;
+                    height: 55px;
+
+                    color: #fff;
+                    background: linear-gradient(135deg, #536de5, #9168e6);
+                    border: 1px solid rgba(255,255,255,.6);
+                    border-radius: 15px;
+
+                    box-shadow: 0 8px 18px rgba(83, 104, 232, .22);
+                    transition: transform .35s ease;
+                }
+
+                .about-premium .principle-card:hover .principle-icon {
+                    transform: translateY(-4px) rotate(-5deg);
                 }
 
                 .about-premium .principle-number {
-                    color: rgba(141, 183, 215, 0.42);
+                    color: #a6b0c8;
+                    font-family: 'Manrope', sans-serif;
                     font-size: 14px;
                     font-weight: 800;
                     letter-spacing: 1px;
                 }
 
                 .about-premium .principle-title {
+                    position: relative;
+                    z-index: 1;
                     margin: 0 0 12px;
-                    color: #f4f8ff;
+                    color: #263553;
+                    font-family: 'Manrope', sans-serif;
                     font-size: 18px;
-                    font-weight: 750;
-                    line-height: 1.4;
+                    font-weight: 800;
+                    line-height: 1.45;
+                    letter-spacing: -.5px;
                 }
 
                 .about-premium .principle-description {
+                    position: relative;
+                    z-index: 1;
                     margin: 0;
-                    color: #9eb2c8;
+                    color: #71809a;
+                    font-family: 'Inter', sans-serif;
                     font-size: 13px;
-                    line-height: 1.8;
+                    font-weight: 400;
+                    line-height: 1.85;
                 }
 
                 /* TABLET */
 
                 @media (max-width: 900px) {
                     .about-premium {
-                        padding: 80px 5%;
+                        padding: 85px 5%;
                     }
 
                     .about-premium .about-credentials {
-                        gap: 11px;
+                        gap: 12px;
                     }
 
                     .about-premium .credential-item {
-                        padding: 17px 10px;
-                        gap: 9px;
+                        padding: 17px 12px;
+                        gap: 10px;
                     }
 
                     .about-premium .principles-grid {
@@ -448,15 +543,16 @@ export const About = () => {
 
                 @media (max-width: 600px) {
                     .about-premium {
-                        padding: 65px 6% 70px;
+                        padding: 70px 6% 75px;
                     }
 
                     .about-premium .about-heading {
-                        font-size: 32px;
+                        font-size: 33px;
+                        letter-spacing: -1.2px;
                     }
 
                     .about-premium .about-description {
-                        margin-top: 22px;
+                        margin-top: 23px;
                     }
 
                     .about-premium .about-description p {
@@ -466,18 +562,18 @@ export const About = () => {
 
                     .about-premium .about-credentials {
                         grid-template-columns: 1fr;
-                        max-width: 390px;
-                        gap: 10px;
-                        margin-top: 28px;
+                        max-width: 400px;
+                        gap: 12px;
+                        margin-top: 30px;
                     }
 
                     .about-premium .credential-item {
                         justify-content: flex-start;
-                        padding: 15px 17px;
+                        padding: 17px;
                     }
 
                     .about-premium .about-profile-links {
-                        margin-top: 25px;
+                        margin-top: 26px;
                     }
 
                     .about-premium .about-profile-links a {
@@ -485,21 +581,45 @@ export const About = () => {
                     }
 
                     .about-premium .about-principles {
-                        margin-top: 75px;
+                        margin-top: 78px;
                     }
 
                     .about-premium .principles-grid {
                         grid-template-columns: 1fr;
-                        gap: 15px;
+                        gap: 16px;
                     }
 
                     .about-premium .principle-card {
-                        min-height: 0;
+                        min-height: auto;
                         padding: 25px 23px;
                     }
 
                     .about-premium .principle-card-top {
-                        margin-bottom: 20px;
+                        margin-bottom: 21px;
+                    }
+                }
+
+                @media (max-width: 380px) {
+                    .about-premium {
+                        padding-left: 15px;
+                        padding-right: 15px;
+                    }
+
+                    .about-premium .about-heading {
+                        font-size: 29px;
+                    }
+
+                    .about-premium .about-kicker {
+                        font-size: 9px;
+                        letter-spacing: 1.5px;
+                    }
+
+                    .about-premium .credential-title {
+                        font-size: 12px;
+                    }
+
+                    .about-premium .principle-title {
+                        font-size: 17px;
                     }
                 }
 
@@ -518,15 +638,10 @@ export const About = () => {
                 {/* INTRODUCTION */}
 
                 <motion.div
+                    variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    variants={{
-                        hidden: {},
-                        visible: {
-                            transition: { staggerChildren: 0.12 },
-                        },
-                    }}
                 >
                     <motion.span
                         className="about-kicker"
@@ -611,7 +726,7 @@ export const About = () => {
                         </div>
                     </motion.div>
 
-                    {/* PROFESSIONAL PROFILES */}
+                    {/* PROFILE LINKS */}
 
                     <motion.div
                         className="about-profile-links"
@@ -621,8 +736,8 @@ export const About = () => {
                             href="https://www.upwork.com"
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={{ y: -4 }}
+                            whileTap={{ scale: .97 }}
                         >
                             Upwork ↗
                         </motion.a>
@@ -632,8 +747,8 @@ export const About = () => {
                             href="https://www.fiverr.com"
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={{ y: -4 }}
+                            whileTap={{ scale: .97 }}
                         >
                             Fiverr ↗
                         </motion.a>
@@ -646,15 +761,10 @@ export const About = () => {
 
                     <motion.div
                         className="principles-header"
+                        variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        variants={{
-                            hidden: {},
-                            visible: {
-                                transition: { staggerChildren: 0.12 },
-                            },
-                        }}
+                        viewport={{ once: true, amount: .2 }}
                     >
                         <motion.span
                             className="principles-eyebrow"
@@ -679,19 +789,18 @@ export const About = () => {
                         </motion.p>
                     </motion.div>
 
-                    <div className="principles-grid">
-                        {principles.map((item, index) => (
-                            <motion.div
+                    <motion.div
+                        className="principles-grid"
+                        variants={containerVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: .1 }}
+                    >
+                        {principles.map((item) => (
+                            <motion.article
                                 className="principle-card"
                                 key={item.title}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{
-                                    duration: 0.55,
-                                    delay: index * 0.12,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
+                                variants={fadeUp}
                                 whileHover={{ y: -7 }}
                             >
                                 <div className="principle-card-top">
@@ -714,10 +823,11 @@ export const About = () => {
                                 <p className="principle-description">
                                     {item.description}
                                 </p>
-                            </motion.div>
+                            </motion.article>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
+
             </div>
         </section>
     );
