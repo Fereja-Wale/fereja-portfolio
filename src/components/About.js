@@ -8,64 +8,138 @@ const principles = [
         category: 'PRODUCT DEVELOPMENT',
         title: 'Business-Focused Software',
         description:
-            'Turning business requirements into useful web applications, clear user journeys, connected data, and workflows that make everyday work easier.'
+            'Turning business requirements into useful web applications, clear user journeys, connected data, and workflows that make everyday work easier.',
+        icon: 'speed'
     },
     {
         number: '02',
         category: 'CLOUD ENGINEERING',
         title: 'Cloud & Backend Solutions',
         description:
-            'Building connected application experiences with Firebase Authentication, Firestore, Realtime Database, Hosting, Cloud Functions, APIs, and backend services.'
+            'Building connected application experiences with Firebase Authentication, Firestore, Realtime Database, Hosting, Cloud Functions, APIs, and backend services.',
+        icon: 'responsive'
     },
     {
         number: '03',
         category: 'SYSTEMS & DELIVERY',
         title: 'Reliable Systems & Delivery',
         description:
-            'Bringing software, databases, servers, networking, and deployment practices together to support maintainable applications and dependable IT environments.'
+            'Bringing software, databases, servers, networking, and deployment practices together to support maintainable applications and dependable IT environments.',
+        icon: 'dynamic'
     }
 ];
+
+const principlesIcons = {
+    speed: (
+        <svg viewBox="0 0 64 64" fill="none">
+            <path
+                d="M9 43a23 23 0 1 1 46 0"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+            />
+            <path
+                d="M9 43h46"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+            />
+            <path
+                d="m32 33 13-13"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinecap="round"
+            />
+            <circle cx="32" cy="33" r="4" fill="currentColor" />
+        </svg>
+    ),
+    responsive: (
+        <svg viewBox="0 0 64 64" fill="none">
+            <rect
+                x="5"
+                y="10"
+                width="43"
+                height="33"
+                rx="3"
+                stroke="currentColor"
+                strokeWidth="5"
+            />
+            <path
+                d="M18 53h18M27 43v10"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+            />
+            <rect
+                x="42"
+                y="28"
+                width="17"
+                height="27"
+                rx="3"
+                stroke="currentColor"
+                strokeWidth="4"
+            />
+            <circle cx="50.5" cy="49" r="1.5" fill="currentColor" />
+        </svg>
+    ),
+    dynamic: (
+        <svg viewBox="0 0 64 64" fill="none">
+            <path
+                d="M32 7c-11 0-19 8-19 19 0 8 5 13 10 18h18c5-5 10-10 10-18C51 15 43 7 32 7Z"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M23 44h18M25 51h14M28 57h8"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+            />
+            <path
+                d="m25 26 6 6 9-11"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    )
+};
 
 const fadeUp = {
     hidden: { opacity: 0, y: 35 },
     visible: {
         opacity: 1,
         y: 0,
-        transition: {
-            duration: 0.75,
-            ease: 'easeOut'
-        }
+        transition: { duration: 0.7, ease: 'easeOut' }
     }
 };
 
 export const About = () => {
     return (
-        <section className="about-premium" id="about">
-            <div className="about-background-glow about-glow-one" />
-            <div className="about-background-glow about-glow-two" />
+        <section className="about-reference" id="about">
+            <div className="about-reference-glow" />
 
-            <div className="about-inner">
+            <div className="about-reference-inner">
 
-                {/* MY STORY */}
+                {/* ABOUT STORY */}
                 <motion.div
-                    className="about-story-section"
+                    className="about-intro"
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.2 }}
                     variants={fadeUp}
                 >
-                    <div className="about-section-heading">
-                        <span className="about-section-line" />
-                        <span>MY STORY</span>
-                    </div>
+                    <span className="about-intro-label">My Story</span>
 
-                    <h2 className="about-main-title">
+                    <h2>
                         Software, Systems
                         <br />
                         <span>& Infrastructure.</span>
                     </h2>
 
-                    <div className="about-story-content">
+                    <div className="about-intro-text">
                         <p>
                             With <strong>7+ years of professional experience</strong>{' '}
                             across software development, systems administration,
@@ -83,114 +157,87 @@ export const About = () => {
                             Realtime Database, Firebase Hosting, and Cloud
                             Functions</strong>—alongside practical experience
                             administering systems and supporting application
-                            delivery. I hold a{' '}
-                            <strong>BSc in Software Engineering</strong> and a{' '}
+                            delivery. I hold a <strong>BSc in Software
+                            Engineering</strong> and a{' '}
                             <strong>Microsoft MCSA: Windows Server</strong>{' '}
                             certification.
                         </p>
+                    </div>
+
+                    <div className="about-social-links">
+                        <a
+                            href="https://www.upwork.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="about-social-link upwork-link"
+                        >
+                            <span className="freelance-icon">up</span>
+                            Upwork <span className="external-arrow">↗</span>
+                        </a>
+
+                        <a
+                            href="https://www.fiverr.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="about-social-link fiverr-link"
+                        >
+                            <span className="freelance-icon">fi</span>
+                            Fiverr <span className="external-arrow">↗</span>
+                        </a>
                     </div>
                 </motion.div>
 
                 {/* PROFESSIONAL JOURNEY */}
                 <motion.div
-                    className="about-journey"
+                    className="about-journey-reference"
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeUp}
                 >
-                    <div className="journey-main">
-                        <div className="journey-heading">
-                            <span className="about-section-line" />
-                            <span>PROFESSIONAL JOURNEY</span>
+                    <h3>Professional Journey</h3>
+
+                    <p className="journey-quote">
+                        “I connect application development, cloud services,
+                        databases, and IT infrastructure to deliver solutions
+                        that solve practical business and technical problems.”
+                    </p>
+
+                    <div className="about-stats-reference">
+                        <div className="about-stat-reference">
+                            <strong>7+</strong>
+                            <span>Years of Experience</span>
+                            <small>Professional IT & Software</small>
                         </div>
 
-                        <div className="journey-experience">
-                            <span className="journey-number">7+</span>
-                            <div>
-                                <h3>Years of Experience</h3>
-                                <p>Professional IT & Software</p>
-                            </div>
+                        <div className="about-stat-reference">
+                            <strong>BSc</strong>
+                            <span>Software Engineering</span>
+                            <small>Bachelor's Degree</small>
                         </div>
 
-                        <blockquote>
-                            “I connect application development, cloud services,
-                            databases, and IT infrastructure to deliver
-                            solutions that solve practical business and
-                            technical problems.”
-                        </blockquote>
-
-                        <div className="about-social-links">
-                            <a
-                                href="https://www.upwork.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="about-social-link upwork-link"
-                                aria-label="Visit Upwork"
-                            >
-                                <span className="social-brand-icon">up</span>
-                                Upwork
-                                <span className="social-link-arrow">↗</span>
-                            </a>
-
-                            <a
-                                href="https://www.fiverr.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="about-social-link fiverr-link"
-                                aria-label="Visit Fiverr"
-                            >
-                                <span className="social-brand-icon">fi</span>
-                                Fiverr
-                                <span className="social-link-arrow">↗</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="journey-stats">
-                        <div className="journey-stat">
-                            <span className="stat-value">7+</span>
-                            <div>
-                                <h4>Years of Experience</h4>
-                                <p>Professional IT & Software</p>
-                            </div>
-                        </div>
-
-                        <div className="journey-stat">
-                            <span className="stat-value">BSc</span>
-                            <div>
-                                <h4>Software Engineering</h4>
-                                <p>Bachelor's Degree</p>
-                            </div>
-                        </div>
-
-                        <div className="journey-stat">
-                            <span className="stat-value stat-it">IT</span>
-                            <div>
-                                <h4>Microsoft MCSA</h4>
-                                <p>Windows Server Certification</p>
-                            </div>
+                        <div className="about-stat-reference">
+                            <strong>IT</strong>
+                            <span>Microsoft MCSA</span>
+                            <small>Windows Server Certification</small>
                         </div>
                     </div>
                 </motion.div>
 
-                {/* ENGINEERING PRINCIPLES */}
-                <div className="about-principles-section">
+                {/* PRINCIPLES */}
+                <div className="about-principles-reference">
                     <motion.div
-                        className="principles-heading"
+                        className="principles-intro-reference"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeUp}
                     >
-                        <div className="about-section-heading">
-                            <span className="about-section-line" />
-                            <span>HOW I APPROACH ENGINEERING</span>
-                        </div>
+                        <span className="about-intro-label">
+                            HOW I APPROACH ENGINEERING
+                        </span>
 
-                        <h2>
-                            What drives <span>my work.</span>
-                        </h2>
+                        <h2>What drives my work.</h2>
 
                         <p>
                             The principles behind how I develop software,
@@ -200,269 +247,160 @@ export const About = () => {
                     </motion.div>
 
                     <motion.div
-                        className="about-principles"
+                        className="principles-grid-reference"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.12 }}
                         variants={{
                             hidden: {},
                             visible: {
-                                transition: {
-                                    staggerChildren: 0.18
-                                }
+                                transition: { staggerChildren: 0.18 }
                             }
                         }}
                     >
-                        {principles.map((item) => (
+                        {principles.map((item, index) => (
                             <motion.article
-                                className="principle-item"
                                 key={item.number}
+                                className={`principle-card-reference ${
+                                    index === 1 ? 'principle-card-dark' : ''
+                                }`}
                                 variants={fadeUp}
                             >
-                                <div className="principle-top">
-                                    <span className="principle-number">
-                                        {item.number}
-                                    </span>
-                                    <span className="principle-arrow">↗</span>
+                                <div className="principle-icon-reference">
+                                    {principlesIcons[item.icon]}
                                 </div>
 
-                                <span className="principle-category">
+                                <span className="principle-number-reference">
+                                    {item.number}
+                                </span>
+
+                                <span className="principle-category-reference">
                                     {item.category}
                                 </span>
 
                                 <h3>{item.title}</h3>
 
                                 <p>{item.description}</p>
+
+                                <span className="principle-card-arrow">↗</span>
                             </motion.article>
                         ))}
                     </motion.div>
                 </div>
-
             </div>
 
             <style>{`
-                .about-premium {
-                    --about-ink: #f5f4ef;
-                    --about-secondary: #c1c9ce;
-                    --about-muted: #98a5ad;
-                    --about-orange: #f0a36e;
-                    --about-teal: #70cdbb;
-                    --about-green: #42d69a;
+                .about-reference {
+                    --about-bg: #031936;
+                    --about-card: #ffffff;
+                    --about-cyan: #20b7df;
+                    --about-white: #f7f9fc;
+                    --about-muted: #c1d0df;
 
                     position: relative;
                     isolation: isolate;
                     width: 100%;
                     overflow: hidden;
-                    padding: 115px 7% 120px;
-                    color: var(--about-ink);
-
-                    background:
-                        radial-gradient(
-                            circle at 12% 20%,
-                            rgba(31, 113, 145, 0.13),
-                            transparent 35%
-                        ),
-                        radial-gradient(
-                            circle at 90% 65%,
-                            rgba(237, 139, 92, 0.10),
-                            transparent 35%
-                        ),
-                        linear-gradient(
-                            115deg,
-                            #101b24 0%,
-                            #17232b 48%,
-                            #302e2d 100%
-                        );
+                    padding: 95px 6% 110px;
+                    box-sizing: border-box;
+                    color: var(--about-white);
+                    background: var(--about-bg);
                 }
 
-                .about-inner {
-                    position: relative;
-                    z-index: 2;
-                    max-width: 1250px;
-                    margin: 0 auto;
-                }
-
-                .about-background-glow {
+                .about-reference-glow {
                     position: absolute;
-                    pointer-events: none;
+                    z-index: -1;
+                    width: 550px;
+                    height: 550px;
+                    top: 15%;
+                    left: 50%;
+                    transform: translateX(-50%);
                     border-radius: 50%;
-                    filter: blur(100px);
-                    opacity: .16;
-                    z-index: 0;
+                    background: rgba(16, 91, 163, .12);
+                    filter: blur(110px);
+                    pointer-events: none;
                 }
 
-                .about-glow-one {
-                    width: 330px;
-                    height: 330px;
-                    background: #168fbb;
-                    top: 12%;
-                    left: -180px;
-                }
-
-                .about-glow-two {
-                    width: 380px;
-                    height: 380px;
-                    background: #ed765d;
-                    right: -220px;
-                    bottom: 5%;
-                }
-
-                /* SECTION LABELS */
-
-                .about-section-heading,
-                .journey-heading {
-                    display: flex;
-                    align-items: center;
-                    gap: 14px;
-                    margin-bottom: 27px;
-                    color: #c0cbd0;
-                    font-size: .77rem;
-                    font-weight: 800;
-                    letter-spacing: 2.5px;
-                }
-
-                .about-section-line {
-                    display: inline-block;
-                    width: 42px;
-                    height: 3px;
-                    flex-shrink: 0;
-                    border-radius: 5px;
-                    background: linear-gradient(
-                        90deg,
-                        var(--about-orange),
-                        var(--about-teal)
-                    );
+                .about-reference-inner {
+                    width: 100%;
+                    max-width: 1200px;
+                    margin: 0 auto;
                 }
 
                 /* STORY */
 
-                .about-story-section {
-                    max-width: 1030px;
+                .about-intro {
+                    max-width: 800px;
+                    margin: 0 auto;
+                    text-align: center;
                 }
 
-                .about-main-title {
-                    margin: 0 0 32px;
-                    color: var(--about-ink);
-                    font-size: clamp(2.7rem, 6vw, 5.3rem);
-                    font-weight: 900;
-                    letter-spacing: -3.5px;
-                    line-height: 1.04;
+                .about-intro-label {
+                    display: block;
+                    color: var(--about-cyan);
+                    font-size: .85rem;
+                    font-weight: 800;
+                    letter-spacing: 2px;
+                    margin-bottom: 17px;
                 }
 
-                .about-main-title span {
-                    background: linear-gradient(
-                        100deg,
-                        #f0a36e,
-                        #f3c58e,
-                        #70cdbb
-                    );
-                    background-clip: text;
-                    -webkit-background-clip: text;
-                    color: transparent;
-                }
-
-                .about-story-content {
-                    max-width: 930px;
-                }
-
-                .about-story-content p {
-                    color: var(--about-secondary);
-                    font-size: 1.04rem;
-                    line-height: 1.95;
-                    margin: 0 0 19px;
-                }
-
-                .about-story-content strong {
-                    color: #fff8ed;
-                    font-weight: 750;
-                }
-
-                /* PROFESSIONAL JOURNEY */
-
-                .about-journey {
-                    display: grid;
-                    grid-template-columns: 1.2fr .8fr;
-                    gap: 85px;
-                    align-items: center;
-                    margin-top: 100px;
-                    padding: 55px 0;
-                    border-top: 1px solid rgba(255,255,255,.13);
-                    border-bottom: 1px solid rgba(255,255,255,.13);
-                }
-
-                .journey-heading {
-                    margin-bottom: 28px;
-                }
-
-                .journey-experience {
-                    display: flex;
-                    align-items: center;
-                    gap: 25px;
-                }
-
-                .journey-number {
-                    font-size: clamp(5rem, 9vw, 7.5rem);
-                    line-height: .9;
-                    font-weight: 900;
-                    letter-spacing: -7px;
-                    background: linear-gradient(
-                        110deg,
-                        #f0a36e,
-                        #f3c58e,
-                        #70cdbb
-                    );
-                    background-clip: text;
-                    -webkit-background-clip: text;
-                    color: transparent;
-                }
-
-                .journey-experience h3 {
-                    color: var(--about-ink);
-                    font-size: 1.35rem;
+                .about-intro h2 {
+                    color: var(--about-white);
+                    font-size: clamp(2.3rem, 5vw, 3.5rem);
+                    line-height: 1.15;
                     font-weight: 850;
-                    margin: 0 0 8px;
+                    letter-spacing: -1.7px;
+                    margin: 0 0 27px;
                 }
 
-                .journey-experience p {
+                .about-intro h2 span {
+                    color: var(--about-cyan);
+                }
+
+                .about-intro-text {
+                    max-width: 740px;
+                    margin: 0 auto;
+                }
+
+                .about-intro-text p {
                     color: var(--about-muted);
-                    font-size: .95rem;
-                    margin: 0;
+                    font-size: 1rem;
+                    line-height: 1.85;
+                    margin: 0 0 17px;
                 }
 
-                .journey-main blockquote {
-                    max-width: 650px;
-                    margin: 35px 0 0;
-                    padding: 0 0 0 22px;
-                    border-left: 3px solid var(--about-teal);
-                    color: #d0d7d8;
-                    font-size: 1.02rem;
-                    font-weight: 500;
-                    font-style: italic;
-                    line-height: 1.9;
+                .about-intro-text strong {
+                    color: #ffffff;
+                    font-weight: 750;
                 }
 
                 /* FREELANCE LINKS */
 
                 .about-social-links {
                     display: flex;
+                    justify-content: center;
                     flex-wrap: wrap;
-                    gap: 14px;
+                    gap: 20px;
                     margin-top: 32px;
                 }
 
                 .about-social-link {
+                    min-width: 120px;
+                    min-height: 43px;
+                    box-sizing: border-box;
                     display: inline-flex;
                     align-items: center;
-                    gap: 11px;
-                    padding: 12px 19px;
-                    border: 1px solid rgba(255,255,255,.13);
-                    border-radius: 9px;
+                    justify-content: center;
+                    gap: 9px;
+                    padding: 10px 18px;
+                    border: 1px solid;
+                    border-radius: 3px;
                     text-decoration: none;
-                    font-size: .95rem;
+                    font-size: .9rem;
                     font-weight: 800;
-                    transition: transform .3s ease,
-                                background .3s ease,
-                                border-color .3s ease;
+                    transition: transform .25s ease,
+                                background .25s ease,
+                                box-shadow .25s ease;
                 }
 
                 .about-social-link:hover {
@@ -470,273 +408,310 @@ export const About = () => {
                 }
 
                 .upwork-link {
-                    color: #42d69a;
-                    background: rgba(20,168,112,.12);
+                    color: #27d17f;
+                    border-color: #27d17f;
+                    background: transparent;
                 }
 
                 .upwork-link:hover {
-                    background: rgba(20,168,112,.22);
-                    border-color: rgba(66,214,154,.5);
+                    background: rgba(39, 209, 127, .12);
+                    box-shadow: 0 5px 22px rgba(39, 209, 127, .15);
                 }
 
                 .fiverr-link {
-                    color: #42d69a;
-                    background: rgba(20,168,112,.12);
+                    color: #ffffff;
+                    border-color: #1dbf73;
+                    background: #1dbf73;
                 }
 
                 .fiverr-link:hover {
-                    background: rgba(20,168,112,.22);
-                    border-color: rgba(66,214,154,.5);
+                    background: #16a967;
+                    box-shadow: 0 5px 22px rgba(29, 191, 115, .2);
                 }
 
-                .social-brand-icon {
-                    font-size: 1.15rem;
+                .freelance-icon {
+                    font-size: 1rem;
                     font-weight: 950;
                     letter-spacing: -1px;
                 }
 
-                .social-link-arrow {
-                    font-size: 1.05rem;
-                    transition: transform .25s ease;
-                }
-
-                .about-social-link:hover .social-link-arrow {
-                    transform: translate(3px, -3px);
-                }
-
-                /* STATS */
-
-                .journey-stats {
-                    display: grid;
-                    gap: 30px;
-                }
-
-                .journey-stat {
-                    display: flex;
-                    align-items: center;
-                    gap: 22px;
-                }
-
-                .stat-value {
-                    width: 78px;
-                    flex-shrink: 0;
-                    color: var(--about-orange);
-                    font-size: 2.65rem;
-                    font-weight: 900;
-                    letter-spacing: -2px;
-                }
-
-                .stat-it {
-                    color: var(--about-teal);
-                }
-
-                .journey-stat h4 {
-                    color: var(--about-ink);
+                .external-arrow {
                     font-size: 1rem;
-                    font-weight: 800;
-                    margin: 0 0 6px;
                 }
 
-                .journey-stat p {
+                /* JOURNEY */
+
+                .about-journey-reference {
+                    max-width: 950px;
+                    margin: 85px auto 0;
+                    padding: 36px 0;
+                    border-top: 1px solid rgba(255,255,255,.13);
+                    border-bottom: 1px solid rgba(255,255,255,.13);
+                    text-align: center;
+                }
+
+                .about-journey-reference > h3 {
+                    color: var(--about-white);
+                    font-size: 1.65rem;
+                    font-weight: 800;
+                    margin: 0 0 15px;
+                }
+
+                .journey-quote {
+                    max-width: 760px;
+                    margin: 0 auto;
                     color: var(--about-muted);
-                    font-size: .85rem;
-                    margin: 0;
+                    font-size: .98rem;
+                    line-height: 1.85;
+                    font-style: italic;
+                }
+
+                .about-stats-reference {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 25px;
+                    margin-top: 38px;
+                }
+
+                .about-stat-reference {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 7px;
+                }
+
+                .about-stat-reference strong {
+                    color: var(--about-cyan);
+                    font-size: 2.8rem;
+                    font-weight: 900;
+                    line-height: 1;
+                }
+
+                .about-stat-reference span {
+                    color: #ffffff;
+                    font-size: .98rem;
+                    font-weight: 800;
+                }
+
+                .about-stat-reference small {
+                    color: #9fb2c7;
+                    font-size: .82rem;
                 }
 
                 /* PRINCIPLES */
 
-                .about-principles-section {
-                    margin-top: 105px;
+                .about-principles-reference {
+                    margin-top: 85px;
                 }
 
-                .principles-heading {
-                    max-width: 730px;
-                    margin-bottom: 55px;
+                .principles-intro-reference {
+                    text-align: center;
+                    margin-bottom: 50px;
                 }
 
-                .principles-heading h2 {
-                    margin: 0 0 17px;
-                    color: var(--about-ink);
-                    font-size: clamp(2.4rem, 5vw, 4rem);
-                    font-weight: 900;
-                    line-height: 1.1;
-                    letter-spacing: -2px;
+                .principles-intro-reference h2 {
+                    color: var(--about-white);
+                    font-size: clamp(2rem, 4vw, 2.7rem);
+                    font-weight: 850;
+                    letter-spacing: -1.2px;
+                    margin: 0 0 14px;
                 }
 
-                .principles-heading h2 span {
-                    color: var(--about-orange);
+                .principles-intro-reference > p {
+                    color: var(--about-muted);
+                    font-size: .98rem;
+                    line-height: 1.7;
+                    margin: 0 auto;
+                    max-width: 650px;
                 }
 
-                .principles-heading > p {
-                    color: var(--about-secondary);
-                    font-size: 1.02rem;
-                    line-height: 1.8;
-                    margin: 0;
-                }
-
-                .about-principles {
+                .principles-grid-reference {
                     display: grid;
                     grid-template-columns: repeat(3, minmax(0, 1fr));
-                    gap: 45px;
+                    gap: 30px;
+                    align-items: stretch;
                 }
 
-                .principle-item {
+                .principle-card-reference {
                     position: relative;
-                    padding-top: 22px;
-                    border-top: 1px solid rgba(255,255,255,.2);
-                    transition: border-color .3s ease,
-                                transform .3s ease;
+                    min-height: 330px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding: 42px 27px 38px;
+                    box-sizing: border-box;
+                    overflow: hidden;
+                    border: 1px solid rgba(255,255,255,.12);
+                    border-radius: 11px;
+                    background: #ffffff;
+                    color: #15243b;
+                    text-align: center;
+                    transition: transform .3s ease,
+                                box-shadow .3s ease;
                 }
 
-                .principle-item:hover {
-                    border-color: var(--about-teal);
-                    transform: translateY(-7px);
+                .principle-card-reference:hover {
+                    transform: translateY(-9px);
+                    box-shadow: 0 18px 40px rgba(0,0,0,.22);
                 }
 
-                .principle-top {
+                .principle-card-dark {
+                    background: #001126;
+                    border-color: rgba(32,183,223,.25);
+                    color: #ffffff;
+                }
+
+                .principle-icon-reference {
+                    width: 65px;
+                    height: 65px;
                     display: flex;
                     align-items: center;
-                    justify-content: space-between;
-                    margin-bottom: 26px;
-                }
-
-                .principle-number {
-                    color: var(--about-teal);
-                    font-size: 1.35rem;
-                    font-weight: 900;
-                }
-
-                .principle-arrow {
-                    display: inline-flex;
-                    align-items: center;
                     justify-content: center;
-                    width: 38px;
-                    height: 38px;
-                    border: 1px solid rgba(255,255,255,.2);
-                    border-radius: 50%;
-                    color: var(--about-orange);
-                    font-size: 1.15rem;
-                    transition: background .3s ease,
-                                transform .3s ease;
+                    color: #20a9d1;
+                    margin-bottom: 20px;
                 }
 
-                .principle-item:hover .principle-arrow {
-                    background: rgba(112,205,187,.13);
-                    transform: rotate(45deg);
+                .principle-icon-reference svg {
+                    width: 62px;
+                    height: 62px;
                 }
 
-                .principle-category {
-                    display: block;
-                    margin-bottom: 13px;
-                    color: var(--about-teal);
-                    font-size: .7rem;
+                .principle-number-reference {
+                    color: #159fc8;
+                    font-size: .76rem;
+                    font-weight: 900;
+                    letter-spacing: 1px;
+                    margin-bottom: 9px;
+                }
+
+                .principle-card-dark .principle-number-reference {
+                    color: #47c9e7;
+                }
+
+                .principle-category-reference {
+                    color: #168eb3;
+                    font-size: .68rem;
                     font-weight: 850;
-                    letter-spacing: 1.8px;
+                    letter-spacing: 1.3px;
+                    margin-bottom: 11px;
                 }
 
-                .principle-item h3 {
-                    color: var(--about-ink);
-                    font-size: 1.35rem;
-                    line-height: 1.35;
+                .principle-card-dark .principle-category-reference {
+                    color: #48c6e4;
+                }
+
+                .principle-card-reference h3 {
+                    color: #16253a;
+                    font-size: 1.25rem;
                     font-weight: 850;
-                    margin: 0 0 15px;
+                    line-height: 1.3;
+                    margin: 0 0 14px;
                 }
 
-                .principle-item p {
-                    color: var(--about-secondary);
-                    font-size: .94rem;
-                    line-height: 1.9;
+                .principle-card-dark h3 {
+                    color: #ffffff;
+                }
+
+                .principle-card-reference p {
+                    color: #465467;
+                    font-size: .91rem;
+                    line-height: 1.75;
                     margin: 0;
                 }
 
-                /* RESPONSIVE */
-
-                @media (max-width: 950px) {
-                    .about-journey {
-                        grid-template-columns: 1fr;
-                        gap: 55px;
-                    }
-
-                    .journey-stats {
-                        grid-template-columns: repeat(3, 1fr);
-                        gap: 20px;
-                    }
-
-                    .journey-stat {
-                        align-items: flex-start;
-                        flex-direction: column;
-                        gap: 10px;
-                    }
-
-                    .about-principles {
-                        gap: 28px;
-                    }
+                .principle-card-dark p {
+                    color: #c0cedc;
                 }
 
-                @media (max-width: 650px) {
-                    .about-premium {
-                        padding: 80px 6% 90px;
-                    }
+                .principle-card-arrow {
+                    position: absolute;
+                    right: 19px;
+                    bottom: 15px;
+                    color: #159fc8;
+                    font-size: 1.2rem;
+                    opacity: 0;
+                    transform: translate(-5px, 5px);
+                    transition: opacity .25s ease,
+                                transform .25s ease;
+                }
 
-                    .about-main-title {
-                        font-size: clamp(2.6rem, 11vw, 4rem);
-                        letter-spacing: -2px;
-                    }
+                .principle-card-reference:hover .principle-card-arrow {
+                    opacity: 1;
+                    transform: translate(0, 0);
+                }
 
-                    .about-story-content p {
-                        font-size: .96rem;
-                    }
+                /* TABLET */
 
-                    .about-journey {
-                        margin-top: 70px;
-                        padding: 40px 0;
-                    }
-
-                    .journey-number {
-                        font-size: 5.5rem;
-                    }
-
-                    .journey-experience {
+                @media (max-width: 900px) {
+                    .principles-grid-reference {
                         gap: 18px;
                     }
 
-                    .journey-experience h3 {
+                    .principle-card-reference {
+                        padding: 35px 18px;
+                    }
+
+                    .principle-card-reference h3 {
                         font-size: 1.1rem;
                     }
+                }
 
-                    .journey-stats {
+                /* MOBILE */
+
+                @media (max-width: 650px) {
+                    .about-reference {
+                        padding: 75px 6% 85px;
+                    }
+
+                    .about-intro h2 {
+                        font-size: 2.35rem;
+                    }
+
+                    .about-intro-text p {
+                        font-size: .94rem;
+                    }
+
+                    .about-journey-reference {
+                        margin-top: 65px;
+                    }
+
+                    .about-stats-reference {
                         grid-template-columns: 1fr;
-                        gap: 25px;
+                        gap: 27px;
                     }
 
-                    .journey-stat {
-                        align-items: center;
-                        flex-direction: row;
-                        gap: 20px;
-                    }
-
-                    .stat-value {
-                        font-size: 2.3rem;
-                    }
-
-                    .about-principles-section {
-                        margin-top: 75px;
-                    }
-
-                    .about-principles {
-                        grid-template-columns: 1fr;
-                        gap: 35px;
-                    }
-
-                    .principles-heading h2 {
+                    .about-stat-reference strong {
                         font-size: 2.5rem;
+                    }
+
+                    .about-principles-reference {
+                        margin-top: 70px;
+                    }
+
+                    .principles-intro-reference {
+                        margin-bottom: 35px;
+                    }
+
+                    .principles-grid-reference {
+                        grid-template-columns: 1fr;
+                        gap: 22px;
+                    }
+
+                    .principle-card-reference {
+                        min-height: 285px;
+                        padding: 35px 25px;
+                    }
+
+                    .principle-card-reference h3 {
+                        font-size: 1.25rem;
                     }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
-                    .about-premium *,
-                    .about-premium *::before,
-                    .about-premium *::after {
+                    .about-reference *,
+                    .about-reference *::before,
+                    .about-reference *::after {
                         animation-duration: .01ms !important;
                         transition-duration: .01ms !important;
                     }
