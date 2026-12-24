@@ -19,6 +19,9 @@
 
     --shadow: 0 14px 40px rgba(53, 71, 135, 0.10);
     --shadow-hover: 0 20px 48px rgba(70, 83, 170, 0.17);
+
+    /* Shared outer spacing for the entire portfolio */
+    --page-gutter: clamp(24px, 5.3vw, 80px);
 }
 
 /* =========================================
@@ -73,21 +76,30 @@ body {
     overflow-x: clip;
 }
 
+/* =========================================
+   GLOBAL PAGE FRAME
+   CONSISTENT LEFT AND RIGHT SPACING
+========================================= */
+
 .wrapper {
-    width: 100%;
-    max-width: none;
+    width: calc(100% - (var(--page-gutter) * 2));
+    max-width: 1800px;
     min-height: 100vh;
-    margin: 0;
-    overflow-x: clip;
+    margin: 0 auto;
+    overflow: visible;
 }
+
+/* Main background shares the same page width */
 
 .background {
     position: relative;
     isolation: isolate;
+
     width: 100%;
     min-height: 100vh;
     margin: 0;
     padding: 0;
+
     overflow: hidden;
 
     background:
@@ -102,6 +114,17 @@ body {
             transparent 35%
         ),
         linear-gradient(135deg, #fbfcff, #f3f6ff 55%, #fbfaff);
+}
+
+/* Prevent sections from exceeding their parent */
+
+.wrapper > section,
+.background > section {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
 }
 
 /* =========================================
@@ -187,6 +210,7 @@ img {
 
 /* =========================================
    NAVBAR
+   REMAINS FULL WIDTH
 ========================================= */
 
 .navbar {
@@ -380,7 +404,13 @@ a:focus-visible {
     min-width: 0;
 }
 
+/* Tablet */
+
 @media (max-width: 760px) {
+    :root {
+        --page-gutter: 16px;
+    }
+
     body {
         min-width: 320px;
     }
@@ -406,7 +436,13 @@ a:focus-visible {
     }
 }
 
+/* Small mobile */
+
 @media (max-width: 380px) {
+    :root {
+        --page-gutter: 10px;
+    }
+
     .section-heading {
         font-size: 28px;
     }
