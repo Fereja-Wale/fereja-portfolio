@@ -5,21 +5,24 @@ import { motion } from 'framer-motion';
 const principles = [
     {
         number: '01',
-        title: 'Web Application Development',
+        category: 'PRODUCT DEVELOPMENT',
+        title: 'Business-Focused Software',
         description:
-            'I build responsive web applications using React, JavaScript and modern frontend tools, focusing on useful features and clear user experiences.'
+            'Turning business requirements into useful web applications, clear user journeys, connected data, and workflows that make everyday work easier.'
     },
     {
         number: '02',
-        title: 'Firebase & API Integration',
+        category: 'CLOUD ENGINEERING',
+        title: 'Cloud & Backend Solutions',
         description:
-            'I work with Firebase Authentication, Firestore, Realtime Database, Hosting and Cloud Functions, alongside REST API integration.'
+            'Building connected application experiences with Firebase Authentication, Firestore, Realtime Database, Hosting, Cloud Functions, APIs, and backend services.'
     },
     {
         number: '03',
-        title: 'Systems & Infrastructure',
+        category: 'SYSTEMS & DELIVERY',
+        title: 'Reliable Systems & Delivery',
         description:
-            'My experience includes Windows Server, Linux, networking, relational database administration and IT infrastructure support.'
+            'Bringing software, databases, servers, networking, and deployment practices together to support maintainable applications and dependable IT environments.'
     }
 ];
 
@@ -28,440 +31,705 @@ const fadeUp = {
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.7, ease: 'easeOut' }
+        transition: {
+            duration: 0.75,
+            ease: 'easeOut'
+        }
     }
 };
 
 export const About = () => {
     return (
         <section className="about-premium" id="about">
+            <div className="about-background-glow about-glow-one" />
+            <div className="about-background-glow about-glow-two" />
+
             <div className="about-inner">
 
+                {/* MY STORY */}
                 <motion.div
-                    className="about-heading"
+                    className="about-story-section"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    variants={fadeUp}
+                >
+                    <div className="about-section-heading">
+                        <span className="about-section-line" />
+                        <span>MY STORY</span>
+                    </div>
+
+                    <h2 className="about-main-title">
+                        Software, Systems
+                        <br />
+                        <span>& Infrastructure.</span>
+                    </h2>
+
+                    <div className="about-story-content">
+                        <p>
+                            With <strong>7+ years of professional experience</strong>{' '}
+                            across software development, systems administration,
+                            and database management, I help turn technical
+                            requirements into <strong>working software and
+                            dependable IT solutions.</strong> My work spans
+                            frontend and full-stack development, backend and
+                            API integration, cloud-connected applications,
+                            databases, and infrastructure.
+                        </p>
+
+                        <p>
+                            I have hands-on experience with{' '}
+                            <strong>Firebase Authentication, Cloud Firestore,
+                            Realtime Database, Firebase Hosting, and Cloud
+                            Functions</strong>—alongside practical experience
+                            administering systems and supporting application
+                            delivery. I hold a{' '}
+                            <strong>BSc in Software Engineering</strong> and a{' '}
+                            <strong>Microsoft MCSA: Windows Server</strong>{' '}
+                            certification.
+                        </p>
+                    </div>
+                </motion.div>
+
+                {/* PROFESSIONAL JOURNEY */}
+                <motion.div
+                    className="about-journey"
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                     variants={fadeUp}
                 >
-                    <h2>
-                        A little <span>about me.</span>
-                    </h2>
-                    <p>
-                        Software development, systems administration
-                        and solving real technical problems.
-                    </p>
-                </motion.div>
+                    <div className="journey-main">
+                        <div className="journey-heading">
+                            <span className="about-section-line" />
+                            <span>PROFESSIONAL JOURNEY</span>
+                        </div>
 
-                <div className="about-main">
-                    <motion.div
-                        className="about-story"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        variants={fadeUp}
-                    >
-                        <h3>I'm Fereja Wale.</h3>
-
-                        <p>
-                            I'm a Software Engineer and IT Specialist with
-                            over 7 years of professional experience. My work
-                            covers web application development, backend
-                            integration, database management and IT systems
-                            administration.
-                        </p>
-
-                        <p>
-                            I have developed applications using React,
-                            JavaScript and Redux, integrated REST APIs and
-                            Firebase services, and worked with relational
-                            databases, Windows Server, Linux and computer
-                            networks.
-                        </p>
-
-                        <p>
-                            I hold a Bachelor's degree in Software Engineering
-                            and a Microsoft MCSA: Windows Server 2016
-                            certification. I enjoy learning new technologies
-                            and applying them to practical engineering
-                            challenges.
-                        </p>
-
-                        <div className="about-education">
+                        <div className="journey-experience">
+                            <span className="journey-number">7+</span>
                             <div>
-                                <span>01</span>
-                                <div>
-                                    <strong>BSc in Software Engineering</strong>
-                                    <small>Academic qualification</small>
-                                </div>
-                            </div>
-
-                            <div>
-                                <span>02</span>
-                                <div>
-                                    <strong>Microsoft MCSA</strong>
-                                    <small>Windows Server 2016</small>
-                                </div>
+                                <h3>Years of Experience</h3>
+                                <p>Professional IT & Software</p>
                             </div>
                         </div>
 
-                        <div className="about-socials">
+                        <blockquote>
+                            “I connect application development, cloud services,
+                            databases, and IT infrastructure to deliver
+                            solutions that solve practical business and
+                            technical problems.”
+                        </blockquote>
+
+                        <div className="about-social-links">
                             <a
                                 href="https://www.upwork.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="about-social upwork"
+                                className="about-social-link upwork-link"
+                                aria-label="Visit Upwork"
                             >
-                                <span className="social-wordmark">up</span>
+                                <span className="social-brand-icon">up</span>
                                 Upwork
-                                <span className="social-arrow">↗</span>
+                                <span className="social-link-arrow">↗</span>
                             </a>
 
                             <a
                                 href="https://www.fiverr.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="about-social fiverr"
+                                className="about-social-link fiverr-link"
+                                aria-label="Visit Fiverr"
                             >
-                                <span className="social-wordmark">fi</span>
+                                <span className="social-brand-icon">fi</span>
                                 Fiverr
-                                <span className="social-arrow">↗</span>
+                                <span className="social-link-arrow">↗</span>
                             </a>
                         </div>
+                    </div>
+
+                    <div className="journey-stats">
+                        <div className="journey-stat">
+                            <span className="stat-value">7+</span>
+                            <div>
+                                <h4>Years of Experience</h4>
+                                <p>Professional IT & Software</p>
+                            </div>
+                        </div>
+
+                        <div className="journey-stat">
+                            <span className="stat-value">BSc</span>
+                            <div>
+                                <h4>Software Engineering</h4>
+                                <p>Bachelor's Degree</p>
+                            </div>
+                        </div>
+
+                        <div className="journey-stat">
+                            <span className="stat-value stat-it">IT</span>
+                            <div>
+                                <h4>Microsoft MCSA</h4>
+                                <p>Windows Server Certification</p>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+
+                {/* ENGINEERING PRINCIPLES */}
+                <div className="about-principles-section">
+                    <motion.div
+                        className="principles-heading"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={fadeUp}
+                    >
+                        <div className="about-section-heading">
+                            <span className="about-section-line" />
+                            <span>HOW I APPROACH ENGINEERING</span>
+                        </div>
+
+                        <h2>
+                            What drives <span>my work.</span>
+                        </h2>
+
+                        <p>
+                            The principles behind how I develop software,
+                            manage infrastructure, and approach technical
+                            challenges.
+                        </p>
                     </motion.div>
 
                     <motion.div
-                        className="about-highlight"
-                        initial={{ opacity: 0, x: 35 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.8 }}
+                        className="about-principles"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.12 }}
+                        variants={{
+                            hidden: {},
+                            visible: {
+                                transition: {
+                                    staggerChildren: 0.18
+                                }
+                            }
+                        }}
                     >
-                        <span className="highlight-number">7+</span>
-                        <h3>Years of experience</h3>
-                        <p>
-                            Working across software development,
-                            databases, servers and IT infrastructure.
-                        </p>
+                        {principles.map((item) => (
+                            <motion.article
+                                className="principle-item"
+                                key={item.number}
+                                variants={fadeUp}
+                            >
+                                <div className="principle-top">
+                                    <span className="principle-number">
+                                        {item.number}
+                                    </span>
+                                    <span className="principle-arrow">↗</span>
+                                </div>
 
-                        <div className="highlight-line" />
+                                <span className="principle-category">
+                                    {item.category}
+                                </span>
 
-                        <div className="highlight-details">
-                            <div>
-                                <strong>Frontend & Full-Stack</strong>
-                                <span>React · JavaScript · APIs</span>
-                            </div>
-                            <div>
-                                <strong>Cloud & Backend</strong>
-                                <span>Firebase · Databases</span>
-                            </div>
-                            <div>
-                                <strong>Systems Administration</strong>
-                                <span>Windows Server · Linux</span>
-                            </div>
-                        </div>
+                                <h3>{item.title}</h3>
+
+                                <p>{item.description}</p>
+                            </motion.article>
+                        ))}
                     </motion.div>
                 </div>
 
-                <motion.div
-                    className="about-principles"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.15 }}
-                    variants={{
-                        visible: {
-                            transition: { staggerChildren: 0.15 }
-                        }
-                    }}
-                >
-                    {principles.map((item) => (
-                        <motion.div
-                            className="principle-item"
-                            key={item.number}
-                            variants={fadeUp}
-                        >
-                            <span className="principle-number">
-                                {item.number}
-                            </span>
-                            <h3>{item.title}</h3>
-                            <p>{item.description}</p>
-                        </motion.div>
-                    ))}
-                </motion.div>
             </div>
 
             <style>{`
                 .about-premium {
+                    --about-ink: #f5f4ef;
+                    --about-secondary: #c1c9ce;
+                    --about-muted: #98a5ad;
+                    --about-orange: #f0a36e;
+                    --about-teal: #70cdbb;
+                    --about-green: #42d69a;
+
                     position: relative;
+                    isolation: isolate;
                     width: 100%;
                     overflow: hidden;
-                    padding: 110px 7%;
-                    color: #202b3c;
+                    padding: 115px 7% 120px;
+                    color: var(--about-ink);
+
                     background:
-                        radial-gradient(circle at 5% 15%,
-                            rgba(242,154,98,.13), transparent 30%),
-                        radial-gradient(circle at 95% 75%,
-                            rgba(22,143,145,.10), transparent 32%),
-                        linear-gradient(120deg,
-                            #fff9f0, #fff1e6 52%, #f3f8f3);
+                        radial-gradient(
+                            circle at 12% 20%,
+                            rgba(31, 113, 145, 0.13),
+                            transparent 35%
+                        ),
+                        radial-gradient(
+                            circle at 90% 65%,
+                            rgba(237, 139, 92, 0.10),
+                            transparent 35%
+                        ),
+                        linear-gradient(
+                            115deg,
+                            #101b24 0%,
+                            #17232b 48%,
+                            #302e2d 100%
+                        );
                 }
 
                 .about-inner {
-                    max-width: 1240px;
+                    position: relative;
+                    z-index: 2;
+                    max-width: 1250px;
                     margin: 0 auto;
                 }
 
-                .about-heading {
-                    max-width: 760px;
-                    margin-bottom: 65px;
+                .about-background-glow {
+                    position: absolute;
+                    pointer-events: none;
+                    border-radius: 50%;
+                    filter: blur(100px);
+                    opacity: .16;
+                    z-index: 0;
                 }
 
-                .about-heading h2 {
-                    margin: 0 0 18px;
-                    font-size: clamp(2.6rem, 5vw, 4.6rem);
-                    line-height: 1.08;
-                    font-weight: 850;
-                    letter-spacing: -2.5px;
-                    color: #202b3c;
+                .about-glow-one {
+                    width: 330px;
+                    height: 330px;
+                    background: #168fbb;
+                    top: 12%;
+                    left: -180px;
                 }
 
-                .about-heading h2 span {
-                    color: #ed765d;
+                .about-glow-two {
+                    width: 380px;
+                    height: 380px;
+                    background: #ed765d;
+                    right: -220px;
+                    bottom: 5%;
                 }
 
-                .about-heading p {
-                    max-width: 600px;
-                    color: #657184;
-                    font-size: 1.1rem;
-                    line-height: 1.8;
-                }
+                /* SECTION LABELS */
 
-                .about-main {
-                    display: grid;
-                    grid-template-columns: 1.35fr .75fr;
-                    gap: 85px;
-                    align-items: center;
-                }
-
-                .about-story h3 {
-                    font-size: 2rem;
-                    font-weight: 800;
-                    margin: 0 0 24px;
-                    color: #202b3c;
-                }
-
-                .about-story > p {
-                    font-size: 1rem;
-                    line-height: 1.95;
-                    color: #586679;
-                    margin-bottom: 19px;
-                }
-
-                .about-education {
-                    display: grid;
-                    gap: 20px;
-                    margin-top: 35px;
-                }
-
-                .about-education > div {
+                .about-section-heading,
+                .journey-heading {
                     display: flex;
                     align-items: center;
-                    gap: 17px;
-                }
-
-                .about-education > div > span {
-                    color: #ed765d;
+                    gap: 14px;
+                    margin-bottom: 27px;
+                    color: #c0cbd0;
+                    font-size: .77rem;
                     font-weight: 800;
+                    letter-spacing: 2.5px;
                 }
 
-                .about-education strong,
-                .about-education small {
-                    display: block;
+                .about-section-line {
+                    display: inline-block;
+                    width: 42px;
+                    height: 3px;
+                    flex-shrink: 0;
+                    border-radius: 5px;
+                    background: linear-gradient(
+                        90deg,
+                        var(--about-orange),
+                        var(--about-teal)
+                    );
                 }
 
-                .about-education strong {
-                    color: #263448;
-                    font-size: .98rem;
+                /* STORY */
+
+                .about-story-section {
+                    max-width: 1030px;
                 }
 
-                .about-education small {
-                    color: #7b8796;
-                    margin-top: 5px;
-                    font-size: .84rem;
+                .about-main-title {
+                    margin: 0 0 32px;
+                    color: var(--about-ink);
+                    font-size: clamp(2.7rem, 6vw, 5.3rem);
+                    font-weight: 900;
+                    letter-spacing: -3.5px;
+                    line-height: 1.04;
                 }
 
-                .about-socials {
+                .about-main-title span {
+                    background: linear-gradient(
+                        100deg,
+                        #f0a36e,
+                        #f3c58e,
+                        #70cdbb
+                    );
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                }
+
+                .about-story-content {
+                    max-width: 930px;
+                }
+
+                .about-story-content p {
+                    color: var(--about-secondary);
+                    font-size: 1.04rem;
+                    line-height: 1.95;
+                    margin: 0 0 19px;
+                }
+
+                .about-story-content strong {
+                    color: #fff8ed;
+                    font-weight: 750;
+                }
+
+                /* PROFESSIONAL JOURNEY */
+
+                .about-journey {
+                    display: grid;
+                    grid-template-columns: 1.2fr .8fr;
+                    gap: 85px;
+                    align-items: center;
+                    margin-top: 100px;
+                    padding: 55px 0;
+                    border-top: 1px solid rgba(255,255,255,.13);
+                    border-bottom: 1px solid rgba(255,255,255,.13);
+                }
+
+                .journey-heading {
+                    margin-bottom: 28px;
+                }
+
+                .journey-experience {
+                    display: flex;
+                    align-items: center;
+                    gap: 25px;
+                }
+
+                .journey-number {
+                    font-size: clamp(5rem, 9vw, 7.5rem);
+                    line-height: .9;
+                    font-weight: 900;
+                    letter-spacing: -7px;
+                    background: linear-gradient(
+                        110deg,
+                        #f0a36e,
+                        #f3c58e,
+                        #70cdbb
+                    );
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                }
+
+                .journey-experience h3 {
+                    color: var(--about-ink);
+                    font-size: 1.35rem;
+                    font-weight: 850;
+                    margin: 0 0 8px;
+                }
+
+                .journey-experience p {
+                    color: var(--about-muted);
+                    font-size: .95rem;
+                    margin: 0;
+                }
+
+                .journey-main blockquote {
+                    max-width: 650px;
+                    margin: 35px 0 0;
+                    padding: 0 0 0 22px;
+                    border-left: 3px solid var(--about-teal);
+                    color: #d0d7d8;
+                    font-size: 1.02rem;
+                    font-weight: 500;
+                    font-style: italic;
+                    line-height: 1.9;
+                }
+
+                /* FREELANCE LINKS */
+
+                .about-social-links {
                     display: flex;
                     flex-wrap: wrap;
                     gap: 14px;
-                    margin-top: 35px;
+                    margin-top: 32px;
                 }
 
-                .about-social {
+                .about-social-link {
                     display: inline-flex;
                     align-items: center;
-                    gap: 10px;
+                    gap: 11px;
                     padding: 12px 19px;
+                    border: 1px solid rgba(255,255,255,.13);
                     border-radius: 9px;
                     text-decoration: none;
                     font-size: .95rem;
-                    font-weight: 750;
-                    transition: transform .25s ease,
-                                box-shadow .25s ease;
+                    font-weight: 800;
+                    transition: transform .3s ease,
+                                background .3s ease,
+                                border-color .3s ease;
                 }
 
-                .about-social:hover {
+                .about-social-link:hover {
                     transform: translateY(-4px);
-                    box-shadow: 0 12px 25px rgba(32,43,60,.12);
                 }
 
-                .about-social.upwork,
-                .about-social.fiverr {
-                    background: #e8f7ef;
-                    color: #10865b;
+                .upwork-link {
+                    color: #42d69a;
+                    background: rgba(20,168,112,.12);
                 }
 
-                .social-wordmark {
-                    font-size: 1.1rem;
-                    font-weight: 900;
+                .upwork-link:hover {
+                    background: rgba(20,168,112,.22);
+                    border-color: rgba(66,214,154,.5);
+                }
+
+                .fiverr-link {
+                    color: #42d69a;
+                    background: rgba(20,168,112,.12);
+                }
+
+                .fiverr-link:hover {
+                    background: rgba(20,168,112,.22);
+                    border-color: rgba(66,214,154,.5);
+                }
+
+                .social-brand-icon {
+                    font-size: 1.15rem;
+                    font-weight: 950;
                     letter-spacing: -1px;
                 }
 
-                .social-arrow {
-                    font-size: 1rem;
+                .social-link-arrow {
+                    font-size: 1.05rem;
+                    transition: transform .25s ease;
                 }
 
-                .about-highlight {
-                    padding: 20px 0 20px 35px;
-                    border-left: 2px solid rgba(237,118,93,.45);
+                .about-social-link:hover .social-link-arrow {
+                    transform: translate(3px, -3px);
                 }
 
-                .highlight-number {
-                    display: block;
-                    font-size: clamp(5rem, 9vw, 8rem);
-                    line-height: .95;
-                    font-weight: 900;
-                    letter-spacing: -7px;
-                    color: #ed765d;
-                }
+                /* STATS */
 
-                .about-highlight h3 {
-                    font-size: 1.45rem;
-                    margin: 16px 0 10px;
-                    color: #263448;
-                    font-weight: 800;
-                }
-
-                .about-highlight > p {
-                    color: #657184;
-                    font-size: .98rem;
-                    line-height: 1.8;
-                }
-
-                .highlight-line {
-                    height: 1px;
-                    width: 100%;
-                    background: rgba(32,43,60,.14);
-                    margin: 30px 0;
-                }
-
-                .highlight-details {
+                .journey-stats {
                     display: grid;
-                    gap: 23px;
+                    gap: 30px;
                 }
 
-                .highlight-details strong,
-                .highlight-details span {
-                    display: block;
+                .journey-stat {
+                    display: flex;
+                    align-items: center;
+                    gap: 22px;
                 }
 
-                .highlight-details strong {
-                    font-size: .96rem;
-                    color: #263448;
-                    margin-bottom: 6px;
+                .stat-value {
+                    width: 78px;
+                    flex-shrink: 0;
+                    color: var(--about-orange);
+                    font-size: 2.65rem;
+                    font-weight: 900;
+                    letter-spacing: -2px;
                 }
 
-                .highlight-details span {
+                .stat-it {
+                    color: var(--about-teal);
+                }
+
+                .journey-stat h4 {
+                    color: var(--about-ink);
+                    font-size: 1rem;
+                    font-weight: 800;
+                    margin: 0 0 6px;
+                }
+
+                .journey-stat p {
+                    color: var(--about-muted);
                     font-size: .85rem;
-                    color: #7b8796;
+                    margin: 0;
+                }
+
+                /* PRINCIPLES */
+
+                .about-principles-section {
+                    margin-top: 105px;
+                }
+
+                .principles-heading {
+                    max-width: 730px;
+                    margin-bottom: 55px;
+                }
+
+                .principles-heading h2 {
+                    margin: 0 0 17px;
+                    color: var(--about-ink);
+                    font-size: clamp(2.4rem, 5vw, 4rem);
+                    font-weight: 900;
+                    line-height: 1.1;
+                    letter-spacing: -2px;
+                }
+
+                .principles-heading h2 span {
+                    color: var(--about-orange);
+                }
+
+                .principles-heading > p {
+                    color: var(--about-secondary);
+                    font-size: 1.02rem;
+                    line-height: 1.8;
+                    margin: 0;
                 }
 
                 .about-principles {
                     display: grid;
-                    grid-template-columns: repeat(3, 1fr);
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
                     gap: 45px;
-                    margin-top: 115px;
-                    padding-top: 45px;
-                    border-top: 1px solid rgba(32,43,60,.13);
+                }
+
+                .principle-item {
+                    position: relative;
+                    padding-top: 22px;
+                    border-top: 1px solid rgba(255,255,255,.2);
+                    transition: border-color .3s ease,
+                                transform .3s ease;
+                }
+
+                .principle-item:hover {
+                    border-color: var(--about-teal);
+                    transform: translateY(-7px);
+                }
+
+                .principle-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 26px;
                 }
 
                 .principle-number {
-                    display: inline-block;
-                    color: #168f91;
+                    color: var(--about-teal);
+                    font-size: 1.35rem;
+                    font-weight: 900;
+                }
+
+                .principle-arrow {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 38px;
+                    height: 38px;
+                    border: 1px solid rgba(255,255,255,.2);
+                    border-radius: 50%;
+                    color: var(--about-orange);
+                    font-size: 1.15rem;
+                    transition: background .3s ease,
+                                transform .3s ease;
+                }
+
+                .principle-item:hover .principle-arrow {
+                    background: rgba(112,205,187,.13);
+                    transform: rotate(45deg);
+                }
+
+                .principle-category {
+                    display: block;
+                    margin-bottom: 13px;
+                    color: var(--about-teal);
+                    font-size: .7rem;
                     font-weight: 850;
-                    font-size: 1rem;
-                    margin-bottom: 18px;
+                    letter-spacing: 1.8px;
                 }
 
                 .principle-item h3 {
-                    font-size: 1.2rem;
-                    font-weight: 800;
-                    line-height: 1.4;
-                    margin: 0 0 13px;
-                    color: #263448;
+                    color: var(--about-ink);
+                    font-size: 1.35rem;
+                    line-height: 1.35;
+                    font-weight: 850;
+                    margin: 0 0 15px;
                 }
 
                 .principle-item p {
+                    color: var(--about-secondary);
                     font-size: .94rem;
-                    line-height: 1.85;
-                    color: #657184;
+                    line-height: 1.9;
                     margin: 0;
                 }
 
-                @media (max-width: 900px) {
-                    .about-main {
+                /* RESPONSIVE */
+
+                @media (max-width: 950px) {
+                    .about-journey {
                         grid-template-columns: 1fr;
                         gap: 55px;
                     }
 
-                    .about-highlight {
-                        max-width: 550px;
+                    .journey-stats {
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 20px;
+                    }
+
+                    .journey-stat {
+                        align-items: flex-start;
+                        flex-direction: column;
+                        gap: 10px;
                     }
 
                     .about-principles {
-                        gap: 30px;
+                        gap: 28px;
                     }
                 }
 
-                @media (max-width: 600px) {
+                @media (max-width: 650px) {
                     .about-premium {
-                        padding: 75px 6%;
+                        padding: 80px 6% 90px;
                     }
 
-                    .about-heading {
-                        margin-bottom: 45px;
+                    .about-main-title {
+                        font-size: clamp(2.6rem, 11vw, 4rem);
+                        letter-spacing: -2px;
                     }
 
-                    .about-heading h2 {
-                        letter-spacing: -1.5px;
+                    .about-story-content p {
+                        font-size: .96rem;
                     }
 
-                    .about-story h3 {
-                        font-size: 1.7rem;
+                    .about-journey {
+                        margin-top: 70px;
+                        padding: 40px 0;
+                    }
+
+                    .journey-number {
+                        font-size: 5.5rem;
+                    }
+
+                    .journey-experience {
+                        gap: 18px;
+                    }
+
+                    .journey-experience h3 {
+                        font-size: 1.1rem;
+                    }
+
+                    .journey-stats {
+                        grid-template-columns: 1fr;
+                        gap: 25px;
+                    }
+
+                    .journey-stat {
+                        align-items: center;
+                        flex-direction: row;
+                        gap: 20px;
+                    }
+
+                    .stat-value {
+                        font-size: 2.3rem;
+                    }
+
+                    .about-principles-section {
+                        margin-top: 75px;
                     }
 
                     .about-principles {
                         grid-template-columns: 1fr;
                         gap: 35px;
-                        margin-top: 75px;
                     }
 
-                    .about-highlight {
-                        padding-left: 22px;
-                    }
-
-                    .highlight-number {
-                        font-size: 6rem;
+                    .principles-heading h2 {
+                        font-size: 2.5rem;
                     }
                 }
 
