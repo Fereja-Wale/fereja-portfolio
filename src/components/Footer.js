@@ -1,7 +1,6 @@
 
 import React from 'react';
 
-// React icons
 import { Icon } from 'react-icons-kit';
 import { ic_code } from 'react-icons-kit/md/ic_code';
 import { messageCircle } from 'react-icons-kit/feather/messageCircle';
@@ -21,18 +20,18 @@ export const Footer = () => {
                 ================================= */
 
                 .site-footer {
-                    width: 100%;
                     position: relative;
+                    width: 100%;
                     box-sizing: border-box;
                     overflow: hidden;
-                    padding: 65px 6% 22px;
+                    padding: 55px 6% 20px;
                     background: linear-gradient(
-                        145deg,
-                        #081b34 0%,
-                        #06152e 55%,
-                        #041124 100%
+                        120deg,
+                        #06152f 0%,
+                        #0a2857 48%,
+                        #123e73 100%
                     );
-                    border-top: 1px solid rgba(56, 199, 244, 0.16);
+                    border-top: 1px solid rgba(0, 229, 237, 0.25);
                     color: #cbd5e1;
                     font-family: 'Roboto', sans-serif;
                 }
@@ -40,12 +39,12 @@ export const Footer = () => {
                 .site-footer::before {
                     content: '';
                     position: absolute;
-                    top: -120px;
+                    top: -150px;
                     left: 50%;
+                    width: 420px;
+                    height: 240px;
                     transform: translateX(-50%);
-                    width: 450px;
-                    height: 220px;
-                    background: rgba(29, 174, 222, 0.08);
+                    background: rgba(0, 190, 255, 0.10);
                     filter: blur(90px);
                     pointer-events: none;
                 }
@@ -57,10 +56,10 @@ export const Footer = () => {
                     margin: 0 auto;
                     display: grid;
                     grid-template-columns: 1.6fr 0.8fr 1fr;
-                    gap: 65px;
+                    gap: 55px;
                 }
 
-                /* Brand */
+                /* BRAND */
 
                 .footer-brand {
                     min-width: 0;
@@ -70,52 +69,57 @@ export const Footer = () => {
                     display: flex;
                     align-items: center;
                     gap: 12px;
-                    margin-bottom: 20px;
+                    margin-bottom: 18px;
                 }
 
                 .footer-logo-icon {
-                    width: 45px;
-                    height: 45px;
+                    width: 44px;
+                    height: 44px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    border: 1px solid rgba(56, 199, 244, 0.25);
-                    border-radius: 12px;
-                    background: rgba(29, 174, 222, 0.1);
-                    color: #38c7f4;
+                    border: 1px solid rgba(0, 229, 237, 0.3);
+                    border-radius: 11px;
+                    background: rgba(0, 229, 237, 0.08);
+                    color: #35dce9;
                 }
 
                 .footer-logo-text {
-                    color: #f1f5f9;
+                    color: #f8fbff;
                     font-size: 23px;
-                    font-weight: 800;
+                    font-weight: 850;
                     letter-spacing: 1.5px;
+                }
+
+                .footer-logo-text span {
+                    color: #35dce9;
                 }
 
                 .footer-description {
                     max-width: 370px;
                     margin: 0;
-                    color: #94a3b8;
+                    color: #b5c7dc;
                     font-size: 14px;
-                    line-height: 1.9;
+                    line-height: 1.85;
                 }
 
-                /* Footer columns */
+                /* FOOTER COLUMNS */
 
                 .footer-column {
                     display: flex;
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 15px;
+                    gap: 14px;
+                    min-width: 0;
                 }
 
                 .footer-column h3 {
                     position: relative;
-                    margin: 5px 0 10px;
-                    padding-bottom: 12px;
-                    color: #f1f5f9;
-                    font-size: 17px;
-                    font-weight: 700;
+                    margin: 5px 0 8px;
+                    padding-bottom: 11px;
+                    color: #ffffff;
+                    font-size: 16px;
+                    font-weight: 750;
                 }
 
                 .footer-column h3::after {
@@ -123,10 +127,10 @@ export const Footer = () => {
                     position: absolute;
                     bottom: 0;
                     left: 0;
-                    width: 32px;
+                    width: 30px;
                     height: 2px;
                     border-radius: 2px;
-                    background: #38c7f4;
+                    background: #00dce9;
                 }
 
                 .footer-column a,
@@ -134,37 +138,38 @@ export const Footer = () => {
                     display: inline-flex;
                     align-items: center;
                     gap: 10px;
-                    color: #94a3b8;
-                    font-size: 14px;
-                    line-height: 1.5;
+                    color: #b5c7dc;
+                    font-size: 13px;
+                    line-height: 1.6;
                     text-decoration: none;
-                    transition: color 0.25s ease, transform 0.25s ease;
+                    transition: color 0.2s ease;
                 }
 
+                /* No movement or shaking on hover */
+
                 .footer-column a:hover {
-                    color: #38c7f4;
-                    transform: translateX(4px);
+                    color: #35dce9;
                 }
 
                 .footer-column a svg,
                 .footer-location svg {
                     flex-shrink: 0;
-                    color: #38c7f4;
+                    color: #35dce9;
                 }
 
                 .footer-location {
-                    color: #94a3b8;
+                    color: #b5c7dc;
                 }
 
-                /* Footer bottom */
+                /* BOTTOM BAR */
 
                 .footer-bottom {
                     position: relative;
                     z-index: 1;
                     width: min(1150px, 100%);
-                    margin: 55px auto 0;
-                    padding-top: 22px;
-                    border-top: 1px solid rgba(148, 163, 184, 0.13);
+                    margin: 45px auto 0;
+                    padding-top: 19px;
+                    border-top: 1px solid rgba(148, 163, 184, 0.18);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
@@ -174,28 +179,26 @@ export const Footer = () => {
                 .footer-bottom p,
                 .footer-bottom span {
                     margin: 0;
-                    color: #718096;
+                    color: #9aadc4;
                     font-size: 12px;
                     line-height: 1.7;
                 }
 
                 .footer-bottom span {
-                    color: #38c7f4;
-                    letter-spacing: 0.3px;
+                    color: #35dce9;
+                    letter-spacing: 0.2px;
                 }
 
-                /* =================================
-                   TABLET
-                ================================= */
+                /* TABLET */
 
                 @media (max-width: 850px) {
                     .site-footer {
-                        padding: 55px 5% 22px;
+                        padding: 48px 5% 20px;
                     }
 
                     .footer-inner {
                         grid-template-columns: 1.4fr 1fr;
-                        gap: 40px;
+                        gap: 35px;
                     }
 
                     .footer-brand {
@@ -207,22 +210,20 @@ export const Footer = () => {
                     }
 
                     .footer-bottom {
-                        margin-top: 40px;
+                        margin-top: 35px;
                     }
                 }
 
-                /* =================================
-                   MOBILE
-                ================================= */
+                /* MOBILE */
 
                 @media (max-width: 550px) {
                     .site-footer {
-                        padding: 45px 20px 20px;
+                        padding: 40px 18px 18px;
                     }
 
                     .footer-inner {
                         grid-template-columns: repeat(2, minmax(0, 1fr));
-                        gap: 35px 20px;
+                        gap: 30px 18px;
                     }
 
                     .footer-brand {
@@ -230,7 +231,7 @@ export const Footer = () => {
                     }
 
                     .footer-logo {
-                        margin-bottom: 15px;
+                        margin-bottom: 14px;
                     }
 
                     .footer-description {
@@ -239,7 +240,7 @@ export const Footer = () => {
                     }
 
                     .footer-column {
-                        gap: 14px;
+                        gap: 12px;
                     }
 
                     .footer-column h3 {
@@ -255,11 +256,11 @@ export const Footer = () => {
                     }
 
                     .footer-bottom {
-                        margin-top: 38px;
-                        padding-top: 18px;
+                        margin-top: 32px;
+                        padding-top: 16px;
                         flex-direction: column;
                         align-items: flex-start;
-                        gap: 8px;
+                        gap: 7px;
                     }
 
                     .footer-bottom p,
@@ -268,9 +269,7 @@ export const Footer = () => {
                     }
                 }
 
-                /* =================================
-                   SMALL PHONES
-                ================================= */
+                /* SMALL PHONES */
 
                 @media (max-width: 360px) {
                     .site-footer {
@@ -279,7 +278,7 @@ export const Footer = () => {
                     }
 
                     .footer-inner {
-                        gap: 30px 12px;
+                        gap: 27px 12px;
                     }
 
                     .footer-logo-text {
@@ -296,15 +295,11 @@ export const Footer = () => {
                     }
                 }
 
-                /* Reduced motion */
+                /* REDUCED MOTION */
 
                 @media (prefers-reduced-motion: reduce) {
                     .footer-column a {
                         transition: none;
-                    }
-
-                    .footer-column a:hover {
-                        transform: none;
                     }
                 }
             `}</style>
@@ -312,7 +307,7 @@ export const Footer = () => {
             <footer className="site-footer">
                 <div className="footer-inner">
 
-                    {/* Brand */}
+                    {/* BRAND */}
                     <div className="footer-brand">
                         <div className="footer-logo">
                             <span className="footer-logo-icon">
@@ -320,7 +315,7 @@ export const Footer = () => {
                             </span>
 
                             <span className="footer-logo-text">
-                                FEREJA.
+                                FEREJA<span>.</span>
                             </span>
                         </div>
 
@@ -330,7 +325,7 @@ export const Footer = () => {
                         </p>
                     </div>
 
-                    {/* Explore */}
+                    {/* EXPLORE */}
                     <div className="footer-column">
                         <h3>Explore</h3>
 
@@ -369,7 +364,7 @@ export const Footer = () => {
                         </a>
                     </div>
 
-                    {/* Contact */}
+                    {/* CONTACT */}
                     <div className="footer-column">
                         <h3>Get in Touch</h3>
 
@@ -395,7 +390,7 @@ export const Footer = () => {
 
                 </div>
 
-                {/* Copyright */}
+                {/* COPYRIGHT */}
                 <div className="footer-bottom">
                     <p>
                         © {new Date().getFullYear()} Fereja Wale.
@@ -408,3 +403,5 @@ export const Footer = () => {
         </>
     );
 };
+
+export default Footer;
