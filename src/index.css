@@ -346,6 +346,35 @@ button,
 }
 
 /* =========================================
+   HERO — DISABLE SHAKING AND MOVEMENT
+========================================= */
+
+.hero-reference,
+.hero-reference *,
+.hero-reference *::before,
+.hero-reference *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.hero-reference,
+.hero-reference *,
+.hero-reference *::before,
+.hero-reference *::after {
+    transform: none !important;
+}
+
+/* Keep the Hero image and title completely stable */
+.hero-reference-image,
+.hero-reference-visual,
+.hero-title,
+.hero-title-line,
+.hero-image-accent {
+    transform: none !important;
+    animation: none !important;
+}
+
+/* =========================================
    RESPONSIVE — TABLET
 ========================================= */
 
