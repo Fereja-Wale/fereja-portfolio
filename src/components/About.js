@@ -1,48 +1,43 @@
 
 import React from "react";
-import { Icon } from "react-icons-kit";
-import { ic_speed } from "react-icons-kit/md/ic_speed";
-import { ic_devices_other } from "react-icons-kit/md/ic_devices_other";
-import { ic_emoji_objects_outline } from "react-icons-kit/md/ic_emoji_objects_outline";
 import { motion } from "framer-motion";
+import { FaUpwork } from "react-icons/fa6";
+import { SiFiverr } from "react-icons/si";
 
 const principles = [
     {
         number: "01",
-        title: "Business-Focused Software",
+        title: "Web Application Development",
         description:
-            "Turning business requirements into useful web applications, clear user journeys, connected data, and workflows that make everyday work easier.",
-        icon: ic_speed,
-        accent: "#5275e8",
-        tag: "PRODUCT DEVELOPMENT",
+            "I develop responsive web applications using React, JavaScript, and modern frontend tools. I focus on clear interfaces, useful features, and applications that work well across devices.",
+        accent: "#e9785e",
+        symbol: "</>",
     },
     {
         number: "02",
-        title: "Cloud & Backend Solutions",
+        title: "Firebase & Backend Integration",
         description:
-            "Building connected application experiences with Firebase Authentication, Firestore, Realtime Database, Hosting, Cloud Functions, APIs, and backend services.",
-        icon: ic_devices_other,
-        accent: "#9870df",
-        tag: "CLOUD ENGINEERING",
+            "I connect applications to backend services and APIs, including Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, and Cloud Functions.",
+        accent: "#168f91",
+        symbol: "{ }",
     },
     {
         number: "03",
-        title: "Reliable Systems & Delivery",
+        title: "Systems & Database Administration",
         description:
-            "Bringing software, databases, servers, networking, and deployment practices together to support maintainable applications and dependable IT operations.",
-        icon: ic_emoji_objects_outline,
-        accent: "#35a9b7",
-        tag: "SYSTEMS & DELIVERY",
+            "I work with Windows and Linux systems, relational databases, server administration, networking, troubleshooting, and application deployment.",
+        accent: "#d89a48",
+        symbol: "01",
     },
 ];
 
 const fadeUp = {
-    hidden: { opacity: 0, y: 35 },
+    hidden: { opacity: 0, y: 28 },
     visible: {
         opacity: 1,
         y: 0,
         transition: {
-            duration: 0.8,
+            duration: 0.75,
             ease: [0.22, 1, 0.36, 1],
         },
     },
@@ -52,7 +47,7 @@ const stagger = {
     hidden: {},
     visible: {
         transition: {
-            staggerChildren: 0.14,
+            staggerChildren: 0.13,
         },
     },
 };
@@ -60,24 +55,40 @@ const stagger = {
 export const About = () => {
     return (
         <section className="about-editorial">
-
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
                 .about-editorial {
-                    --about-ink: #192542;
-                    --about-muted: #72809a;
-                    --about-blue: #536fe5;
+                    --about-ink: #202b3c;
+                    --about-text: #526174;
+                    --about-muted: #778397;
+                    --about-coral: #ed765d;
+                    --about-teal: #168f91;
+
                     position: relative;
                     isolation: isolate;
                     width: 100%;
-                    padding: 125px 7% 120px;
+                    padding: 115px 7% 120px;
                     overflow: hidden;
                     background:
-                        radial-gradient(ellipse at 3% 25%, rgba(179, 197, 255, .25), transparent 32%),
-                        radial-gradient(ellipse at 96% 75%, rgba(222, 190, 255, .22), transparent 32%),
-                        linear-gradient(140deg, #fbfcff 0%, #f2f5ff 55%, #fcf9ff 100%);
+                        radial-gradient(
+                            ellipse at 4% 18%,
+                            rgba(242, 154, 98, .17),
+                            transparent 34%
+                        ),
+                        radial-gradient(
+                            ellipse at 96% 75%,
+                            rgba(22, 143, 145, .13),
+                            transparent 35%
+                        ),
+                        linear-gradient(
+                            135deg,
+                            #fff9f0 0%,
+                            #fff1e6 48%,
+                            #f3f8f3 100%
+                        );
                     font-family: 'DM Sans', sans-serif;
+                    color: var(--about-ink);
                 }
 
                 .about-editorial *,
@@ -86,298 +97,187 @@ export const About = () => {
                     box-sizing: border-box;
                 }
 
-                .about-editorial::before {
-                    content: "";
-                    position: absolute;
-                    z-index: -1;
-                    top: 10%;
-                    right: -190px;
-                    width: 450px;
-                    height: 450px;
-                    border: 1px solid rgba(101, 126, 220, .13);
-                    border-radius: 50%;
-                    box-shadow:
-                        0 0 0 35px rgba(101, 126, 220, .025),
-                        0 0 0 75px rgba(101, 126, 220, .025);
-                    animation: aboutOrbit 35s linear infinite;
-                    pointer-events: none;
-                }
-
-                .about-editorial::after {
-                    content: "";
-                    position: absolute;
-                    z-index: -1;
-                    left: -180px;
-                    bottom: 5%;
-                    width: 390px;
-                    height: 390px;
-                    border-radius: 50%;
-                    background: rgba(126, 151, 255, .13);
-                    filter: blur(100px);
-                    animation: aboutFloat 12s ease-in-out infinite alternate;
-                    pointer-events: none;
-                }
-
-                @keyframes aboutOrbit {
-                    to { transform: rotate(360deg); }
-                }
-
-                @keyframes aboutFloat {
-                    from { transform: translate(0, 0); }
-                    to { transform: translate(50px, -35px); }
-                }
-
                 .about-editorial .about-shell {
                     width: 100%;
                     max-width: 1380px;
                     margin: 0 auto;
                 }
 
-                /* SECTION INTRO */
-
-                .about-editorial .about-topline {
-                    display: flex;
-                    align-items: center;
-                    gap: 14px;
-                    margin-bottom: 45px;
-                }
-
-                .about-editorial .about-topline-line {
-                    width: 42px;
-                    height: 2px;
-                    background: linear-gradient(90deg, #536fe5, #a17ce9);
-                }
-
-                .about-editorial .about-topline-text {
-                    color: #667596;
-                    font-size: 10px;
-                    font-weight: 800;
-                    letter-spacing: 3px;
-                }
-
-                /* EDITORIAL GRID */
+                /* MAIN INTRO */
 
                 .about-editorial .about-intro-grid {
                     display: grid;
                     grid-template-columns: 1.15fr .85fr;
                     gap: 75px;
-                    align-items: start;
+                    align-items: center;
                 }
 
                 .about-editorial .about-main {
                     position: relative;
-                    z-index: 2;
+                    z-index: 1;
                 }
 
                 .about-editorial .about-pretitle {
-                    margin: 0 0 4px;
-                    color: #73809a;
-                    font-size: 16px;
+                    margin: 0 0 15px;
+                    color: var(--about-muted);
+                    font-size: 17px;
                     font-weight: 500;
                 }
 
                 .about-editorial .about-script {
                     display: block;
-                    margin: -7px 0 5px -4px;
-                    color: #5977e2;
-                    font-family: 'Allura', cursive;
-                    font-size: clamp(65px, 7vw, 100px);
+                    margin: 0 0 10px;
+                    color: var(--about-coral);
+                    font-family: Georgia, serif;
+                    font-size: clamp(54px, 6vw, 78px);
+                    font-style: italic;
                     line-height: 1.1;
-                    transform: rotate(-3deg);
-                    text-shadow: 0 8px 25px rgba(83, 111, 229, .12);
                 }
 
                 .about-editorial .about-title {
                     max-width: 750px;
-                    margin: 15px 0 0;
+                    margin: 0;
                     color: var(--about-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(42px, 5.5vw, 75px);
+                    font-size: clamp(42px, 5.2vw, 72px);
                     font-weight: 800;
-                    line-height: 1.08;
-                    letter-spacing: -4px;
+                    line-height: 1.1;
+                    letter-spacing: -3.5px;
                 }
 
                 .about-editorial .about-title span {
-                    display: inline;
-                    color: transparent;
-                    background: linear-gradient(100deg, #5274e6, #9067df, #4b9ed8);
-                    background-clip: text;
-                    -webkit-background-clip: text;
-                    background-size: 100% auto;
-                    animation: none;
-                }
-
-                @keyframes aboutGradient {
-                    to { background-position: 200% center; }
+                    color: var(--about-teal);
                 }
 
                 .about-editorial .about-title-decoration {
                     display: block;
-                    width: 105px;
+                    width: 90px;
                     height: 4px;
-                    margin-top: 27px;
+                    margin-top: 25px;
                     border-radius: 10px;
-                    background: linear-gradient(90deg, #5274e6, #a17ce9, transparent);
+                    background: linear-gradient(
+                        90deg,
+                        var(--about-coral),
+                        var(--about-teal)
+                    );
                 }
 
                 .about-editorial .about-description {
-                    max-width: 610px;
-                    margin-top: 28px;
-                    color: #6b7891;
+                    max-width: 650px;
+                    margin-top: 27px;
+                    color: var(--about-text);
                     font-size: 15px;
-                    line-height: 2;
+                    line-height: 1.95;
                 }
 
                 .about-editorial .about-description p {
-                    margin: 0 0 15px;
+                    margin: 0 0 17px;
                 }
 
                 .about-editorial .about-description strong {
-                    color: #354d91;
+                    color: var(--about-ink);
                     font-weight: 800;
                 }
 
-                /* RIGHT PROFILE PANEL */
+                /* EXPERIENCE AREA - NO CARD FRAME */
 
                 .about-editorial .about-profile {
                     position: relative;
-                    margin-top: 40px;
-                    padding: 32px 30px;
-                    overflow: hidden;
-                    border: 1px solid rgba(102, 124, 205, .17);
-                    border-radius: 24px;
-                    background: rgba(255, 255, 255, .64);
-                    box-shadow: 0 18px 50px rgba(61, 78, 145, .075);
-                    backdrop-filter: blur(14px);
-                }
-
-                .about-editorial .about-profile::before {
-                    content: "";
-                    position: absolute;
-                    top: -65px;
-                    right: -65px;
-                    width: 180px;
-                    height: 180px;
-                    border-radius: 50%;
-                    background: rgba(111, 139, 244, .12);
-                    filter: blur(10px);
-                }
-
-                .about-editorial .profile-label {
-                    position: relative;
-                    color: #7c89a3;
-                    font-size: 10px;
-                    font-weight: 800;
-                    letter-spacing: 2px;
+                    padding: 15px 0 15px 38px;
+                    border-left: 2px solid rgba(22, 143, 145, .3);
                 }
 
                 .about-editorial .profile-big-number {
-                    position: relative;
                     display: block;
-                    margin-top: 14px;
-                    color: #26385e;
+                    color: var(--about-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(76px, 9vw, 115px);
+                    font-size: clamp(100px, 12vw, 155px);
                     font-weight: 800;
-                    letter-spacing: -9px;
-                    line-height: 1;
+                    letter-spacing: -12px;
+                    line-height: .95;
                 }
 
                 .about-editorial .profile-big-number span {
-                    color: #607ce7;
+                    color: var(--about-coral);
                 }
 
                 .about-editorial .profile-experience-caption {
-                    position: relative;
                     display: block;
-                    margin-top: 10px;
-                    color: #697791;
-                    font-size: 14px;
+                    margin-top: 13px;
+                    color: var(--about-text);
+                    font-size: 19px;
                     font-weight: 700;
                 }
 
                 .about-editorial .profile-divider {
-                    position: relative;
+                    width: 100%;
                     height: 1px;
-                    margin: 25px 0;
-                    background: rgba(104, 122, 173, .17);
+                    margin: 28px 0;
+                    background: rgba(32, 43, 60, .14);
                 }
 
                 .about-editorial .profile-quote {
-                    position: relative;
+                    max-width: 410px;
                     margin: 0;
-                    color: #53617d;
+                    color: var(--about-text);
                     font-size: 15px;
-                    font-weight: 600;
-                    line-height: 1.8;
-                }
-
-                .about-editorial .profile-quote-mark {
-                    display: block;
-                    margin-bottom: 7px;
-                    color: #7488e5;
-                    font-family: Georgia, serif;
-                    font-size: 47px;
-                    line-height: .7;
+                    line-height: 1.9;
                 }
 
                 .about-editorial .profile-links {
-                    position: relative;
                     display: flex;
                     flex-wrap: wrap;
-                    gap: 11px;
-                    margin-top: 27px;
+                    gap: 13px;
+                    margin-top: 28px;
                 }
 
                 .about-editorial .profile-links a {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 8px;
-                    min-height: 46px;
-                    padding: 0 18px;
-                    border: 1px solid rgba(83, 111, 229, .2);
-                    border-radius: 11px;
-                    color: #fff;
-                    background: linear-gradient(110deg, #536fe5, #8164db);
-                    box-shadow: 0 8px 20px rgba(83, 104, 232, .16);
-                    font-size: 12px;
+                    gap: 10px;
+                    min-height: 48px;
+                    padding: 0 20px;
+                    border: 1px solid rgba(32, 43, 60, .13);
+                    border-radius: 12px;
+                    background: rgba(255, 255, 255, .58);
+                    color: var(--about-ink);
+                    font-size: 13px;
                     font-weight: 800;
                     text-decoration: none;
-                    transition: transform .3s ease, box-shadow .3s ease;
+                    transition:
+                        transform .3s ease,
+                        box-shadow .3s ease,
+                        background .3s ease;
                 }
 
                 .about-editorial .profile-links a:hover {
                     transform: translateY(-4px);
-                    box-shadow: 0 13px 25px rgba(83, 104, 232, .25);
+                    background: #fff;
+                    box-shadow: 0 12px 25px rgba(32, 43, 60, .10);
                 }
 
-                .about-editorial .profile-links a.fiverr {
-                    color: #18865f;
-                    background: rgba(39, 190, 129, .08);
-                    border-color: rgba(39, 190, 129, .3);
-                    box-shadow: none;
+                .about-editorial .profile-links .upwork-icon {
+                    color: #14a800;
+                    font-size: 21px;
                 }
 
-                .about-editorial .profile-links a.fiverr:hover {
-                    color: #fff;
-                    background: #20aa79;
-                    border-color: #20aa79;
+                .about-editorial .profile-links .fiverr-icon {
+                    color: #1dbf73;
+                    font-size: 20px;
                 }
 
-                /* CREDENTIAL STRIP */
+                /* QUALIFICATIONS */
 
                 .about-editorial .about-credentials {
                     display: grid;
                     grid-template-columns: repeat(3, 1fr);
                     margin-top: 75px;
-                    border-top: 1px solid rgba(101, 120, 172, .19);
-                    border-bottom: 1px solid rgba(101, 120, 172, .19);
+                    border-top: 1px solid rgba(32, 43, 60, .15);
+                    border-bottom: 1px solid rgba(32, 43, 60, .15);
                 }
 
                 .about-editorial .credential {
-                    position: relative;
                     display: flex;
                     align-items: center;
                     gap: 17px;
@@ -386,7 +286,7 @@ export const About = () => {
                 }
 
                 .about-editorial .credential + .credential {
-                    border-left: 1px solid rgba(101, 120, 172, .19);
+                    border-left: 1px solid rgba(32, 43, 60, .13);
                 }
 
                 .about-editorial .credential-icon {
@@ -394,15 +294,22 @@ export const About = () => {
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    width: 49px;
-                    height: 49px;
-                    border-radius: 15px;
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 14px;
                     color: #fff;
-                    background: linear-gradient(135deg, #5575e8, #9270e1);
-                    box-shadow: 0 8px 18px rgba(83, 104, 232, .2);
+                    background: var(--about-teal);
                     font-family: 'Manrope', sans-serif;
                     font-size: 14px;
                     font-weight: 800;
+                }
+
+                .about-editorial .credential:nth-child(2) .credential-icon {
+                    background: var(--about-coral);
+                }
+
+                .about-editorial .credential:nth-child(3) .credential-icon {
+                    background: #d89a48;
                 }
 
                 .about-editorial .credential-content {
@@ -411,7 +318,7 @@ export const About = () => {
 
                 .about-editorial .credential-title {
                     display: block;
-                    color: #2c3b5b;
+                    color: var(--about-ink);
                     font-family: 'Manrope', sans-serif;
                     font-size: 13px;
                     font-weight: 800;
@@ -421,15 +328,15 @@ export const About = () => {
                 .about-editorial .credential-subtitle {
                     display: block;
                     margin-top: 4px;
-                    color: #8792a8;
-                    font-size: 11px;
+                    color: var(--about-muted);
+                    font-size: 12px;
                     line-height: 1.5;
                 }
 
-                /* PRINCIPLES INTRO */
+                /* WHAT I DO */
 
                 .about-editorial .principles-section {
-                    margin-top: 120px;
+                    margin-top: 115px;
                 }
 
                 .about-editorial .principles-heading-row {
@@ -440,176 +347,109 @@ export const About = () => {
                     margin-bottom: 42px;
                 }
 
-                .about-editorial .principles-eyebrow {
-                    display: block;
-                    margin-bottom: 15px;
-                    color: #667be0;
-                    font-size: 10px;
-                    font-weight: 800;
-                    letter-spacing: 2.7px;
-                }
-
                 .about-editorial .principles-heading {
                     margin: 0;
-                    color: #1d2a48;
+                    color: var(--about-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(34px, 4.2vw, 51px);
+                    font-size: clamp(36px, 4.3vw, 55px);
                     font-weight: 800;
                     letter-spacing: -2.5px;
                     line-height: 1.15;
                 }
 
                 .about-editorial .principles-heading span {
-                    color: #6d7fe0;
+                    color: var(--about-teal);
                 }
 
                 .about-editorial .principles-intro {
-                    max-width: 350px;
+                    max-width: 380px;
                     margin: 0 0 5px;
-                    color: #77839b;
-                    font-size: 13px;
+                    color: var(--about-text);
+                    font-size: 14px;
                     line-height: 1.9;
                 }
 
-                /* PRINCIPLE PANELS */
+                /* OPEN COLUMNS, NOT BOXED CARDS */
 
                 .about-editorial .principles-grid {
                     display: grid;
                     grid-template-columns: repeat(3, minmax(0, 1fr));
-                    gap: 20px;
+                    border-top: 1px solid rgba(32, 43, 60, .16);
+                    border-bottom: 1px solid rgba(32, 43, 60, .16);
                 }
 
                 .about-editorial .principle-card {
-                    --card-accent: #5275e8;
+                    --card-accent: var(--about-teal);
                     position: relative;
-                    min-height: 310px;
-                    padding: 29px 27px;
-                    overflow: hidden;
-                    border: 1px solid rgba(99, 120, 197, .16);
-                    border-radius: 21px;
-                    background: rgba(255, 255, 255, .78);
-                    box-shadow: 0 14px 35px rgba(60, 78, 143, .065);
-                    transition: border-color .4s ease, box-shadow .4s ease;
+                    min-width: 0;
+                    padding: 34px 30px 38px;
+                    transition: background .35s ease;
                 }
 
-                .about-editorial .principle-card::before {
-                    content: "";
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 0;
-                    height: 3px;
-                    background: var(--card-accent);
-                    transition: width .5s ease;
+                .about-editorial .principle-card:first-child {
+                    padding-left: 0;
                 }
 
-                .about-editorial .principle-card::after {
-                    content: "";
-                    position: absolute;
-                    right: -85px;
-                    bottom: -100px;
-                    width: 220px;
-                    height: 220px;
-                    border-radius: 50%;
-                    background: var(--card-accent);
-                    opacity: .055;
-                    transition: transform .5s ease, opacity .5s ease;
-                    pointer-events: none;
+                .about-editorial .principle-card:last-child {
+                    padding-right: 0;
+                }
+
+                .about-editorial .principle-card + .principle-card {
+                    border-left: 1px solid rgba(32, 43, 60, .13);
                 }
 
                 .about-editorial .principle-card:hover {
-                    border-color: color-mix(in srgb, var(--card-accent) 45%, white);
-                    box-shadow: 0 23px 48px rgba(60, 78, 143, .13);
-                }
-
-                .about-editorial .principle-card:hover::before {
-                    width: 100%;
-                }
-
-                .about-editorial .principle-card:hover::after {
-                    transform: scale(1.4);
-                    opacity: .11;
+                    background: rgba(255, 255, 255, .30);
                 }
 
                 .about-editorial .principle-top {
-                    position: relative;
-                    z-index: 1;
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    margin-bottom: 39px;
+                    margin-bottom: 32px;
                 }
 
                 .about-editorial .principle-icon {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 59px;
-                    height: 59px;
+                    width: 58px;
+                    height: 58px;
                     border-radius: 17px;
                     color: #fff;
                     background: var(--card-accent);
-                    box-shadow: 0 9px 22px color-mix(in srgb, var(--card-accent) 25%, transparent);
-                    transition: transform .4s ease;
+                    font-family: 'Manrope', sans-serif;
+                    font-size: 21px;
+                    font-weight: 800;
+                    transition: transform .35s ease;
                 }
 
                 .about-editorial .principle-card:hover .principle-icon {
-                    transform: rotate(-8deg) scale(1.08);
+                    transform: translateY(-5px) rotate(-5deg);
                 }
 
                 .about-editorial .principle-number {
-                    color: #a4afc4;
+                    color: rgba(32, 43, 60, .35);
                     font-family: 'Manrope', sans-serif;
                     font-size: 17px;
                     font-weight: 800;
                 }
 
-                .about-editorial .principle-tag {
-                    position: relative;
-                    z-index: 1;
-                    display: inline-block;
-                    margin-bottom: 12px;
-                    color: var(--card-accent);
-                    font-size: 9px;
-                    font-weight: 800;
-                    letter-spacing: 2px;
-                }
-
                 .about-editorial .principle-title {
-                    position: relative;
-                    z-index: 1;
-                    margin: 0 0 12px;
-                    color: #263552;
+                    margin: 0 0 14px;
+                    color: var(--about-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: 19px;
+                    font-size: 20px;
                     font-weight: 800;
                     line-height: 1.4;
                     letter-spacing: -.5px;
                 }
 
                 .about-editorial .principle-description {
-                    position: relative;
-                    z-index: 1;
                     margin: 0;
-                    color: #75829a;
-                    font-size: 13px;
+                    color: var(--about-text);
+                    font-size: 14px;
                     line-height: 1.9;
-                }
-
-                .about-editorial .principle-arrow {
-                    position: absolute;
-                    z-index: 1;
-                    right: 26px;
-                    bottom: 24px;
-                    color: var(--card-accent);
-                    font-size: 22px;
-                    opacity: .65;
-                    transition: transform .35s ease, opacity .35s ease;
-                }
-
-                .about-editorial .principle-card:hover .principle-arrow {
-                    opacity: 1;
-                    transform: translate(4px, -4px);
                 }
 
                 /* RESPONSIVE */
@@ -621,36 +461,26 @@ export const About = () => {
                     }
 
                     .about-editorial .about-intro-grid {
-                        gap: 40px;
-                    }
-
-                    .about-editorial .about-title {
-                        letter-spacing: -3px;
-                    }
-
-                    .about-editorial .credential {
-                        padding: 23px 14px;
-                        gap: 11px;
+                        gap: 45px;
                     }
 
                     .about-editorial .principle-card {
-                        padding: 25px 22px;
+                        padding: 30px 20px;
                     }
                 }
 
                 @media (max-width: 760px) {
                     .about-editorial {
-                        padding: 90px 6% 95px;
+                        padding: 85px 6% 90px;
                     }
 
                     .about-editorial .about-intro-grid {
                         grid-template-columns: 1fr;
-                        gap: 35px;
+                        gap: 45px;
                     }
 
                     .about-editorial .about-profile {
-                        max-width: 520px;
-                        margin-top: 0;
+                        padding-left: 25px;
                     }
 
                     .about-editorial .about-credentials {
@@ -663,16 +493,22 @@ export const About = () => {
                     }
 
                     .about-editorial .principles-section {
-                        margin-top: 90px;
+                        margin-top: 85px;
                     }
 
                     .about-editorial .principles-grid {
                         grid-template-columns: 1fr;
-                        gap: 15px;
                     }
 
-                    .about-editorial .principle-card {
-                        min-height: 260px;
+                    .about-editorial .principle-card,
+                    .about-editorial .principle-card:first-child,
+                    .about-editorial .principle-card:last-child {
+                        padding: 28px 0;
+                    }
+
+                    .about-editorial .principle-card + .principle-card {
+                        border-left: 0;
+                        border-top: 1px solid rgba(32, 43, 60, .13);
                     }
                 }
 
@@ -681,35 +517,21 @@ export const About = () => {
                         padding: 75px 6% 80px;
                     }
 
-                    .about-editorial .about-topline {
-                        margin-bottom: 35px;
-                    }
-
-                    .about-editorial .about-topline-text {
-                        font-size: 9px;
-                        letter-spacing: 2px;
+                    .about-editorial .about-title {
+                        font-size: clamp(38px, 10vw, 49px);
+                        letter-spacing: -2px;
                     }
 
                     .about-editorial .about-script {
-                        font-size: 77px;
-                    }
-
-                    .about-editorial .about-title {
-                        font-size: clamp(38px, 10vw, 49px);
-                        letter-spacing: -2.2px;
+                        font-size: 62px;
                     }
 
                     .about-editorial .about-description {
                         font-size: 14px;
-                        line-height: 1.9;
-                    }
-
-                    .about-editorial .about-profile {
-                        padding: 25px 22px;
                     }
 
                     .about-editorial .profile-big-number {
-                        font-size: 85px;
+                        font-size: 105px;
                     }
 
                     .about-editorial .about-credentials {
@@ -719,12 +541,12 @@ export const About = () => {
                     .about-editorial .credential {
                         flex-direction: row;
                         align-items: center;
-                        padding: 19px 10px;
+                        padding: 19px 5px;
                     }
 
                     .about-editorial .credential + .credential {
                         border-left: 0;
-                        border-top: 1px solid rgba(101, 120, 172, .19);
+                        border-top: 1px solid rgba(32, 43, 60, .13);
                     }
 
                     .about-editorial .principles-heading-row {
@@ -732,7 +554,7 @@ export const About = () => {
                     }
 
                     .about-editorial .principles-heading {
-                        font-size: 36px;
+                        font-size: 37px;
                         letter-spacing: -1.8px;
                     }
 
@@ -740,8 +562,8 @@ export const About = () => {
                         margin-top: 15px;
                     }
 
-                    .about-editorial .principle-card {
-                        min-height: 270px;
+                    .about-editorial .profile-links a {
+                        padding: 0 16px;
                     }
                 }
 
@@ -756,22 +578,6 @@ export const About = () => {
             `}</style>
 
             <div className="about-shell">
-
-                {/* INTRODUCTION */}
-
-                <motion.div
-                    className="about-topline"
-                    initial={{ opacity: 0, x: -25 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: .8 }}
-                >
-                    <span className="about-topline-line" />
-                    <span className="about-topline-text">
-                        A LITTLE ABOUT ME
-                    </span>
-                </motion.div>
-
                 <div className="about-intro-grid">
 
                     <motion.div
@@ -779,7 +585,7 @@ export const About = () => {
                         variants={stagger}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true, amount: .2 }}
+                        viewport={{ once: true, amount: 0.2 }}
                     >
                         <motion.p
                             className="about-pretitle"
@@ -816,41 +622,35 @@ export const About = () => {
                             <p>
                                 With <strong>7+ years of professional experience</strong>{" "}
                                 across software development, systems administration, and
-                                database management, I help turn technical requirements
-                                into <strong>working software and dependable IT solutions</strong>.
-                                My work spans frontend and full-stack development, backend
-                                and API integration, cloud-connected applications, databases,
-                                and infrastructure.
+                                database management, I build web applications and support
+                                the IT systems behind them. My work includes frontend and
+                                full-stack development, backend and API integration,
+                                databases, and infrastructure.
                             </p>
 
                             <p>
-                                I have hands-on experience with <strong>Firebase Authentication,
-                                Cloud Firestore, Realtime Database, Firebase Hosting, and
-                                Cloud Functions</strong>—alongside practical experience
-                                administering systems and supporting application delivery.
-                                I hold a <strong>BSc in Software Engineering</strong> and
-                                <strong> Microsoft MCSA: Windows Server</strong> certification.
+                                I have hands-on experience with{" "}
+                                <strong>
+                                    Firebase Authentication, Cloud Firestore,
+                                    Realtime Database, Firebase Hosting, and Cloud Functions
+                                </strong>
+                                . I hold a <strong>BSc in Software Engineering</strong>{" "}
+                                and <strong>Microsoft MCSA: Windows Server</strong>{" "}
+                                certification.
                             </p>
                         </motion.div>
                     </motion.div>
 
-                    {/* EXPERIENCE PANEL */}
-
                     <motion.aside
                         className="about-profile"
-                        initial={{ opacity: 0, y: 45, rotate: 2 }}
-                        whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                        viewport={{ once: true, amount: .2 }}
+                        initial={{ opacity: 0, y: 35 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
                         transition={{
-                            duration: .9,
+                            duration: 0.85,
                             ease: [0.22, 1, 0.36, 1],
                         }}
-                        whileHover={{ y: -6 }}
                     >
-                        <span className="profile-label">
-                            PROFESSIONAL JOURNEY
-                        </span>
-
                         <span className="profile-big-number">
                             7<span>+</span>
                         </span>
@@ -862,10 +662,9 @@ export const About = () => {
                         <div className="profile-divider" />
 
                         <p className="profile-quote">
-                            <span className="profile-quote-mark">“</span>
                             I connect application development, cloud services,
-                            databases, and IT infrastructure to deliver solutions
-                            that solve practical business and technical problems.
+                            databases, and IT infrastructure to solve practical
+                            business and technical problems.
                         </p>
 
                         <div className="profile-links">
@@ -873,31 +672,31 @@ export const About = () => {
                                 href="https://www.upwork.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Visit Upwork"
                             >
-                                Upwork <span>↗</span>
+                                <FaUpwork className="upwork-icon" />
+                                Upwork
                             </a>
 
                             <a
-                                className="fiverr"
                                 href="https://www.fiverr.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Visit Fiverr"
                             >
-                                Fiverr <span>↗</span>
+                                <SiFiverr className="fiverr-icon" />
+                                Fiverr
                             </a>
                         </div>
                     </motion.aside>
-
                 </div>
-
-                {/* CREDENTIALS */}
 
                 <motion.div
                     className="about-credentials"
                     variants={stagger}
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: .2 }}
+                    viewport={{ once: true, amount: 0.2 }}
                 >
                     <motion.div className="credential" variants={fadeUp}>
                         <span className="credential-icon">7+</span>
@@ -906,7 +705,7 @@ export const About = () => {
                                 Years of Experience
                             </span>
                             <span className="credential-subtitle">
-                                Professional IT &amp; Software
+                                Software &amp; IT
                             </span>
                         </div>
                     </motion.div>
@@ -936,39 +735,27 @@ export const About = () => {
                     </motion.div>
                 </motion.div>
 
-                {/* ENGINEERING PRINCIPLES */}
-
                 <div className="principles-section">
-
                     <motion.div
                         className="principles-heading-row"
                         variants={stagger}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true, amount: .2 }}
+                        viewport={{ once: true, amount: 0.2 }}
                     >
-                        <div>
-                            <motion.span
-                                className="principles-eyebrow"
-                                variants={fadeUp}
-                            >
-                                HOW I APPROACH ENGINEERING
-                            </motion.span>
-
-                            <motion.h2
-                                className="principles-heading"
-                                variants={fadeUp}
-                            >
-                                What drives <span>my work.</span>
-                            </motion.h2>
-                        </div>
+                        <motion.h2
+                            className="principles-heading"
+                            variants={fadeUp}
+                        >
+                            What I <span>do.</span>
+                        </motion.h2>
 
                         <motion.p
                             className="principles-intro"
                             variants={fadeUp}
                         >
-                            The principles behind how I develop software,
-                            manage infrastructure, and approach technical challenges.
+                            My work brings together application development,
+                            backend integration, and IT infrastructure.
                         </motion.p>
                     </motion.div>
 
@@ -977,7 +764,7 @@ export const About = () => {
                         variants={stagger}
                         initial="hidden"
                         whileInView="visible"
-                        viewport={{ once: true, amount: .12 }}
+                        viewport={{ once: true, amount: 0.12 }}
                     >
                         {principles.map((item) => (
                             <motion.article
@@ -985,21 +772,16 @@ export const About = () => {
                                 key={item.number}
                                 style={{ "--card-accent": item.accent }}
                                 variants={fadeUp}
-                                whileHover={{ y: -9 }}
                             >
                                 <div className="principle-top">
                                     <span className="principle-icon">
-                                        <Icon icon={item.icon} size={30} />
+                                        {item.symbol}
                                     </span>
 
                                     <span className="principle-number">
                                         {item.number}
                                     </span>
                                 </div>
-
-                                <span className="principle-tag">
-                                    {item.tag}
-                                </span>
 
                                 <h3 className="principle-title">
                                     {item.title}
@@ -1008,14 +790,10 @@ export const About = () => {
                                 <p className="principle-description">
                                     {item.description}
                                 </p>
-
-                                <span className="principle-arrow">↗</span>
                             </motion.article>
                         ))}
                     </motion.div>
-
                 </div>
-
             </div>
         </section>
     );
