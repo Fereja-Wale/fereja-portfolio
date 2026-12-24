@@ -7,19 +7,19 @@ const principles = [
         number: '01',
         title: 'Web Application Development',
         description:
-            'I build responsive web applications using React, JavaScript and modern frontend tools, with a focus on useful features and clear user experiences.'
+            'I build responsive web applications using React, JavaScript and modern frontend tools, focusing on useful features and clear user experiences.'
     },
     {
         number: '02',
         title: 'Firebase & API Integration',
         description:
-            'I work with Firebase Authentication, Firestore, Realtime Database, Hosting and Cloud Functions, as well as REST API integration.'
+            'I work with Firebase Authentication, Firestore, Realtime Database, Hosting and Cloud Functions, alongside REST API integration.'
     },
     {
         number: '03',
         title: 'Systems & Infrastructure',
         description:
-            'My experience also includes Windows Server, Linux, networking, relational database administration and IT infrastructure support.'
+            'My experience includes Windows Server, Linux, networking, relational database administration and IT infrastructure support.'
     }
 ];
 
@@ -32,7 +32,7 @@ const fadeUp = {
     }
 };
 
-const About = () => {
+export const About = () => {
     return (
         <section className="about-premium" id="about">
             <div className="about-inner">
@@ -47,7 +47,6 @@ const About = () => {
                     <h2>
                         A little <span>about me.</span>
                     </h2>
-
                     <p>
                         Software development, systems administration
                         and solving real technical problems.
@@ -62,9 +61,7 @@ const About = () => {
                         viewport={{ once: true, amount: 0.2 }}
                         variants={fadeUp}
                     >
-                        <h3>
-                            I'm Fereja Wale.
-                        </h3>
+                        <h3>I'm Fereja Wale.</h3>
 
                         <p>
                             I'm a Software Engineer and IT Specialist with
@@ -154,12 +151,10 @@ const About = () => {
                                 <strong>Frontend & Full-Stack</strong>
                                 <span>React · JavaScript · APIs</span>
                             </div>
-
                             <div>
                                 <strong>Cloud & Backend</strong>
                                 <span>Firebase · Databases</span>
                             </div>
-
                             <div>
                                 <strong>Systems Administration</strong>
                                 <span>Windows Server · Linux</span>
@@ -188,7 +183,6 @@ const About = () => {
                             <span className="principle-number">
                                 {item.number}
                             </span>
-
                             <h3>{item.title}</h3>
                             <p>{item.description}</p>
                         </motion.div>
@@ -204,22 +198,12 @@ const About = () => {
                     padding: 110px 7%;
                     color: #202b3c;
                     background:
-                        radial-gradient(
-                            circle at 5% 15%,
-                            rgba(242, 154, 98, 0.13),
-                            transparent 30%
-                        ),
-                        radial-gradient(
-                            circle at 95% 75%,
-                            rgba(22, 143, 145, 0.10),
-                            transparent 32%
-                        ),
-                        linear-gradient(
-                            120deg,
-                            #fff9f0,
-                            #fff1e6 52%,
-                            #f3f8f3
-                        );
+                        radial-gradient(circle at 5% 15%,
+                            rgba(242,154,98,.13), transparent 30%),
+                        radial-gradient(circle at 95% 75%,
+                            rgba(22,143,145,.10), transparent 32%),
+                        linear-gradient(120deg,
+                            #fff9f0, #fff1e6 52%, #f3f8f3);
                 }
 
                 .about-inner {
@@ -254,7 +238,7 @@ const About = () => {
 
                 .about-main {
                     display: grid;
-                    grid-template-columns: 1.35fr 0.75fr;
+                    grid-template-columns: 1.35fr .75fr;
                     gap: 85px;
                     align-items: center;
                 }
@@ -288,7 +272,6 @@ const About = () => {
                 .about-education > div > span {
                     color: #ed765d;
                     font-weight: 800;
-                    font-size: 1rem;
                 }
 
                 .about-education strong,
@@ -298,13 +281,13 @@ const About = () => {
 
                 .about-education strong {
                     color: #263448;
-                    font-size: 0.98rem;
+                    font-size: .98rem;
                 }
 
                 .about-education small {
                     color: #7b8796;
                     margin-top: 5px;
-                    font-size: 0.84rem;
+                    font-size: .84rem;
                 }
 
                 .about-socials {
@@ -321,25 +304,21 @@ const About = () => {
                     padding: 12px 19px;
                     border-radius: 9px;
                     text-decoration: none;
-                    font-size: 0.95rem;
+                    font-size: .95rem;
                     font-weight: 750;
-                    transition: transform 0.25s ease,
-                                box-shadow 0.25s ease;
+                    transition: transform .25s ease,
+                                box-shadow .25s ease;
                 }
 
                 .about-social:hover {
                     transform: translateY(-4px);
-                    box-shadow: 0 12px 25px rgba(32, 43, 60, 0.12);
+                    box-shadow: 0 12px 25px rgba(32,43,60,.12);
                 }
 
-                .about-social.upwork {
+                .about-social.upwork,
+                .about-social.fiverr {
                     background: #e8f7ef;
                     color: #10865b;
-                }
-
-                .about-social.fiverr {
-                    background: #e9f8f0;
-                    color: #168a55;
                 }
 
                 .social-wordmark {
@@ -354,13 +333,13 @@ const About = () => {
 
                 .about-highlight {
                     padding: 20px 0 20px 35px;
-                    border-left: 2px solid rgba(237, 118, 93, 0.45);
+                    border-left: 2px solid rgba(237,118,93,.45);
                 }
 
                 .highlight-number {
                     display: block;
                     font-size: clamp(5rem, 9vw, 8rem);
-                    line-height: 0.95;
+                    line-height: .95;
                     font-weight: 900;
                     letter-spacing: -7px;
                     color: #ed765d;
@@ -375,14 +354,14 @@ const About = () => {
 
                 .about-highlight > p {
                     color: #657184;
-                    font-size: 0.98rem;
+                    font-size: .98rem;
                     line-height: 1.8;
                 }
 
                 .highlight-line {
                     height: 1px;
                     width: 100%;
-                    background: rgba(32, 43, 60, 0.14);
+                    background: rgba(32,43,60,.14);
                     margin: 30px 0;
                 }
 
@@ -397,13 +376,13 @@ const About = () => {
                 }
 
                 .highlight-details strong {
-                    font-size: 0.96rem;
+                    font-size: .96rem;
                     color: #263448;
                     margin-bottom: 6px;
                 }
 
                 .highlight-details span {
-                    font-size: 0.85rem;
+                    font-size: .85rem;
                     color: #7b8796;
                 }
 
@@ -413,7 +392,7 @@ const About = () => {
                     gap: 45px;
                     margin-top: 115px;
                     padding-top: 45px;
-                    border-top: 1px solid rgba(32, 43, 60, 0.13);
+                    border-top: 1px solid rgba(32,43,60,.13);
                 }
 
                 .principle-number {
@@ -433,7 +412,7 @@ const About = () => {
                 }
 
                 .principle-item p {
-                    font-size: 0.94rem;
+                    font-size: .94rem;
                     line-height: 1.85;
                     color: #657184;
                     margin: 0;
@@ -490,13 +469,11 @@ const About = () => {
                     .about-premium *,
                     .about-premium *::before,
                     .about-premium *::after {
-                        animation-duration: 0.01ms !important;
-                        transition-duration: 0.01ms !important;
+                        animation-duration: .01ms !important;
+                        transition-duration: .01ms !important;
                     }
                 }
             `}</style>
         </section>
     );
 };
-
-export default About;
