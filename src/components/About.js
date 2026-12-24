@@ -1,800 +1,502 @@
 
-import React from "react";
-import { motion } from "framer-motion";
-import { FaUpwork } from "react-icons/fa6";
-import { SiFiverr } from "react-icons/si";
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const principles = [
     {
-        number: "01",
-        title: "Web Application Development",
+        number: '01',
+        title: 'Web Application Development',
         description:
-            "I develop responsive web applications using React, JavaScript, and modern frontend tools. I focus on clear interfaces, useful features, and applications that work well across devices.",
-        accent: "#e9785e",
-        symbol: "</>",
+            'I build responsive web applications using React, JavaScript and modern frontend tools, with a focus on useful features and clear user experiences.'
     },
     {
-        number: "02",
-        title: "Firebase & Backend Integration",
+        number: '02',
+        title: 'Firebase & API Integration',
         description:
-            "I connect applications to backend services and APIs, including Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, and Cloud Functions.",
-        accent: "#168f91",
-        symbol: "{ }",
+            'I work with Firebase Authentication, Firestore, Realtime Database, Hosting and Cloud Functions, as well as REST API integration.'
     },
     {
-        number: "03",
-        title: "Systems & Database Administration",
+        number: '03',
+        title: 'Systems & Infrastructure',
         description:
-            "I work with Windows and Linux systems, relational databases, server administration, networking, troubleshooting, and application deployment.",
-        accent: "#d89a48",
-        symbol: "01",
-    },
+            'My experience also includes Windows Server, Linux, networking, relational database administration and IT infrastructure support.'
+    }
 ];
 
 const fadeUp = {
-    hidden: { opacity: 0, y: 28 },
+    hidden: { opacity: 0, y: 35 },
     visible: {
         opacity: 1,
         y: 0,
-        transition: {
-            duration: 0.75,
-            ease: [0.22, 1, 0.36, 1],
-        },
-    },
+        transition: { duration: 0.7, ease: 'easeOut' }
+    }
 };
 
-const stagger = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.13,
-        },
-    },
-};
-
-export const About = () => {
+const About = () => {
     return (
-        <section className="about-editorial">
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-                .about-editorial {
-                    --about-ink: #202b3c;
-                    --about-text: #526174;
-                    --about-muted: #778397;
-                    --about-coral: #ed765d;
-                    --about-teal: #168f91;
-
-                    position: relative;
-                    isolation: isolate;
-                    width: 100%;
-                    padding: 115px 7% 120px;
-                    overflow: hidden;
-                    background:
-                        radial-gradient(
-                            ellipse at 4% 18%,
-                            rgba(242, 154, 98, .17),
-                            transparent 34%
-                        ),
-                        radial-gradient(
-                            ellipse at 96% 75%,
-                            rgba(22, 143, 145, .13),
-                            transparent 35%
-                        ),
-                        linear-gradient(
-                            135deg,
-                            #fff9f0 0%,
-                            #fff1e6 48%,
-                            #f3f8f3 100%
-                        );
-                    font-family: 'DM Sans', sans-serif;
-                    color: var(--about-ink);
-                }
-
-                .about-editorial *,
-                .about-editorial *::before,
-                .about-editorial *::after {
-                    box-sizing: border-box;
-                }
-
-                .about-editorial .about-shell {
-                    width: 100%;
-                    max-width: 1380px;
-                    margin: 0 auto;
-                }
-
-                /* MAIN INTRO */
-
-                .about-editorial .about-intro-grid {
-                    display: grid;
-                    grid-template-columns: 1.15fr .85fr;
-                    gap: 75px;
-                    align-items: center;
-                }
-
-                .about-editorial .about-main {
-                    position: relative;
-                    z-index: 1;
-                }
-
-                .about-editorial .about-pretitle {
-                    margin: 0 0 15px;
-                    color: var(--about-muted);
-                    font-size: 17px;
-                    font-weight: 500;
-                }
-
-                .about-editorial .about-script {
-                    display: block;
-                    margin: 0 0 10px;
-                    color: var(--about-coral);
-                    font-family: Georgia, serif;
-                    font-size: clamp(54px, 6vw, 78px);
-                    font-style: italic;
-                    line-height: 1.1;
-                }
-
-                .about-editorial .about-title {
-                    max-width: 750px;
-                    margin: 0;
-                    color: var(--about-ink);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: clamp(42px, 5.2vw, 72px);
-                    font-weight: 800;
-                    line-height: 1.1;
-                    letter-spacing: -3.5px;
-                }
-
-                .about-editorial .about-title span {
-                    color: var(--about-teal);
-                }
-
-                .about-editorial .about-title-decoration {
-                    display: block;
-                    width: 90px;
-                    height: 4px;
-                    margin-top: 25px;
-                    border-radius: 10px;
-                    background: linear-gradient(
-                        90deg,
-                        var(--about-coral),
-                        var(--about-teal)
-                    );
-                }
-
-                .about-editorial .about-description {
-                    max-width: 650px;
-                    margin-top: 27px;
-                    color: var(--about-text);
-                    font-size: 15px;
-                    line-height: 1.95;
-                }
-
-                .about-editorial .about-description p {
-                    margin: 0 0 17px;
-                }
-
-                .about-editorial .about-description strong {
-                    color: var(--about-ink);
-                    font-weight: 800;
-                }
-
-                /* EXPERIENCE AREA - NO CARD FRAME */
-
-                .about-editorial .about-profile {
-                    position: relative;
-                    padding: 15px 0 15px 38px;
-                    border-left: 2px solid rgba(22, 143, 145, .3);
-                }
-
-                .about-editorial .profile-big-number {
-                    display: block;
-                    color: var(--about-ink);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: clamp(100px, 12vw, 155px);
-                    font-weight: 800;
-                    letter-spacing: -12px;
-                    line-height: .95;
-                }
-
-                .about-editorial .profile-big-number span {
-                    color: var(--about-coral);
-                }
-
-                .about-editorial .profile-experience-caption {
-                    display: block;
-                    margin-top: 13px;
-                    color: var(--about-text);
-                    font-size: 19px;
-                    font-weight: 700;
-                }
-
-                .about-editorial .profile-divider {
-                    width: 100%;
-                    height: 1px;
-                    margin: 28px 0;
-                    background: rgba(32, 43, 60, .14);
-                }
-
-                .about-editorial .profile-quote {
-                    max-width: 410px;
-                    margin: 0;
-                    color: var(--about-text);
-                    font-size: 15px;
-                    line-height: 1.9;
-                }
-
-                .about-editorial .profile-links {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 13px;
-                    margin-top: 28px;
-                }
-
-                .about-editorial .profile-links a {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 10px;
-                    min-height: 48px;
-                    padding: 0 20px;
-                    border: 1px solid rgba(32, 43, 60, .13);
-                    border-radius: 12px;
-                    background: rgba(255, 255, 255, .58);
-                    color: var(--about-ink);
-                    font-size: 13px;
-                    font-weight: 800;
-                    text-decoration: none;
-                    transition:
-                        transform .3s ease,
-                        box-shadow .3s ease,
-                        background .3s ease;
-                }
-
-                .about-editorial .profile-links a:hover {
-                    transform: translateY(-4px);
-                    background: #fff;
-                    box-shadow: 0 12px 25px rgba(32, 43, 60, .10);
-                }
-
-                .about-editorial .profile-links .upwork-icon {
-                    color: #14a800;
-                    font-size: 21px;
-                }
-
-                .about-editorial .profile-links .fiverr-icon {
-                    color: #1dbf73;
-                    font-size: 20px;
-                }
-
-                /* QUALIFICATIONS */
-
-                .about-editorial .about-credentials {
-                    display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    margin-top: 75px;
-                    border-top: 1px solid rgba(32, 43, 60, .15);
-                    border-bottom: 1px solid rgba(32, 43, 60, .15);
-                }
-
-                .about-editorial .credential {
-                    display: flex;
-                    align-items: center;
-                    gap: 17px;
-                    min-width: 0;
-                    padding: 27px 22px;
-                }
-
-                .about-editorial .credential + .credential {
-                    border-left: 1px solid rgba(32, 43, 60, .13);
-                }
-
-                .about-editorial .credential-icon {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    flex-shrink: 0;
-                    width: 48px;
-                    height: 48px;
-                    border-radius: 14px;
-                    color: #fff;
-                    background: var(--about-teal);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: 14px;
-                    font-weight: 800;
-                }
-
-                .about-editorial .credential:nth-child(2) .credential-icon {
-                    background: var(--about-coral);
-                }
-
-                .about-editorial .credential:nth-child(3) .credential-icon {
-                    background: #d89a48;
-                }
-
-                .about-editorial .credential-content {
-                    min-width: 0;
-                }
-
-                .about-editorial .credential-title {
-                    display: block;
-                    color: var(--about-ink);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: 13px;
-                    font-weight: 800;
-                    line-height: 1.5;
-                }
-
-                .about-editorial .credential-subtitle {
-                    display: block;
-                    margin-top: 4px;
-                    color: var(--about-muted);
-                    font-size: 12px;
-                    line-height: 1.5;
-                }
-
-                /* WHAT I DO */
-
-                .about-editorial .principles-section {
-                    margin-top: 115px;
-                }
-
-                .about-editorial .principles-heading-row {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: end;
-                    gap: 25px;
-                    margin-bottom: 42px;
-                }
-
-                .about-editorial .principles-heading {
-                    margin: 0;
-                    color: var(--about-ink);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: clamp(36px, 4.3vw, 55px);
-                    font-weight: 800;
-                    letter-spacing: -2.5px;
-                    line-height: 1.15;
-                }
-
-                .about-editorial .principles-heading span {
-                    color: var(--about-teal);
-                }
-
-                .about-editorial .principles-intro {
-                    max-width: 380px;
-                    margin: 0 0 5px;
-                    color: var(--about-text);
-                    font-size: 14px;
-                    line-height: 1.9;
-                }
-
-                /* OPEN COLUMNS, NOT BOXED CARDS */
-
-                .about-editorial .principles-grid {
-                    display: grid;
-                    grid-template-columns: repeat(3, minmax(0, 1fr));
-                    border-top: 1px solid rgba(32, 43, 60, .16);
-                    border-bottom: 1px solid rgba(32, 43, 60, .16);
-                }
-
-                .about-editorial .principle-card {
-                    --card-accent: var(--about-teal);
-                    position: relative;
-                    min-width: 0;
-                    padding: 34px 30px 38px;
-                    transition: background .35s ease;
-                }
-
-                .about-editorial .principle-card:first-child {
-                    padding-left: 0;
-                }
-
-                .about-editorial .principle-card:last-child {
-                    padding-right: 0;
-                }
-
-                .about-editorial .principle-card + .principle-card {
-                    border-left: 1px solid rgba(32, 43, 60, .13);
-                }
-
-                .about-editorial .principle-card:hover {
-                    background: rgba(255, 255, 255, .30);
-                }
-
-                .about-editorial .principle-top {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    margin-bottom: 32px;
-                }
-
-                .about-editorial .principle-icon {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 58px;
-                    height: 58px;
-                    border-radius: 17px;
-                    color: #fff;
-                    background: var(--card-accent);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: 21px;
-                    font-weight: 800;
-                    transition: transform .35s ease;
-                }
-
-                .about-editorial .principle-card:hover .principle-icon {
-                    transform: translateY(-5px) rotate(-5deg);
-                }
-
-                .about-editorial .principle-number {
-                    color: rgba(32, 43, 60, .35);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: 17px;
-                    font-weight: 800;
-                }
-
-                .about-editorial .principle-title {
-                    margin: 0 0 14px;
-                    color: var(--about-ink);
-                    font-family: 'Manrope', sans-serif;
-                    font-size: 20px;
-                    font-weight: 800;
-                    line-height: 1.4;
-                    letter-spacing: -.5px;
-                }
-
-                .about-editorial .principle-description {
-                    margin: 0;
-                    color: var(--about-text);
-                    font-size: 14px;
-                    line-height: 1.9;
-                }
-
-                /* RESPONSIVE */
-
-                @media (max-width: 1050px) {
-                    .about-editorial {
-                        padding-left: 5%;
-                        padding-right: 5%;
-                    }
-
-                    .about-editorial .about-intro-grid {
-                        gap: 45px;
-                    }
-
-                    .about-editorial .principle-card {
-                        padding: 30px 20px;
-                    }
-                }
-
-                @media (max-width: 760px) {
-                    .about-editorial {
-                        padding: 85px 6% 90px;
-                    }
-
-                    .about-editorial .about-intro-grid {
-                        grid-template-columns: 1fr;
-                        gap: 45px;
-                    }
-
-                    .about-editorial .about-profile {
-                        padding-left: 25px;
-                    }
-
-                    .about-editorial .about-credentials {
-                        margin-top: 50px;
-                    }
-
-                    .about-editorial .credential {
-                        flex-direction: column;
-                        align-items: flex-start;
-                    }
-
-                    .about-editorial .principles-section {
-                        margin-top: 85px;
-                    }
-
-                    .about-editorial .principles-grid {
-                        grid-template-columns: 1fr;
-                    }
-
-                    .about-editorial .principle-card,
-                    .about-editorial .principle-card:first-child,
-                    .about-editorial .principle-card:last-child {
-                        padding: 28px 0;
-                    }
-
-                    .about-editorial .principle-card + .principle-card {
-                        border-left: 0;
-                        border-top: 1px solid rgba(32, 43, 60, .13);
-                    }
-                }
-
-                @media (max-width: 520px) {
-                    .about-editorial {
-                        padding: 75px 6% 80px;
-                    }
-
-                    .about-editorial .about-title {
-                        font-size: clamp(38px, 10vw, 49px);
-                        letter-spacing: -2px;
-                    }
-
-                    .about-editorial .about-script {
-                        font-size: 62px;
-                    }
-
-                    .about-editorial .about-description {
-                        font-size: 14px;
-                    }
-
-                    .about-editorial .profile-big-number {
-                        font-size: 105px;
-                    }
-
-                    .about-editorial .about-credentials {
-                        grid-template-columns: 1fr;
-                    }
-
-                    .about-editorial .credential {
-                        flex-direction: row;
-                        align-items: center;
-                        padding: 19px 5px;
-                    }
-
-                    .about-editorial .credential + .credential {
-                        border-left: 0;
-                        border-top: 1px solid rgba(32, 43, 60, .13);
-                    }
-
-                    .about-editorial .principles-heading-row {
-                        display: block;
-                    }
-
-                    .about-editorial .principles-heading {
-                        font-size: 37px;
-                        letter-spacing: -1.8px;
-                    }
-
-                    .about-editorial .principles-intro {
-                        margin-top: 15px;
-                    }
-
-                    .about-editorial .profile-links a {
-                        padding: 0 16px;
-                    }
-                }
-
-                @media (prefers-reduced-motion: reduce) {
-                    .about-editorial *,
-                    .about-editorial *::before,
-                    .about-editorial *::after {
-                        animation: none !important;
-                        transition: none !important;
-                    }
-                }
-            `}</style>
-
-            <div className="about-shell">
-                <div className="about-intro-grid">
-
+        <section className="about-premium" id="about">
+            <div className="about-inner">
+
+                <motion.div
+                    className="about-heading"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    variants={fadeUp}
+                >
+                    <h2>
+                        A little <span>about me.</span>
+                    </h2>
+
+                    <p>
+                        Software development, systems administration
+                        and solving real technical problems.
+                    </p>
+                </motion.div>
+
+                <div className="about-main">
                     <motion.div
-                        className="about-main"
-                        variants={stagger}
+                        className="about-story"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.2 }}
+                        variants={fadeUp}
                     >
-                        <motion.p
-                            className="about-pretitle"
-                            variants={fadeUp}
-                        >
-                            Beyond the code, there is a vision.
-                        </motion.p>
+                        <h3>
+                            I'm Fereja Wale.
+                        </h3>
 
-                        <motion.span
-                            className="about-script"
-                            variants={fadeUp}
-                        >
-                            My story
-                        </motion.span>
-
-                        <motion.h2
-                            className="about-title"
-                            variants={fadeUp}
-                        >
-                            Software, Systems
-                            <br />
-                            &amp; <span>Infrastructure.</span>
-                        </motion.h2>
-
-                        <motion.span
-                            className="about-title-decoration"
-                            variants={fadeUp}
-                        />
-
-                        <motion.div
-                            className="about-description"
-                            variants={fadeUp}
-                        >
-                            <p>
-                                With <strong>7+ years of professional experience</strong>{" "}
-                                across software development, systems administration, and
-                                database management, I build web applications and support
-                                the IT systems behind them. My work includes frontend and
-                                full-stack development, backend and API integration,
-                                databases, and infrastructure.
-                            </p>
-
-                            <p>
-                                I have hands-on experience with{" "}
-                                <strong>
-                                    Firebase Authentication, Cloud Firestore,
-                                    Realtime Database, Firebase Hosting, and Cloud Functions
-                                </strong>
-                                . I hold a <strong>BSc in Software Engineering</strong>{" "}
-                                and <strong>Microsoft MCSA: Windows Server</strong>{" "}
-                                certification.
-                            </p>
-                        </motion.div>
-                    </motion.div>
-
-                    <motion.aside
-                        className="about-profile"
-                        initial={{ opacity: 0, y: 35 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{
-                            duration: 0.85,
-                            ease: [0.22, 1, 0.36, 1],
-                        }}
-                    >
-                        <span className="profile-big-number">
-                            7<span>+</span>
-                        </span>
-
-                        <span className="profile-experience-caption">
-                            Years of Experience
-                        </span>
-
-                        <div className="profile-divider" />
-
-                        <p className="profile-quote">
-                            I connect application development, cloud services,
-                            databases, and IT infrastructure to solve practical
-                            business and technical problems.
+                        <p>
+                            I'm a Software Engineer and IT Specialist with
+                            over 7 years of professional experience. My work
+                            covers web application development, backend
+                            integration, database management and IT systems
+                            administration.
                         </p>
 
-                        <div className="profile-links">
+                        <p>
+                            I have developed applications using React,
+                            JavaScript and Redux, integrated REST APIs and
+                            Firebase services, and worked with relational
+                            databases, Windows Server, Linux and computer
+                            networks.
+                        </p>
+
+                        <p>
+                            I hold a Bachelor's degree in Software Engineering
+                            and a Microsoft MCSA: Windows Server 2016
+                            certification. I enjoy learning new technologies
+                            and applying them to practical engineering
+                            challenges.
+                        </p>
+
+                        <div className="about-education">
+                            <div>
+                                <span>01</span>
+                                <div>
+                                    <strong>BSc in Software Engineering</strong>
+                                    <small>Academic qualification</small>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span>02</span>
+                                <div>
+                                    <strong>Microsoft MCSA</strong>
+                                    <small>Windows Server 2016</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="about-socials">
                             <a
                                 href="https://www.upwork.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Visit Upwork"
+                                className="about-social upwork"
                             >
-                                <FaUpwork className="upwork-icon" />
+                                <span className="social-wordmark">up</span>
                                 Upwork
+                                <span className="social-arrow">↗</span>
                             </a>
 
                             <a
                                 href="https://www.fiverr.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Visit Fiverr"
+                                className="about-social fiverr"
                             >
-                                <SiFiverr className="fiverr-icon" />
+                                <span className="social-wordmark">fi</span>
                                 Fiverr
+                                <span className="social-arrow">↗</span>
                             </a>
                         </div>
-                    </motion.aside>
+                    </motion.div>
+
+                    <motion.div
+                        className="about-highlight"
+                        initial={{ opacity: 0, x: 35 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.8 }}
+                    >
+                        <span className="highlight-number">7+</span>
+                        <h3>Years of experience</h3>
+                        <p>
+                            Working across software development,
+                            databases, servers and IT infrastructure.
+                        </p>
+
+                        <div className="highlight-line" />
+
+                        <div className="highlight-details">
+                            <div>
+                                <strong>Frontend & Full-Stack</strong>
+                                <span>React · JavaScript · APIs</span>
+                            </div>
+
+                            <div>
+                                <strong>Cloud & Backend</strong>
+                                <span>Firebase · Databases</span>
+                            </div>
+
+                            <div>
+                                <strong>Systems Administration</strong>
+                                <span>Windows Server · Linux</span>
+                            </div>
+                        </div>
+                    </motion.div>
                 </div>
 
                 <motion.div
-                    className="about-credentials"
-                    variants={stagger}
+                    className="about-principles"
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    variants={{
+                        visible: {
+                            transition: { staggerChildren: 0.15 }
+                        }
+                    }}
                 >
-                    <motion.div className="credential" variants={fadeUp}>
-                        <span className="credential-icon">7+</span>
-                        <div className="credential-content">
-                            <span className="credential-title">
-                                Years of Experience
+                    {principles.map((item) => (
+                        <motion.div
+                            className="principle-item"
+                            key={item.number}
+                            variants={fadeUp}
+                        >
+                            <span className="principle-number">
+                                {item.number}
                             </span>
-                            <span className="credential-subtitle">
-                                Software &amp; IT
-                            </span>
-                        </div>
-                    </motion.div>
 
-                    <motion.div className="credential" variants={fadeUp}>
-                        <span className="credential-icon">BSc</span>
-                        <div className="credential-content">
-                            <span className="credential-title">
-                                Software Engineering
-                            </span>
-                            <span className="credential-subtitle">
-                                Bachelor's Degree
-                            </span>
-                        </div>
-                    </motion.div>
-
-                    <motion.div className="credential" variants={fadeUp}>
-                        <span className="credential-icon">IT</span>
-                        <div className="credential-content">
-                            <span className="credential-title">
-                                Microsoft MCSA
-                            </span>
-                            <span className="credential-subtitle">
-                                Windows Server Certification
-                            </span>
-                        </div>
-                    </motion.div>
+                            <h3>{item.title}</h3>
+                            <p>{item.description}</p>
+                        </motion.div>
+                    ))}
                 </motion.div>
-
-                <div className="principles-section">
-                    <motion.div
-                        className="principles-heading-row"
-                        variants={stagger}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                    >
-                        <motion.h2
-                            className="principles-heading"
-                            variants={fadeUp}
-                        >
-                            What I <span>do.</span>
-                        </motion.h2>
-
-                        <motion.p
-                            className="principles-intro"
-                            variants={fadeUp}
-                        >
-                            My work brings together application development,
-                            backend integration, and IT infrastructure.
-                        </motion.p>
-                    </motion.div>
-
-                    <motion.div
-                        className="principles-grid"
-                        variants={stagger}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.12 }}
-                    >
-                        {principles.map((item) => (
-                            <motion.article
-                                className="principle-card"
-                                key={item.number}
-                                style={{ "--card-accent": item.accent }}
-                                variants={fadeUp}
-                            >
-                                <div className="principle-top">
-                                    <span className="principle-icon">
-                                        {item.symbol}
-                                    </span>
-
-                                    <span className="principle-number">
-                                        {item.number}
-                                    </span>
-                                </div>
-
-                                <h3 className="principle-title">
-                                    {item.title}
-                                </h3>
-
-                                <p className="principle-description">
-                                    {item.description}
-                                </p>
-                            </motion.article>
-                        ))}
-                    </motion.div>
-                </div>
             </div>
+
+            <style>{`
+                .about-premium {
+                    position: relative;
+                    width: 100%;
+                    overflow: hidden;
+                    padding: 110px 7%;
+                    color: #202b3c;
+                    background:
+                        radial-gradient(
+                            circle at 5% 15%,
+                            rgba(242, 154, 98, 0.13),
+                            transparent 30%
+                        ),
+                        radial-gradient(
+                            circle at 95% 75%,
+                            rgba(22, 143, 145, 0.10),
+                            transparent 32%
+                        ),
+                        linear-gradient(
+                            120deg,
+                            #fff9f0,
+                            #fff1e6 52%,
+                            #f3f8f3
+                        );
+                }
+
+                .about-inner {
+                    max-width: 1240px;
+                    margin: 0 auto;
+                }
+
+                .about-heading {
+                    max-width: 760px;
+                    margin-bottom: 65px;
+                }
+
+                .about-heading h2 {
+                    margin: 0 0 18px;
+                    font-size: clamp(2.6rem, 5vw, 4.6rem);
+                    line-height: 1.08;
+                    font-weight: 850;
+                    letter-spacing: -2.5px;
+                    color: #202b3c;
+                }
+
+                .about-heading h2 span {
+                    color: #ed765d;
+                }
+
+                .about-heading p {
+                    max-width: 600px;
+                    color: #657184;
+                    font-size: 1.1rem;
+                    line-height: 1.8;
+                }
+
+                .about-main {
+                    display: grid;
+                    grid-template-columns: 1.35fr 0.75fr;
+                    gap: 85px;
+                    align-items: center;
+                }
+
+                .about-story h3 {
+                    font-size: 2rem;
+                    font-weight: 800;
+                    margin: 0 0 24px;
+                    color: #202b3c;
+                }
+
+                .about-story > p {
+                    font-size: 1rem;
+                    line-height: 1.95;
+                    color: #586679;
+                    margin-bottom: 19px;
+                }
+
+                .about-education {
+                    display: grid;
+                    gap: 20px;
+                    margin-top: 35px;
+                }
+
+                .about-education > div {
+                    display: flex;
+                    align-items: center;
+                    gap: 17px;
+                }
+
+                .about-education > div > span {
+                    color: #ed765d;
+                    font-weight: 800;
+                    font-size: 1rem;
+                }
+
+                .about-education strong,
+                .about-education small {
+                    display: block;
+                }
+
+                .about-education strong {
+                    color: #263448;
+                    font-size: 0.98rem;
+                }
+
+                .about-education small {
+                    color: #7b8796;
+                    margin-top: 5px;
+                    font-size: 0.84rem;
+                }
+
+                .about-socials {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 14px;
+                    margin-top: 35px;
+                }
+
+                .about-social {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 19px;
+                    border-radius: 9px;
+                    text-decoration: none;
+                    font-size: 0.95rem;
+                    font-weight: 750;
+                    transition: transform 0.25s ease,
+                                box-shadow 0.25s ease;
+                }
+
+                .about-social:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 12px 25px rgba(32, 43, 60, 0.12);
+                }
+
+                .about-social.upwork {
+                    background: #e8f7ef;
+                    color: #10865b;
+                }
+
+                .about-social.fiverr {
+                    background: #e9f8f0;
+                    color: #168a55;
+                }
+
+                .social-wordmark {
+                    font-size: 1.1rem;
+                    font-weight: 900;
+                    letter-spacing: -1px;
+                }
+
+                .social-arrow {
+                    font-size: 1rem;
+                }
+
+                .about-highlight {
+                    padding: 20px 0 20px 35px;
+                    border-left: 2px solid rgba(237, 118, 93, 0.45);
+                }
+
+                .highlight-number {
+                    display: block;
+                    font-size: clamp(5rem, 9vw, 8rem);
+                    line-height: 0.95;
+                    font-weight: 900;
+                    letter-spacing: -7px;
+                    color: #ed765d;
+                }
+
+                .about-highlight h3 {
+                    font-size: 1.45rem;
+                    margin: 16px 0 10px;
+                    color: #263448;
+                    font-weight: 800;
+                }
+
+                .about-highlight > p {
+                    color: #657184;
+                    font-size: 0.98rem;
+                    line-height: 1.8;
+                }
+
+                .highlight-line {
+                    height: 1px;
+                    width: 100%;
+                    background: rgba(32, 43, 60, 0.14);
+                    margin: 30px 0;
+                }
+
+                .highlight-details {
+                    display: grid;
+                    gap: 23px;
+                }
+
+                .highlight-details strong,
+                .highlight-details span {
+                    display: block;
+                }
+
+                .highlight-details strong {
+                    font-size: 0.96rem;
+                    color: #263448;
+                    margin-bottom: 6px;
+                }
+
+                .highlight-details span {
+                    font-size: 0.85rem;
+                    color: #7b8796;
+                }
+
+                .about-principles {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 45px;
+                    margin-top: 115px;
+                    padding-top: 45px;
+                    border-top: 1px solid rgba(32, 43, 60, 0.13);
+                }
+
+                .principle-number {
+                    display: inline-block;
+                    color: #168f91;
+                    font-weight: 850;
+                    font-size: 1rem;
+                    margin-bottom: 18px;
+                }
+
+                .principle-item h3 {
+                    font-size: 1.2rem;
+                    font-weight: 800;
+                    line-height: 1.4;
+                    margin: 0 0 13px;
+                    color: #263448;
+                }
+
+                .principle-item p {
+                    font-size: 0.94rem;
+                    line-height: 1.85;
+                    color: #657184;
+                    margin: 0;
+                }
+
+                @media (max-width: 900px) {
+                    .about-main {
+                        grid-template-columns: 1fr;
+                        gap: 55px;
+                    }
+
+                    .about-highlight {
+                        max-width: 550px;
+                    }
+
+                    .about-principles {
+                        gap: 30px;
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    .about-premium {
+                        padding: 75px 6%;
+                    }
+
+                    .about-heading {
+                        margin-bottom: 45px;
+                    }
+
+                    .about-heading h2 {
+                        letter-spacing: -1.5px;
+                    }
+
+                    .about-story h3 {
+                        font-size: 1.7rem;
+                    }
+
+                    .about-principles {
+                        grid-template-columns: 1fr;
+                        gap: 35px;
+                        margin-top: 75px;
+                    }
+
+                    .about-highlight {
+                        padding-left: 22px;
+                    }
+
+                    .highlight-number {
+                        font-size: 6rem;
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .about-premium *,
+                    .about-premium *::before,
+                    .about-premium *::after {
+                        animation-duration: 0.01ms !important;
+                        transition-duration: 0.01ms !important;
+                    }
+                }
+            `}</style>
         </section>
     );
 };
+
+export default About;
