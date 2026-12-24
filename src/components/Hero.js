@@ -29,8 +29,8 @@ export const Hero = ({ setResumeModal }) => {
         hidden: {},
         visible: {
             transition: {
-                staggerChildren: 0.18,
-                delayChildren: 0.5,
+                staggerChildren: 0.16,
+                delayChildren: 0.35,
             },
         },
     };
@@ -38,64 +38,86 @@ export const Hero = ({ setResumeModal }) => {
     const wordAnimation = {
         hidden: {
             opacity: 0,
-            y: 60,
-            rotateX: -45,
-            scale: 0.92,
-            filter: 'blur(8px)',
+            y: 35,
+            filter: 'blur(5px)',
         },
         visible: {
             opacity: 1,
             y: 0,
-            rotateX: 0,
-            scale: 1,
             filter: 'blur(0px)',
             transition: {
-                duration: 0.9,
-                ease: [0.16, 1, 0.3, 1],
+                duration: 0.85,
+                ease: [0.22, 1, 0.36, 1],
             },
         },
     };
 
     return (
         <section className="hero-premium">
-
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Allura&display=swap');
 
                 .hero-premium {
-                    --ink: #14234a;
-                    --blue: #315eea;
-                    --purple: #8754ed;
-                    --cyan: #16b9d8;
+                    --hero-ink: #202b3c;
+                    --hero-text: #526174;
+                    --hero-muted: #778397;
+                    --hero-coral: #ed765d;
+                    --hero-orange: #f29a62;
+                    --hero-teal: #168f91;
+                    --hero-blue: #4268c9;
 
                     position: relative;
                     isolation: isolate;
-                    width: 100%;
-                    min-height: 790px;
-                    overflow: hidden;
                     display: flex;
                     align-items: center;
-                    padding: 105px 7% 90px;
+                    width: 100%;
+                    min-height: 760px;
+                    padding: 95px 7% 85px;
+                    overflow: hidden;
                     background:
-                        radial-gradient(ellipse at 78% 45%, rgba(107,139,255,.16), transparent 38%),
-                        radial-gradient(ellipse at 8% 12%, rgba(255,170,215,.23), transparent 35%),
-                        linear-gradient(125deg, #ffffff 0%, #f1f2ff 48%, #eaf7ff 100%);
+                        radial-gradient(ellipse at 83% 20%, rgba(255, 190, 153, .42), transparent 34%),
+                        radial-gradient(ellipse at 8% 80%, rgba(126, 205, 194, .25), transparent 35%),
+                        linear-gradient(120deg, #fff9f0 0%, #fff1e6 48%, #f3f8f3 100%);
                     font-family: 'DM Sans', sans-serif;
                 }
 
-                .hero-premium * {
+                .hero-premium *,
+                .hero-premium *::before,
+                .hero-premium *::after {
                     box-sizing: border-box;
                 }
 
                 .hero-premium::before {
                     content: '';
                     position: absolute;
-                    inset: 0;
                     z-index: -1;
-                    opacity: .18;
-                    background-image: radial-gradient(#7185c9 .7px, transparent .7px);
-                    background-size: 25px 25px;
-                    pointer-events: none;
+                    width: 480px;
+                    height: 480px;
+                    top: -220px;
+                    right: 20%;
+                    border-radius: 50%;
+                    background: rgba(255, 180, 139, .22);
+                    filter: blur(70px);
+                    animation: heroGlow 12s ease-in-out infinite alternate;
+                }
+
+                .hero-premium::after {
+                    content: '';
+                    position: absolute;
+                    z-index: -1;
+                    width: 380px;
+                    height: 380px;
+                    bottom: -180px;
+                    right: -80px;
+                    border-radius: 50%;
+                    background: rgba(76, 173, 157, .18);
+                    filter: blur(75px);
+                    animation: heroGlow 15s ease-in-out infinite alternate-reverse;
+                }
+
+                @keyframes heroGlow {
+                    from { transform: translate3d(0, 0, 0) scale(1); }
+                    to { transform: translate3d(-35px, 35px, 0) scale(1.15); }
                 }
 
                 .hero-layout {
@@ -105,103 +127,96 @@ export const Hero = ({ setResumeModal }) => {
                     display: grid;
                     grid-template-columns: 1.08fr .92fr;
                     align-items: center;
-                    gap: 35px;
+                    gap: 45px;
                 }
 
                 .hero-copy {
                     position: relative;
-                    z-index: 4;
-                    padding: 20px 0 20px 2%;
+                    z-index: 2;
+                    padding: 15px 0;
                 }
 
                 .hero-index {
                     display: flex;
                     align-items: center;
-                    gap: 13px;
-                    margin-bottom: 24px;
-                    color: #586b9d;
+                    gap: 12px;
+                    margin-bottom: 27px;
+                    color: #687568;
                     font-size: 11px;
-                    font-weight: 900;
-                    letter-spacing: 3px;
-                    text-transform: uppercase;
+                    font-weight: 800;
+                    letter-spacing: 2.4px;
                 }
 
                 .hero-index-line {
-                    width: 43px;
+                    width: 37px;
                     height: 3px;
-                    border-radius: 10px;
-                    background: linear-gradient(90deg, #315eea, #9b58ed, #18bfd7);
+                    border-radius: 5px;
+                    background: linear-gradient(90deg, var(--hero-coral), var(--hero-orange));
                 }
 
                 .hero-hello {
-                    margin: 0 0 -12px 4px;
-                    color: #56658a;
+                    margin: 0 0 -10px 3px;
+                    color: #5c6877;
                     font-size: clamp(17px, 2vw, 22px);
-                    font-weight: 700;
-                    letter-spacing: -.5px;
+                    font-weight: 600;
                 }
 
                 .hero-signature {
                     display: block;
                     width: fit-content;
-                    position: relative;
-                    z-index: 2;
-                    margin: 0 0 1px -5px;
-                    color: #4165e9;
-                    background: linear-gradient(110deg, #345ce5, #9355e9, #16aaca);
+                    margin: 0 0 2px -4px;
+                    color: var(--hero-coral);
+                    background: linear-gradient(100deg, #e56f58, #ed9560 65%, #168f91);
                     background-clip: text;
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     font-family: 'Allura', cursive;
-                    font-size: clamp(76px, 9vw, 125px);
+                    font-size: clamp(76px, 9vw, 122px);
                     font-weight: 400;
-                    line-height: 1.08;
-                    letter-spacing: -2px;
-                    filter: drop-shadow(0 8px 15px rgba(78,103,204,.12));
+                    line-height: 1.12;
+                    letter-spacing: -1px;
+                    filter: drop-shadow(0 7px 12px rgba(193, 105, 77, .10));
                 }
 
                 .hero-title-wrap {
                     overflow: visible;
-                    perspective: 1000px;
+                    perspective: 900px;
                 }
 
                 .hero-main-title {
                     margin: 13px 0 0;
-                    color: var(--ink);
+                    color: var(--hero-ink);
                     font-family: 'Manrope', sans-serif;
-                    font-size: clamp(43px, 5.25vw, 76px);
+                    font-size: clamp(42px, 5.1vw, 73px);
                     font-weight: 900;
-                    letter-spacing: -4.2px;
-                    line-height: 1.07;
-                    transform-style: preserve-3d;
+                    letter-spacing: -3.8px;
+                    line-height: 1.08;
                 }
 
                 .hero-title-line {
                     display: block;
                     white-space: nowrap;
-                    overflow: visible;
                     transform-style: preserve-3d;
                 }
 
                 .hero-title-line:last-child {
                     color: transparent;
-                    background: linear-gradient(100deg, #315eea 0%, #8754ed 48%, #11aeca 100%);
+                    background: linear-gradient(100deg, #e66f58 0%, #ed9560 48%, #168f91 100%);
                     background-clip: text;
                     -webkit-background-clip: text;
-                    filter: drop-shadow(0 7px 16px rgba(94,88,216,.12));
                 }
 
                 .hero-title-line:nth-child(2) {
-                    color: #273b70;
+                    color: #35465a;
                 }
 
-                /* ROTATING PROFESSIONAL ROLE */
+                /* ROTATING ROLE */
 
                 .hero-role {
                     display: flex;
                     align-items: center;
-                    min-height: 48px;
-                    margin-top: 15px;
+                    min-height: 45px;
+                    margin-top: 20px;
                     perspective: 700px;
                 }
 
@@ -210,48 +225,41 @@ export const Hero = ({ setResumeModal }) => {
                     align-items: center;
                     gap: 10px;
                     max-width: 100%;
-                    padding: 10px 15px;
+                    padding: 9px 0;
                     overflow: hidden;
-                    border: 1px solid rgba(91,112,195,.17);
-                    border-radius: 10px;
-                    background: rgba(255,255,255,.72);
-                    box-shadow: 0 7px 22px rgba(62,88,160,.07);
-                    backdrop-filter: blur(12px);
                 }
 
                 .hero-role-indicator {
-                    width: 8px;
-                    height: 8px;
-                    flex: 0 0 8px;
-                    background: #16b9d8;
-                    box-shadow: 0 0 10px rgba(22,185,216,.5);
+                    width: 9px;
+                    height: 9px;
+                    flex: 0 0 9px;
+                    border-radius: 50%;
+                    background: var(--hero-teal);
+                    box-shadow: 0 0 0 5px rgba(22, 143, 145, .12);
                 }
 
                 .hero-role-text {
                     display: inline-block;
-                    color: transparent;
-                    background: linear-gradient(90deg, #315eea, #8754ed, #16aaca);
-                    background-clip: text;
-                    -webkit-background-clip: text;
+                    color: #16817f;
                     font-size: clamp(11px, 1.1vw, 14px);
                     font-weight: 900;
-                    letter-spacing: 1.5px;
+                    letter-spacing: 1.2px;
                     text-transform: uppercase;
                     white-space: nowrap;
                 }
 
                 .hero-description {
-                    max-width: 535px;
-                    margin: 26px 0 0;
-                    color: #65738f;
+                    max-width: 540px;
+                    margin: 22px 0 0;
+                    color: var(--hero-text);
                     font-size: 15px;
                     font-weight: 500;
-                    line-height: 1.95;
+                    line-height: 1.9;
                 }
 
                 .hero-description strong {
-                    color: #253d76;
-                    font-weight: 900;
+                    color: #293c4d;
+                    font-weight: 800;
                 }
 
                 /* BUTTONS */
@@ -260,8 +268,8 @@ export const Hero = ({ setResumeModal }) => {
                     display: flex;
                     align-items: center;
                     flex-wrap: wrap;
-                    gap: 16px;
-                    margin-top: 32px;
+                    gap: 17px;
+                    margin-top: 31px;
                 }
 
                 .hero-resume-link {
@@ -273,27 +281,25 @@ export const Hero = ({ setResumeModal }) => {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 13px;
-                    min-height: 59px;
-                    padding: 0 27px;
+                    gap: 12px;
+                    min-height: 57px;
+                    padding: 0 26px;
                     overflow: hidden;
-                    border: 1px solid rgba(255,255,255,.4);
-                    border-radius: 14px;
-                    color: white;
-                    background: linear-gradient(110deg, #315eea, #7651e8 55%, #9b54dc);
-                    box-shadow:
-                        0 13px 28px rgba(76,99,211,.25),
-                        inset 0 1px 0 rgba(255,255,255,.3);
+                    border: 0;
+                    border-radius: 12px;
+                    color: #fff;
+                    background: linear-gradient(110deg, #e76f58, #ed895f);
+                    box-shadow: 0 10px 24px rgba(218, 112, 83, .24);
                     font-family: 'DM Sans', sans-serif;
                     font-size: 14px;
-                    font-weight: 900;
+                    font-weight: 800;
                     cursor: pointer;
                     transition: transform .3s ease, box-shadow .3s ease;
                 }
 
                 .hero-resume-button:hover {
                     transform: translateY(-4px);
-                    box-shadow: 0 18px 35px rgba(76,99,211,.32);
+                    box-shadow: 0 15px 30px rgba(218, 112, 83, .32);
                 }
 
                 .hero-resume-button span,
@@ -306,26 +312,26 @@ export const Hero = ({ setResumeModal }) => {
                     display: inline-flex;
                     align-items: center;
                     gap: 10px;
-                    padding: 14px 5px;
-                    color: #354b7c;
+                    padding: 13px 5px;
+                    color: #344b5b;
                     text-decoration: none;
                     font-size: 14px;
-                    font-weight: 900;
+                    font-weight: 800;
                     transition: color .3s ease, gap .3s ease;
                 }
 
                 .hero-contact-link:hover {
-                    gap: 17px;
-                    color: #8155e7;
+                    gap: 16px;
+                    color: var(--hero-teal);
                 }
 
                 .hero-contact-link span {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    width: 29px;
-                    height: 29px;
-                    border: 1px solid rgba(91,111,179,.3);
+                    width: 30px;
+                    height: 30px;
+                    border: 1px solid rgba(22, 143, 145, .35);
                     border-radius: 50%;
                     font-size: 17px;
                     transition: transform .3s ease, background .3s ease, color .3s ease;
@@ -333,26 +339,26 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-contact-link:hover span {
                     transform: rotate(45deg);
-                    color: white;
-                    background: #7857e6;
+                    color: #fff;
+                    background: var(--hero-teal);
                 }
 
-                /* EXPERIENCE STATS */
+                /* EXPERIENCE */
 
                 .hero-proof {
                     display: flex;
                     align-items: center;
                     flex-wrap: wrap;
                     gap: 0;
-                    margin-top: 47px;
-                    padding-top: 23px;
-                    border-top: 1px solid rgba(91,108,150,.19);
+                    margin-top: 43px;
+                    padding-top: 22px;
+                    border-top: 1px solid rgba(68, 86, 91, .17);
                 }
 
                 .hero-proof-item {
                     min-width: 125px;
-                    padding: 0 25px;
-                    border-right: 1px solid rgba(91,108,150,.19);
+                    padding: 0 22px;
+                    border-right: 1px solid rgba(68, 86, 91, .17);
                 }
 
                 .hero-proof-item:first-child {
@@ -365,28 +371,28 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-proof-number {
                     display: block;
-                    color: #263d77;
+                    color: #293e4c;
                     font-family: 'Manrope', sans-serif;
-                    font-size: 25px;
+                    font-size: 24px;
                     font-weight: 900;
-                    letter-spacing: -1px;
+                    letter-spacing: -.8px;
                 }
 
                 .hero-proof-label {
                     display: block;
-                    margin-top: 4px;
-                    color: #8591aa;
+                    margin-top: 5px;
+                    color: #687b7b;
                     font-size: 10px;
-                    font-weight: 900;
-                    letter-spacing: 1.2px;
+                    font-weight: 800;
+                    letter-spacing: 1px;
                     text-transform: uppercase;
                 }
 
-                /* STATIC RECTANGULAR IMAGE */
+                /* IMAGE - CLEAN PRESENTATION, NO DECORATIVE FRAME */
 
                 .hero-visual {
                     position: relative;
-                    min-height: 590px;
+                    min-height: 570px;
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -394,64 +400,27 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-image-frame {
                     position: relative;
-                    z-index: 2;
-                    width: min(88%, 490px);
-                    height: 490px;
+                    width: min(88%, 480px);
+                    height: 500px;
                     overflow: hidden;
-                    border-radius: 24px;
-                    background: #e8edff;
-                    border: 1px solid rgba(255,255,255,.95);
-                    box-shadow:
-                        0 25px 65px rgba(63,83,157,.17),
-                        0 0 0 7px rgba(255,255,255,.48);
+                    border-radius: 28px;
+                    background: #f0e6dc;
+                    box-shadow: 0 25px 55px rgba(85, 75, 62, .16);
+                    transform: rotate(1.5deg);
+                    transition: transform .5s ease, box-shadow .5s ease;
+                }
+
+                .hero-image-frame:hover {
+                    transform: rotate(0deg) translateY(-5px);
+                    box-shadow: 0 32px 65px rgba(85, 75, 62, .20);
                 }
 
                 .hero-image-frame img {
+                    display: block;
                     width: 100%;
                     height: 100%;
-                    display: block;
                     object-fit: cover;
                     object-position: center;
-                }
-
-                /* STATIC APPROACH CARD */
-
-                .hero-floating-note {
-                    position: absolute;
-                    z-index: 4;
-                    right: -1%;
-                    bottom: 12%;
-                    padding: 17px 21px;
-                    border: 1px solid rgba(255,255,255,.95);
-                    border-radius: 14px;
-                    background: rgba(255,255,255,.94);
-                    box-shadow: 0 15px 40px rgba(59,75,130,.13);
-                }
-
-                .hero-floating-note small {
-                    display: block;
-                    margin-bottom: 5px;
-                    color: #8390b1;
-                    font-size: 9px;
-                    font-weight: 900;
-                    letter-spacing: 1.8px;
-                }
-
-                .hero-floating-note strong {
-                    color: #293e78;
-                    font-size: 14px;
-                    font-weight: 900;
-                }
-
-                .hero-side-label {
-                    position: absolute;
-                    top: 18%;
-                    right: -2%;
-                    color: #8491b8;
-                    font-size: 10px;
-                    font-weight: 900;
-                    letter-spacing: 3px;
-                    writing-mode: vertical-rl;
                 }
 
                 .hero-scroll-indicator {
@@ -460,29 +429,19 @@ export const Hero = ({ setResumeModal }) => {
                     left: 7%;
                     display: flex;
                     align-items: center;
-                    gap: 12px;
-                    color: #8390ad;
+                    gap: 11px;
+                    color: #718078;
                     font-size: 9px;
-                    font-weight: 900;
-                    letter-spacing: 2px;
+                    font-weight: 800;
+                    letter-spacing: 1.8px;
                 }
 
                 .hero-scroll-indicator i {
                     display: block;
-                    width: 35px;
+                    width: 32px;
                     height: 2px;
                     border-radius: 5px;
-                    background: linear-gradient(90deg, #315eea, #9b58ed);
-                }
-
-                .hero-bottom-mark {
-                    position: absolute;
-                    right: 7%;
-                    bottom: 30px;
-                    color: rgba(66,87,145,.48);
-                    font-size: 10px;
-                    font-weight: 900;
-                    letter-spacing: 3px;
+                    background: linear-gradient(90deg, #e76f58, #168f91);
                 }
 
                 /* TABLET */
@@ -495,7 +454,7 @@ export const Hero = ({ setResumeModal }) => {
 
                     .hero-layout {
                         grid-template-columns: 1fr .85fr;
-                        gap: 5px;
+                        gap: 15px;
                     }
 
                     .hero-main-title {
@@ -507,12 +466,12 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-visual {
-                        min-height: 510px;
+                        min-height: 490px;
                     }
 
                     .hero-proof-item {
                         min-width: 105px;
-                        padding: 0 15px;
+                        padding: 0 13px;
                     }
                 }
 
@@ -521,12 +480,12 @@ export const Hero = ({ setResumeModal }) => {
                 @media (max-width: 760px) {
                     .hero-premium {
                         min-height: auto;
-                        padding: 95px 7% 85px;
+                        padding: 85px 7% 75px;
                     }
 
                     .hero-layout {
                         grid-template-columns: 1fr;
-                        gap: 10px;
+                        gap: 18px;
                     }
 
                     .hero-copy {
@@ -542,8 +501,8 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-main-title {
-                        font-size: clamp(43px, 10vw, 66px);
-                        letter-spacing: -2.8px;
+                        font-size: clamp(42px, 9.5vw, 65px);
+                        letter-spacing: -2.5px;
                     }
 
                     .hero-description {
@@ -552,32 +511,23 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-visual {
-                        min-height: 490px;
-                        margin-top: 12px;
+                        min-height: 450px;
+                        margin-top: 5px;
                     }
 
                     .hero-image-frame {
                         width: min(88%, 400px);
-                        height: 430px;
+                        height: 420px;
                     }
 
-                    .hero-floating-note {
-                        right: 0;
-                        bottom: 7%;
-                    }
-
-                    .hero-side-label {
-                        right: 1%;
-                    }
-
-                    .hero-bottom-mark {
-                        display: none;
+                    .hero-scroll-indicator {
+                        bottom: 20px;
                     }
                 }
 
                 @media (max-width: 450px) {
                     .hero-premium {
-                        padding: 82px 6% 75px;
+                        padding: 75px 6% 70px;
                     }
 
                     .hero-hello {
@@ -589,22 +539,17 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-main-title {
-                        font-size: clamp(38px, 10.2vw, 46px);
-                        letter-spacing: -2px;
+                        font-size: clamp(36px, 9.7vw, 45px);
+                        letter-spacing: -1.8px;
                     }
 
                     .hero-role {
-                        min-height: 44px;
-                    }
-
-                    .hero-role-label {
-                        padding: 9px 11px;
-                        gap: 7px;
+                        min-height: 42px;
                     }
 
                     .hero-role-text {
                         font-size: 9px;
-                        letter-spacing: .7px;
+                        letter-spacing: .6px;
                     }
 
                     .hero-description {
@@ -617,8 +562,8 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-resume-button {
-                        min-height: 53px;
-                        padding: 0 18px;
+                        min-height: 52px;
+                        padding: 0 17px;
                         font-size: 13px;
                     }
 
@@ -627,46 +572,46 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-proof {
-                        margin-top: 35px;
+                        margin-top: 32px;
                     }
 
                     .hero-proof-item {
                         min-width: 0;
                         flex: 1;
-                        padding: 0 9px;
+                        padding: 0 8px;
                     }
 
                     .hero-proof-number {
-                        font-size: 19px;
+                        font-size: 18px;
                     }
 
                     .hero-proof-label {
                         font-size: 8px;
-                        letter-spacing: .7px;
+                        letter-spacing: .5px;
                     }
 
                     .hero-visual {
-                        min-height: 390px;
+                        min-height: 365px;
                     }
 
                     .hero-image-frame {
                         width: 90%;
-                        height: 350px;
-                        border-radius: 18px;
+                        height: 345px;
+                        border-radius: 21px;
                     }
 
-                    .hero-floating-note {
-                        right: -3px;
-                        bottom: 2%;
-                        padding: 13px 15px;
+                    .hero-scroll-indicator {
+                        font-size: 8px;
+                    }
+                }
+
+                @media (max-width: 360px) {
+                    .hero-main-title {
+                        font-size: 34px;
                     }
 
-                    .hero-floating-note strong {
-                        font-size: 12px;
-                    }
-
-                    .hero-side-label {
-                        display: none;
+                    .hero-proof-number {
+                        font-size: 16px;
                     }
                 }
 
@@ -682,15 +627,15 @@ export const Hero = ({ setResumeModal }) => {
 
             <div className="hero-layout">
 
-                {/* LEFT: TYPOGRAPHY */}
+                {/* LEFT SIDE */}
 
                 <div className="hero-copy">
 
                     <motion.div
                         className="hero-index"
-                        initial={{ opacity: 0, x: -25 }}
+                        initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
+                        transition={{ duration: 0.7 }}
                     >
                         <span className="hero-index-line" />
                         <span>SOFTWARE · SYSTEMS · ENGINEERING</span>
@@ -698,20 +643,20 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.p
                         className="hero-hello"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.25 }}
+                        transition={{ duration: 0.7, delay: 0.2 }}
                     >
                         Hello, I'm
                     </motion.p>
 
                     <motion.span
                         className="hero-signature"
-                        initial={{ opacity: 0, y: 35, rotate: -9 }}
-                        animate={{ opacity: 1, y: 0, rotate: -4 }}
+                        initial={{ opacity: 0, y: 25, rotate: -5 }}
+                        animate={{ opacity: 1, y: 0, rotate: -2 }}
                         transition={{
-                            duration: 1.2,
-                            delay: 0.4,
+                            duration: 1,
+                            delay: 0.35,
                             ease: [0.22, 1, 0.36, 1],
                         }}
                     >
@@ -729,10 +674,7 @@ export const Hero = ({ setResumeModal }) => {
                                 <span className="hero-title-line" key={index}>
                                     <motion.span
                                         variants={wordAnimation}
-                                        style={{
-                                            display: 'inline-block',
-                                            transformOrigin: 'center bottom',
-                                        }}
+                                        style={{ display: 'inline-block' }}
                                     >
                                         {word}
                                     </motion.span>
@@ -742,10 +684,7 @@ export const Hero = ({ setResumeModal }) => {
                             <span className="hero-title-line">
                                 <motion.span
                                     variants={wordAnimation}
-                                    style={{
-                                        display: 'inline-block',
-                                        transformOrigin: 'center bottom',
-                                    }}
+                                    style={{ display: 'inline-block' }}
                                 >
                                     Engineer.
                                 </motion.span>
@@ -757,9 +696,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.div
                         className="hero-role"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.6 }}
+                        transition={{ duration: 0.7, delay: 1.3 }}
                     >
                         <div className="hero-role-label">
                             <span className="hero-role-indicator" />
@@ -768,28 +707,10 @@ export const Hero = ({ setResumeModal }) => {
                                 <motion.span
                                     key={activeRole}
                                     className="hero-role-text"
-                                    initial={{
-                                        opacity: 0,
-                                        rotateX: 90,
-                                        y: 18,
-                                        filter: 'blur(5px)',
-                                    }}
-                                    animate={{
-                                        opacity: 1,
-                                        rotateX: 0,
-                                        y: 0,
-                                        filter: 'blur(0px)',
-                                    }}
-                                    exit={{
-                                        opacity: 0,
-                                        rotateX: -90,
-                                        y: -18,
-                                        filter: 'blur(5px)',
-                                    }}
-                                    transition={{
-                                        duration: 0.55,
-                                        ease: [0.22, 1, 0.36, 1],
-                                    }}
+                                    initial={{ opacity: 0, y: 12, filter: 'blur(3px)' }}
+                                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                                    exit={{ opacity: 0, y: -12, filter: 'blur(3px)' }}
+                                    transition={{ duration: 0.4, ease: 'easeOut' }}
                                 >
                                     {rotatingRoles[activeRole]}
                                 </motion.span>
@@ -799,9 +720,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.p
                         className="hero-description"
-                        initial={{ opacity: 0, y: 25 }}
+                        initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.8 }}
+                        transition={{ duration: 0.7, delay: 1.5 }}
                     >
                         I build <strong>scalable software applications</strong> and
                         reliable IT infrastructure, combining software engineering,
@@ -813,9 +734,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.div
                         className="hero-actions"
-                        initial={{ opacity: 0, y: 25 }}
+                        initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 2 }}
+                        transition={{ duration: 0.7, delay: 1.7 }}
                     >
                         <a
                             className="hero-resume-link"
@@ -850,9 +771,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.div
                         className="hero-proof"
-                        initial={{ opacity: 0, y: 25 }}
+                        initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 2.2 }}
+                        transition={{ duration: 0.7, delay: 1.9 }}
                     >
                         <div className="hero-proof-item">
                             <span className="hero-proof-number">7+</span>
@@ -872,37 +793,31 @@ export const Hero = ({ setResumeModal }) => {
 
                 </div>
 
-                {/* RIGHT: STATIC RECTANGULAR IMAGE */}
+                {/* RIGHT SIDE IMAGE */}
 
-                <div className="hero-visual">
-
+                <motion.div
+                    className="hero-visual"
+                    initial={{ opacity: 0, x: 35, scale: 0.97 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    transition={{
+                        duration: 1,
+                        delay: 0.5,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
+                >
                     <div className="hero-image-frame">
                         <img
                             src={hero5}
                             alt="Fereja Wale - DevOps, Systems and Full-Stack Software Engineer"
                         />
                     </div>
-
-                    <div className="hero-floating-note">
-                        <small>MY APPROACH</small>
-                        <strong>Build. Automate. Innovate.</strong>
-                    </div>
-
-                    <span className="hero-side-label">
-                        ENGINEERING THE DIGITAL WORLD
-                    </span>
-
-                </div>
+                </motion.div>
 
             </div>
 
             <div className="hero-scroll-indicator">
                 <i />
                 SCROLL TO EXPLORE
-            </div>
-
-            <div className="hero-bottom-mark">
-                PORTFOLIO · 2026
             </div>
 
         </section>
