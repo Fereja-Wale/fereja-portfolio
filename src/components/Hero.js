@@ -1,28 +1,11 @@
 
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-const roles = [
-    'DevOps & Deployment Practices',
-    'Full-Stack Development',
-    'Systems & Server Administration',
-    'Backend & API Integration',
-    'Software Engineering & Infrastructure'
-];
-
 export const Hero = ({ setResumeModal }) => {
-    const [roleIndex, setRoleIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-        }, 3000);
-
-        return () => clearInterval(interval);
-    }, []);
 
     const handleResume = () => {
         if (setResumeModal) {
@@ -99,25 +82,13 @@ export const Hero = ({ setResumeModal }) => {
                         </p>
                     </motion.div>
 
-                    {/* ROTATING EXPERTISE */}
+                    {/* STATIC PROFESSIONAL EXPERTISE */}
                     <div className="hero-role-wrapper">
                         <span className="hero-role-indicator" />
 
-                        <AnimatePresence mode="wait">
-                            <motion.p
-                                key={roleIndex}
-                                className="hero-rotating-role"
-                                initial={{ opacity: 0, y: 7 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -7 }}
-                                transition={{
-                                    duration: 0.35,
-                                    ease: 'easeInOut'
-                                }}
-                            >
-                                {roles[roleIndex]}
-                            </motion.p>
-                        </AnimatePresence>
+                        <p className="hero-rotating-role">
+                            Software Engineering & Infrastructure
+                        </p>
                     </div>
 
                     {/* DESCRIPTION */}
@@ -223,6 +194,7 @@ export const Hero = ({ setResumeModal }) => {
                     overflow: hidden;
                     display: flex;
                     align-items: center;
+
                     background: linear-gradient(
                         112deg,
                         #06152f 0%,
@@ -230,6 +202,7 @@ export const Hero = ({ setResumeModal }) => {
                         #164b91 76%,
                         #2365b8 100%
                     );
+
                     border: none;
                     box-sizing: border-box;
                 }
@@ -239,6 +212,7 @@ export const Hero = ({ setResumeModal }) => {
                     inset: 0;
                     z-index: -1;
                     pointer-events: none;
+
                     background:
                         radial-gradient(
                             ellipse at 76% 48%,
@@ -259,10 +233,12 @@ export const Hero = ({ setResumeModal }) => {
                     margin: 0 auto;
                     padding: 75px 6%;
                     box-sizing: border-box;
+
                     display: grid;
                     grid-template-columns:
                         minmax(0, 1.05fr)
                         minmax(0, .95fr);
+
                     align-items: center;
                     gap: 35px;
                 }
@@ -284,6 +260,7 @@ export const Hero = ({ setResumeModal }) => {
                     align-items: center;
                     gap: 12px;
                     margin-bottom: 27px;
+
                     color: #c1d9f1;
                     font-size: .68rem;
                     font-weight: 800;
@@ -294,6 +271,7 @@ export const Hero = ({ setResumeModal }) => {
                     width: 38px;
                     height: 3px;
                     flex-shrink: 0;
+
                     background: linear-gradient(
                         90deg,
                         #f0a36e,
@@ -323,12 +301,14 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-name span {
                     display: inline-block;
+
                     background: linear-gradient(
                         105deg,
                         #ffad79 5%,
                         #f4c18e 45%,
                         #54e6d2 100%
                     );
+
                     -webkit-background-clip: text;
                     background-clip: text;
                     color: transparent;
@@ -336,7 +316,6 @@ export const Hero = ({ setResumeModal }) => {
 
                 /* =====================================
                    PROFESSIONAL TITLE
-                   CLEAN AND STABLE — NO 3D EFFECT
                 ===================================== */
 
                 .hero-title {
@@ -344,6 +323,7 @@ export const Hero = ({ setResumeModal }) => {
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 1px;
+
                     font-size: clamp(2rem, 3.5vw, 3.3rem);
                     font-weight: 900;
                     line-height: 1.16;
@@ -365,6 +345,7 @@ export const Hero = ({ setResumeModal }) => {
                     flex-wrap: wrap;
                     gap: 10px;
                     margin: 13px 0 0;
+
                     color: #d1e9ff;
                     font-size: .86rem;
                     font-weight: 650;
@@ -377,7 +358,7 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   ROTATING EXPERTISE
+                   STATIC PROFESSIONAL EXPERTISE
                 ===================================== */
 
                 .hero-role-wrapper {
@@ -393,6 +374,7 @@ export const Hero = ({ setResumeModal }) => {
                     height: 7px;
                     flex-shrink: 0;
                     border-radius: 50%;
+
                     background: #00e5ed;
                     box-shadow: 0 0 9px rgba(0, 229, 237, .55);
                 }
@@ -403,6 +385,11 @@ export const Hero = ({ setResumeModal }) => {
                     font-size: .9rem;
                     font-weight: 750;
                     letter-spacing: .2px;
+
+                    opacity: 1;
+                    transform: none;
+                    animation: none !important;
+                    transition: none !important;
                 }
 
                 /* =====================================
@@ -412,6 +399,7 @@ export const Hero = ({ setResumeModal }) => {
                 .hero-description {
                     max-width: 560px;
                     margin: 16px 0 24px;
+
                     color: #bdcce0;
                     font-size: .9rem;
                     line-height: 1.85;
@@ -432,17 +420,21 @@ export const Hero = ({ setResumeModal }) => {
                 .hero-resume-button,
                 .hero-contact-button {
                     min-height: 48px;
+
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
                     gap: 13px;
+
                     padding: 0 22px;
                     border-radius: 5px;
+
                     font-family: inherit;
                     font-size: .88rem;
                     font-weight: 750;
                     text-decoration: none;
                     cursor: pointer;
+
                     transition:
                         transform .25s ease,
                         background .25s ease,
@@ -452,12 +444,15 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-resume-button {
                     border: 1px solid #00d9ec;
+
                     background: linear-gradient(
                         110deg,
                         #08a9d3,
                         #2468cb
                     );
+
                     color: white;
+
                     box-shadow: 0 5px 22px rgba(0, 190, 230, .2);
                 }
 
@@ -526,10 +521,12 @@ export const Hero = ({ setResumeModal }) => {
                     position: relative;
                     width: 100%;
                     min-width: 0;
+
                     display: flex;
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
+
                     overflow: visible;
                 }
 
@@ -537,35 +534,44 @@ export const Hero = ({ setResumeModal }) => {
                     position: absolute;
                     width: 90%;
                     height: 80%;
+
                     background: rgba(0, 190, 255, .20);
                     filter: blur(85px);
                     border-radius: 50%;
+
                     pointer-events: none;
                 }
 
                 .hero-reference-image {
                     position: relative;
                     z-index: 1;
+
                     display: block;
                     width: 115%;
                     max-width: 720px;
                     height: auto;
+
                     object-fit: contain;
+
                     border: none;
                     outline: none;
                     border-radius: 0;
                     box-shadow: none;
                     transform: none;
+
                     mix-blend-mode: screen;
                 }
 
                 .hero-image-caption {
                     position: relative;
                     z-index: 2;
+
                     display: flex;
                     align-items: center;
                     gap: 9px;
+
                     margin-top: 18px;
+
                     color: #c1ddf3;
                     font-size: .62rem;
                     font-weight: 800;
@@ -576,6 +582,7 @@ export const Hero = ({ setResumeModal }) => {
                     width: 7px;
                     height: 7px;
                     border-radius: 50%;
+
                     background: #00e5ed;
                     box-shadow: 0 0 10px rgba(0, 229, 237, .8);
                 }
@@ -712,19 +719,6 @@ export const Hero = ({ setResumeModal }) => {
                     .hero-image-caption {
                         font-size: .53rem;
                         letter-spacing: 1px;
-                    }
-                }
-
-                /* =====================================
-                   REDUCED MOTION
-                ===================================== */
-
-                @media (prefers-reduced-motion: reduce) {
-                    .hero-reference *,
-                    .hero-reference *::before,
-                    .hero-reference *::after {
-                        animation-duration: .01ms !important;
-                        transition-duration: .01ms !important;
                     }
                 }
 
