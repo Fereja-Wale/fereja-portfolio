@@ -5,14 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-export const Hero = ({ setResumeModal }) => {
-    const roles = [
-        'Software Engineering & Infrastructure',
-        'Full-Stack Development',
-        'Systems & Server Administration',
-        'Backend & API Integration'
-    ];
+const roles = [
+    'Full-Stack Development',
+    'Systems & Server Administration',
+    'Backend & API Integration',
+    'Software Engineering & Infrastructure'
+];
 
+export const Hero = ({ setResumeModal }) => {
     const [roleIndex, setRoleIndex] = useState(0);
 
     useEffect(() => {
@@ -42,7 +42,7 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.div
                         className="hero-eyebrow"
-                        initial={{ opacity: 0, x: -25 }}
+                        initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7 }}
                     >
@@ -52,33 +52,42 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.p
                         className="hero-greeting"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.15 }}
+                        transition={{ duration: 0.7, delay: 0.1 }}
                     >
                         Hello, I'm
                     </motion.p>
 
+                    {/* NAME */}
                     <motion.h1
                         className="hero-name"
-                        initial={{ opacity: 0, y: 25 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.25 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
                     >
                         FEREJA <span>WALE.</span>
                     </motion.h1>
 
+                    {/* PROFESSIONAL TITLE */}
                     <motion.div
-                        className="hero-title"
-                        initial={{ opacity: 0, y: 25 }}
+                        className="hero-title-block"
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.4 }}
+                        transition={{ duration: 0.8, delay: 0.35 }}
                     >
-                        DevOps, Systems
-                        <br />
-                        <span>& Full-Stack Engineer.</span>
+                        <div className="hero-title">
+                            Software <span>Engineer.</span>
+                        </div>
+
+                        <p className="hero-specialization">
+                            Full-Stack Development
+                            <span className="specialization-dot">✦</span>
+                            Systems & Infrastructure
+                        </p>
                     </motion.div>
 
+                    {/* ROTATING EXPERTISE */}
                     <div className="hero-role-wrapper">
                         <span className="hero-role-indicator" />
 
@@ -86,33 +95,47 @@ export const Hero = ({ setResumeModal }) => {
                             <motion.p
                                 key={roleIndex}
                                 className="hero-rotating-role"
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -12 }}
-                                transition={{ duration: 0.35 }}
+                                initial={{
+                                    opacity: 0,
+                                    y: 10,
+                                    filter: 'blur(5px)'
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                    filter: 'blur(0px)'
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                    y: -10,
+                                    filter: 'blur(5px)'
+                                }}
+                                transition={{ duration: 0.4 }}
                             >
                                 {roles[roleIndex]}
                             </motion.p>
                         </AnimatePresence>
                     </div>
 
+                    {/* DESCRIPTION */}
                     <motion.p
                         className="hero-description"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.55 }}
+                        transition={{ duration: 0.8, delay: 0.5 }}
                     >
-                        I build scalable software applications and reliable
-                        IT infrastructure, combining software engineering,
-                        systems administration, and automation to solve
-                        real-world technical challenges.
+                        I build web applications, integrate backend services,
+                        manage databases, and administer IT systems. I combine
+                        software development and infrastructure experience to
+                        deliver practical technical solutions.
                     </motion.p>
 
+                    {/* ACTION BUTTONS */}
                     <motion.div
                         className="hero-actions"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.7 }}
+                        transition={{ duration: 0.8, delay: 0.65 }}
                     >
                         <button
                             className="hero-resume-button"
@@ -131,11 +154,12 @@ export const Hero = ({ setResumeModal }) => {
                         </a>
                     </motion.div>
 
+                    {/* EXPERIENCE STATISTICS */}
                     <motion.div
                         className="hero-stats"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.85 }}
+                        transition={{ duration: 0.8, delay: 0.8 }}
                     >
                         <div className="hero-stat">
                             <strong>7+</strong>
@@ -161,15 +185,15 @@ export const Hero = ({ setResumeModal }) => {
                 {/* RIGHT IMAGE */}
                 <motion.div
                     className="hero-reference-visual"
-                    initial={{ opacity: 0, x: 45 }}
+                    initial={{ opacity: 0, x: 35 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1, delay: 0.4 }}
+                    transition={{ duration: 1, delay: 0.35 }}
                 >
                     <div className="hero-image-accent" />
 
                     <img
                         src={hero5}
-                        alt="Fereja Wale - DevOps, Systems and Full-Stack Software Engineer"
+                        alt="Fereja Wale - Software Engineer"
                         className="hero-reference-image"
                     />
 
@@ -182,32 +206,36 @@ export const Hero = ({ setResumeModal }) => {
             </div>
 
             <style>{`
+
+                /* =================================
+                   HERO BACKGROUND
+                ================================= */
+
                 .hero-reference {
-                    --hero-navy: #061a3c;
-                    --hero-blue: #123f83;
-                    --hero-bright-blue: #2365c5;
-                    --hero-cyan: #20b7df;
-                    --hero-white: #f7f8fc;
-                    --hero-muted: #c2d0e1;
-                    --hero-orange: #f0a36e;
+                    --hero-navy: #06152f;
+                    --hero-blue: #103b78;
+                    --hero-cyan: #00e5ed;
+                    --hero-white: #f4f8ff;
+                    --hero-muted: #bdcce0;
 
                     position: relative;
                     isolation: isolate;
                     width: 100%;
-                    min-height: 790px;
+                    min-height: 720px;
                     overflow: hidden;
+
                     display: flex;
                     align-items: center;
 
                     background: linear-gradient(
-                        110deg,
-                        #061a3c 0%,
-                        #0b2c61 43%,
-                        #174b98 75%,
+                        112deg,
+                        #06152f 0%,
+                        #0a2857 42%,
+                        #164b91 76%,
                         #2365b8 100%
                     );
 
-                    border: 1px solid rgba(68, 157, 229, .3);
+                    border: none;
                     box-sizing: border-box;
                 }
 
@@ -219,315 +247,453 @@ export const Hero = ({ setResumeModal }) => {
 
                     background:
                         radial-gradient(
-                            ellipse at 75% 45%,
-                            rgba(37, 132, 232, .24),
-                            transparent 48%
+                            ellipse at 76% 48%,
+                            rgba(0, 190, 255, .20),
+                            transparent 45%
                         ),
                         radial-gradient(
-                            ellipse at 5% 90%,
-                            rgba(22, 183, 223, .10),
-                            transparent 35%
+                            ellipse at 8% 85%,
+                            rgba(0, 229, 237, .10),
+                            transparent 38%
                         );
                 }
 
                 .hero-reference-inner {
                     width: 100%;
-                    max-width: 1450px;
-                    min-height: 790px;
+                    max-width: 1500px;
+                    min-height: 720px;
                     margin: 0 auto;
-                    padding: 85px 7%;
+                    padding: 75px 6%;
+
                     box-sizing: border-box;
 
                     display: grid;
-                    grid-template-columns: 1.12fr .88fr;
+                    grid-template-columns:
+                        minmax(0, 1.05fr)
+                        minmax(0, .95fr);
+
                     align-items: center;
-                    gap: 45px;
+                    gap: 35px;
                 }
 
-                /* LEFT SIDE */
+                /* =================================
+                   LEFT CONTENT
+                ================================= */
 
                 .hero-reference-content {
                     position: relative;
                     z-index: 2;
-                    max-width: 720px;
+                    width: 100%;
+                    max-width: 680px;
+                    min-width: 0;
                 }
 
                 .hero-eyebrow {
                     display: flex;
                     align-items: center;
-                    gap: 13px;
-                    margin-bottom: 40px;
+                    gap: 12px;
+                    margin-bottom: 29px;
 
-                    color: #b8d3eb;
-                    font-size: .76rem;
-                    font-weight: 850;
-                    letter-spacing: 2.5px;
+                    color: #c1d9f1;
+                    font-size: .68rem;
+                    font-weight: 800;
+                    letter-spacing: 2.2px;
                 }
 
                 .hero-eyebrow-line {
-                    width: 42px;
+                    width: 38px;
                     height: 3px;
                     flex-shrink: 0;
-                    border-radius: 5px;
+
                     background: linear-gradient(
                         90deg,
                         #f0a36e,
-                        #20c2d5
+                        #00e5ed
                     );
                 }
 
                 .hero-greeting {
-                    margin: 0 0 17px;
-                    color: #dce8f4;
-                    font-size: clamp(1.35rem, 2.3vw, 2rem);
-                    font-weight: 550;
+                    margin: 0 0 10px;
+                    color: #dce9f8;
+                    font-size: 1.2rem;
+                    font-weight: 500;
                 }
+
+                /* =================================
+                   NAME
+                ================================= */
 
                 .hero-name {
-                    margin: 0 0 22px;
-                    color: #f8f8f5;
-                    font-size: clamp(3.5rem, 7.2vw, 6.5rem);
+                    margin: 0 0 20px;
+
+                    color: #f8fbff;
+                    font-size: clamp(2.8rem, 5.1vw, 4.8rem);
                     font-weight: 950;
-                    line-height: .98;
-                    letter-spacing: -4px;
-                }
-
-                .hero-name span {
-                    background: linear-gradient(
-                        105deg,
-                        #f0a36e,
-                        #f2c58e,
-                        #68d0c2
-                    );
-                    -webkit-background-clip: text;
-                    background-clip: text;
-                    color: transparent;
-                }
-
-                .hero-title {
-                    color: #f5f7fb;
-                    font-size: clamp(2.3rem, 5vw, 4.5rem);
-                    font-weight: 800;
-                    line-height: 1.13;
+                    line-height: 1.05;
                     letter-spacing: -2.5px;
                 }
 
-                .hero-title span {
-                    color: #dceaf8;
+                .hero-name span {
+                    display: inline-block;
+
+                    background: linear-gradient(
+                        105deg,
+                        #ffad79 5%,
+                        #f4c18e 45%,
+                        #54e6d2 100%
+                    );
+
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    color: transparent;
+
+                    filter: drop-shadow(
+                        0 0 13px rgba(0, 229, 237, .17)
+                    );
                 }
 
-                /* ROTATING ROLE */
+                /* =================================
+                   PROFESSIONAL TITLE
+                ================================= */
 
-                .hero-role-wrapper {
-                    min-height: 40px;
+                .hero-title-block {
+                    margin-top: 5px;
+                }
+
+                .hero-title {
+                    color: #f5f8ff;
+                    font-size: clamp(2rem, 3.8vw, 3.45rem);
+                    font-weight: 900;
+                    line-height: 1.16;
+                    letter-spacing: -1.7px;
+
+                    text-shadow:
+                        0 1px 0 rgba(0, 229, 237, .35),
+                        0 3px 0 rgba(0, 70, 110, .55),
+                        0 0 12px rgba(0, 229, 237, .14);
+                }
+
+                .hero-title span {
+                    color: #48f1f1;
+
+                    text-shadow:
+                        0 1px 0 #079ba9,
+                        0 2px 0 #087f91,
+                        0 3px 0 #075c77,
+                        0 0 5px #00e5ed,
+                        0 0 13px rgba(0, 229, 237, .95),
+                        0 0 28px rgba(0, 229, 237, .65),
+                        0 0 48px rgba(0, 229, 237, .35);
+
+                    animation: heroNeonPulse 3.5s ease-in-out infinite;
+                }
+
+                @keyframes heroNeonPulse {
+                    0%, 100% {
+                        text-shadow:
+                            0 1px 0 #079ba9,
+                            0 2px 0 #087f91,
+                            0 3px 0 #075c77,
+                            0 0 5px #00e5ed,
+                            0 0 13px rgba(0, 229, 237, .85),
+                            0 0 27px rgba(0, 229, 237, .5);
+                    }
+
+                    50% {
+                        text-shadow:
+                            0 1px 0 #079ba9,
+                            0 2px 0 #087f91,
+                            0 3px 0 #075c77,
+                            0 0 7px #00e5ed,
+                            0 0 18px rgba(0, 229, 237, 1),
+                            0 0 38px rgba(0, 229, 237, .8),
+                            0 0 55px rgba(0, 229, 237, .4);
+                    }
+                }
+
+                .hero-specialization {
                     display: flex;
                     align-items: center;
-                    gap: 12px;
-                    margin-top: 25px;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    margin: 13px 0 0;
+
+                    color: #d1e9ff;
+                    font-size: .91rem;
+                    font-weight: 650;
+                    line-height: 1.7;
+                }
+
+                .specialization-dot {
+                    color: #00e5ed;
+                    font-size: .75rem;
+                    text-shadow: 0 0 10px #00e5ed;
+                }
+
+                /* =================================
+                   ROTATING EXPERTISE
+                ================================= */
+
+                .hero-role-wrapper {
+                    min-height: 32px;
+
+                    display: flex;
+                    align-items: center;
+                    gap: 11px;
+
+                    margin-top: 23px;
                 }
 
                 .hero-role-indicator {
-                    width: 8px;
-                    height: 8px;
+                    width: 7px;
+                    height: 7px;
                     flex-shrink: 0;
                     border-radius: 50%;
-                    background: #43d8c3;
-                    box-shadow: 0 0 13px rgba(67, 216, 195, .65);
+
+                    background: #00e5ed;
+                    box-shadow: 0 0 12px rgba(0, 229, 237, .9);
                 }
 
                 .hero-rotating-role {
                     margin: 0;
-                    color: #56d5d1;
-                    font-size: 1.05rem;
+                    color: #62e8e7;
+                    font-size: .91rem;
                     font-weight: 750;
-                    letter-spacing: .3px;
+                    letter-spacing: .2px;
                 }
+
+                /* =================================
+                   DESCRIPTION
+                ================================= */
 
                 .hero-description {
-                    max-width: 600px;
-                    margin: 20px 0 30px;
+                    max-width: 560px;
+                    margin: 17px 0 25px;
+
                     color: var(--hero-muted);
-                    font-size: 1rem;
-                    line-height: 1.9;
+                    font-size: .91rem;
+                    line-height: 1.85;
+                    font-weight: 400;
                 }
 
-                /* BUTTONS */
+                /* =================================
+                   BUTTONS
+                ================================= */
 
                 .hero-actions {
                     display: flex;
                     flex-wrap: wrap;
                     align-items: center;
-                    gap: 17px;
+                    gap: 14px;
                 }
 
                 .hero-resume-button,
                 .hero-contact-button {
-                    min-height: 54px;
+                    min-height: 48px;
+
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 15px;
-                    padding: 0 25px;
+                    gap: 13px;
+
+                    padding: 0 22px;
                     border-radius: 5px;
+
                     font-family: inherit;
-                    font-size: .96rem;
-                    font-weight: 800;
+                    font-size: .88rem;
+                    font-weight: 750;
                     text-decoration: none;
+
                     cursor: pointer;
-                    transition: transform .25s ease,
-                                background .25s ease,
-                                border-color .25s ease,
-                                box-shadow .25s ease;
+
+                    transition:
+                        transform .25s ease,
+                        background .25s ease,
+                        border-color .25s ease,
+                        box-shadow .25s ease;
                 }
 
                 .hero-resume-button {
-                    border: 1px solid #27b8e3;
+                    border: 1px solid #00d9ec;
+
                     background: linear-gradient(
                         110deg,
-                        #19a8d5,
+                        #08a9d3,
                         #2468cb
                     );
+
                     color: white;
-                    box-shadow: 0 8px 25px rgba(0, 151, 225, .2);
+
+                    box-shadow: 0 5px 22px rgba(0, 190, 230, .2);
                 }
 
                 .hero-resume-button:hover {
-                    transform: translateY(-4px);
-                    box-shadow: 0 13px 30px rgba(0, 151, 225, .35);
-                }
-
-                .hero-resume-button span,
-                .hero-contact-button span {
-                    font-size: 1.15rem;
+                    transform: translateY(-3px);
+                    box-shadow: 0 9px 28px rgba(0, 220, 240, .3);
                 }
 
                 .hero-contact-button {
                     color: #f5f8fc;
-                    border: 1px solid rgba(255,255,255,.55);
+                    border: 1px solid rgba(255,255,255,.4);
                     background: rgba(255,255,255,.035);
                 }
 
                 .hero-contact-button:hover {
-                    transform: translateY(-4px);
-                    border-color: #36c8e6;
-                    background: rgba(255,255,255,.1);
+                    transform: translateY(-3px);
+                    border-color: #00e5ed;
+                    background: rgba(0, 229, 237, .09);
                 }
 
-                /* STATS */
+                .hero-resume-button span,
+                .hero-contact-button span {
+                    font-size: 1.05rem;
+                }
+
+                /* =================================
+                   EXPERIENCE STATISTICS
+                ================================= */
 
                 .hero-stats {
                     display: flex;
                     align-items: center;
                     flex-wrap: wrap;
-                    gap: 22px;
-                    margin-top: 55px;
+                    gap: 20px;
+                    margin-top: 42px;
                 }
 
                 .hero-stat {
                     display: flex;
                     flex-direction: column;
-                    gap: 6px;
+                    gap: 5px;
                 }
 
                 .hero-stat strong {
                     color: #ffffff;
-                    font-size: 1rem;
+                    font-size: .94rem;
                     font-weight: 850;
                 }
 
                 .hero-stat span {
-                    color: #aebfd4;
-                    font-size: .78rem;
+                    color: #b6c9df;
+                    font-size: .72rem;
                 }
 
                 .hero-stat-divider {
                     width: 1px;
-                    height: 35px;
-                    background: rgba(255,255,255,.25);
+                    height: 31px;
+                    background: rgba(255,255,255,.23);
                 }
 
-                /* RIGHT IMAGE */
+                /* =================================
+                   RIGHT IMAGE - LARGER / NO FRAME
+                ================================= */
 
                 .hero-reference-visual {
                     position: relative;
                     width: 100%;
+                    min-width: 0;
+
                     display: flex;
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
+
+                    overflow: visible;
                 }
 
                 .hero-image-accent {
                     position: absolute;
-                    width: 85%;
-                    height: 75%;
-                    background: rgba(17, 141, 226, .17);
-                    filter: blur(75px);
+                    width: 90%;
+                    height: 80%;
+
+                    background: rgba(0, 190, 255, .23);
+                    filter: blur(85px);
                     border-radius: 50%;
+
                     pointer-events: none;
                 }
 
                 .hero-reference-image {
                     position: relative;
                     z-index: 1;
+
                     display: block;
-                    width: 100%;
-                    max-width: 610px;
+                    width: 115%;
+                    max-width: 720px;
                     height: auto;
+
                     object-fit: contain;
 
-                    /* Keep the image clean and rectangular */
                     border: none;
+                    outline: none;
                     border-radius: 0;
                     box-shadow: none;
                     transform: none;
+
+                    /* Blend dark image areas into the blue background */
+                    mix-blend-mode: screen;
                 }
 
                 .hero-image-caption {
+                    position: relative;
+                    z-index: 2;
+
                     display: flex;
                     align-items: center;
-                    gap: 10px;
-                    margin-top: 25px;
-                    color: #b8d5ec;
-                    font-size: .68rem;
+                    gap: 9px;
+
+                    margin-top: 18px;
+
+                    color: #c1ddf3;
+                    font-size: .62rem;
                     font-weight: 800;
-                    letter-spacing: 2px;
+                    letter-spacing: 1.7px;
                 }
 
                 .hero-caption-dot {
                     width: 7px;
                     height: 7px;
                     border-radius: 50%;
-                    background: #4cddc4;
+
+                    background: #00e5ed;
+                    box-shadow: 0 0 10px rgba(0, 229, 237, .8);
                 }
 
-                /* TABLET */
+                /* =================================
+                   TABLET
+                ================================= */
 
                 @media (max-width: 1050px) {
                     .hero-reference,
                     .hero-reference-inner {
-                        min-height: 700px;
+                        min-height: 680px;
                     }
 
                     .hero-reference-inner {
-                        padding: 75px 5%;
+                        padding: 70px 5%;
                         gap: 25px;
                     }
 
                     .hero-name {
-                        font-size: clamp(3.3rem, 7vw, 5.5rem);
+                        font-size: clamp(2.7rem, 5.8vw, 4.2rem);
                     }
 
                     .hero-title {
-                        font-size: clamp(2.3rem, 4.7vw, 3.7rem);
+                        font-size: clamp(1.9rem, 3.8vw, 3rem);
+                    }
+
+                    .hero-reference-image {
+                        width: 110%;
                     }
 
                     .hero-stats {
-                        gap: 14px;
+                        gap: 13px;
                     }
                 }
 
-                /* MOBILE */
+                /* =================================
+                   MOBILE
+                ================================= */
 
                 @media (max-width: 760px) {
                     .hero-reference,
@@ -536,9 +702,9 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-reference-inner {
-                        grid-template-columns: 1fr;
-                        gap: 50px;
-                        padding: 75px 7% 65px;
+                        grid-template-columns: minmax(0, 1fr);
+                        gap: 42px;
+                        padding: 65px 7% 55px;
                     }
 
                     .hero-reference-content {
@@ -546,55 +712,60 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-eyebrow {
-                        margin-bottom: 30px;
-                        font-size: .66rem;
-                        letter-spacing: 1.7px;
+                        margin-bottom: 25px;
+                        font-size: .62rem;
+                        letter-spacing: 1.5px;
                     }
 
                     .hero-greeting {
-                        font-size: 1.3rem;
+                        font-size: 1.05rem;
                     }
 
                     .hero-name {
-                        font-size: clamp(3rem, 11vw, 5rem);
-                        letter-spacing: -2.5px;
+                        font-size: clamp(2.8rem, 10vw, 4rem);
+                        letter-spacing: -1.8px;
                     }
 
                     .hero-title {
-                        font-size: clamp(2.2rem, 8vw, 3.7rem);
-                        letter-spacing: -1.5px;
+                        font-size: clamp(2rem, 7.5vw, 3rem);
+                        letter-spacing: -1px;
+                    }
+
+                    .hero-specialization {
+                        font-size: .82rem;
                     }
 
                     .hero-description {
-                        font-size: .95rem;
+                        font-size: .88rem;
                     }
 
                     .hero-reference-visual {
-                        max-width: 550px;
+                        max-width: 600px;
                         margin: 0 auto;
                     }
 
                     .hero-reference-image {
-                        max-width: 100%;
+                        width: 100%;
+                        max-width: 600px;
                     }
 
                     .hero-stats {
-                        margin-top: 40px;
+                        margin-top: 35px;
                         gap: 15px;
                     }
                 }
 
                 @media (max-width: 430px) {
                     .hero-reference-inner {
-                        padding: 60px 6% 55px;
+                        padding: 55px 6% 48px;
                     }
 
                     .hero-name {
-                        font-size: 2.9rem;
+                        font-size: 2.65rem;
                     }
 
                     .hero-title {
-                        font-size: 2.15rem;
+                        font-size: 2rem;
                     }
 
                     .hero-actions {
@@ -618,10 +789,14 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-image-caption {
-                        font-size: .57rem;
-                        letter-spacing: 1.2px;
+                        font-size: .53rem;
+                        letter-spacing: 1px;
                     }
                 }
+
+                /* =================================
+                   ACCESSIBILITY
+                ================================= */
 
                 @media (prefers-reduced-motion: reduce) {
                     .hero-reference *,
@@ -631,7 +806,10 @@ export const Hero = ({ setResumeModal }) => {
                         transition-duration: .01ms !important;
                     }
                 }
+
             `}</style>
         </section>
     );
 };
+
+export default Hero;
