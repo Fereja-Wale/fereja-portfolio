@@ -1,4 +1,3 @@
-```jsx
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
@@ -19,7 +18,9 @@ export const Hero = ({ setResumeModal }) => {
     useEffect(() => {
         const container = particlesRef.current;
 
-        if (!container) return undefined;
+        if (!container) {
+            return undefined;
+        }
 
         container.innerHTML = '';
 
@@ -27,10 +28,10 @@ export const Hero = ({ setResumeModal }) => {
             const particle = document.createElement('span');
 
             particle.className = 'hero-particle';
-            particle.style.left = `${Math.random() * 100}%`;
-            particle.style.top = `${Math.random() * 100}%`;
-            particle.style.animationDelay = `${Math.random() * 6}s`;
-            particle.style.animationDuration = `${5 + Math.random() * 7}s`;
+            particle.style.left = String(Math.random() * 100) + '%';
+            particle.style.top = String(Math.random() * 100) + '%';
+            particle.style.animationDelay = String(Math.random() * 6) + 's';
+            particle.style.animationDuration = String(5 + Math.random() * 7) + 's';
 
             container.appendChild(particle);
         }
@@ -309,6 +310,7 @@ export const Hero = ({ setResumeModal }) => {
                     from {
                         transform: translate3d(0, 0, 0) scale(1);
                     }
+
                     to {
                         transform: translate3d(35px, 25px, 0) scale(1.12);
                     }
@@ -319,6 +321,7 @@ export const Hero = ({ setResumeModal }) => {
                         opacity: 0;
                         transform: translateY(0);
                     }
+
                     50% {
                         opacity: 0.65;
                         transform: translateY(-35px);
@@ -329,6 +332,7 @@ export const Hero = ({ setResumeModal }) => {
                     0%, 100% {
                         transform: translateY(0);
                     }
+
                     50% {
                         transform: translateY(-12px);
                     }
@@ -408,4 +412,3 @@ export const Hero = ({ setResumeModal }) => {
 };
 
 export default Hero;
-```
