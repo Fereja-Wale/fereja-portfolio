@@ -5,6 +5,25 @@ import { motion } from 'framer-motion';
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
+/* KINETIC TEXT */
+const KineticText = ({ text, className = '' }) => (
+    <span
+        className={`fx-kinetic ${className}`}
+        role="img"
+        aria-label={text}
+    >
+        {Array.from(text).map((character, index) => (
+            <b
+                key={`${character}-${index}`}
+                aria-hidden="true"
+                style={{ '--i': index }}
+            >
+                {character === ' ' ? '\u00A0' : character}
+            </b>
+        ))}
+    </span>
+);
+
 export const Hero = ({ setResumeModal }) => {
 
     const handleResume = () => {
@@ -44,17 +63,27 @@ export const Hero = ({ setResumeModal }) => {
                         Hello, I'm
                     </motion.p>
 
-                    {/* NAME WITH MIRROR REFLECTION */}
+                    {/* NAME — KINETIC LETTER ANIMATION */}
                     <motion.h1
                         className="hero-name"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 1, delay: 0.2 }}
                     >
-                        FEREJA <span>WALE.</span>
+                        <KineticText
+                            text="FEREJA"
+                            className="kinetic-name-first"
+                        />
+
+                        {' '}
+
+                        <KineticText
+                            text="WALE."
+                            className="kinetic-name-last"
+                        />
                     </motion.h1>
 
-                    {/* TITLE WITH MIRROR REFLECTION */}
+                    {/* PROFESSIONAL TITLE — KINETIC LETTER ANIMATION */}
                     <motion.div
                         className="hero-title-block"
                         initial={{ opacity: 0 }}
@@ -62,17 +91,22 @@ export const Hero = ({ setResumeModal }) => {
                         transition={{ duration: 1, delay: 0.4 }}
                     >
                         <div className="hero-title">
-                            <span className="hero-title-line hero-title-white">
-                                DevOps,
-                            </span>
 
-                            <span className="hero-title-line hero-title-white">
-                                Systems &
-                            </span>
+                            <KineticText
+                                text="DevOps,"
+                                className="kinetic-title-white"
+                            />
 
-                            <span className="hero-title-line hero-title-cyan">
-                                Full-Stack Engineer.
-                            </span>
+                            <KineticText
+                                text="Systems &"
+                                className="kinetic-title-white"
+                            />
+
+                            <KineticText
+                                text="Full-Stack Engineer."
+                                className="kinetic-title-cyan"
+                            />
+
                         </div>
                     </motion.div>
 
@@ -190,15 +224,6 @@ export const Hero = ({ setResumeModal }) => {
                         #0a2857,
                         #06152f
                     );
-
-                    background-size: 300% 300%;
-                    animation: heroBackgroundFlow 18s ease-in-out infinite;
-                }
-
-                @keyframes heroBackgroundFlow {
-                    0% { background-position: 0% 50%; }
-                    50% { background-position: 100% 50%; }
-                    100% { background-position: 0% 50%; }
                 }
 
                 .hero-reference-background {
@@ -247,7 +272,6 @@ export const Hero = ({ setResumeModal }) => {
                     width: 100%;
                     max-width: 680px;
                     min-width: 0;
-                    overflow: visible;
                 }
 
                 .hero-eyebrow {
@@ -266,11 +290,7 @@ export const Hero = ({ setResumeModal }) => {
                     width: 38px;
                     height: 3px;
                     flex-shrink: 0;
-                    background: linear-gradient(
-                        90deg,
-                        #f0a36e,
-                        #00e5ed
-                    );
+                    background: linear-gradient(90deg, #f0a36e, #00e5ed);
                 }
 
                 .hero-greeting {
@@ -281,117 +301,130 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   NAME — MIRROR REFLECTION
+                   NAME
                 ===================================== */
 
                 .hero-name {
-                    display: inline-block;
-                    width: fit-content;
-                    max-width: 100%;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 0 14px;
+                    margin: 0 0 25px;
 
-                    margin: 0 0 43px;
                     color: #f8fbff;
-
                     font-size: clamp(2.8rem, 5.1vw, 4.8rem);
                     font-weight: 950;
-                    line-height: 1.05;
+                    line-height: 1.2;
                     letter-spacing: -2.5px;
-
-                    -webkit-box-reflect: below 3px
-                        linear-gradient(
-                            transparent 35%,
-                            rgba(255, 255, 255, .22)
-                        );
-
-                    animation: mirrorFloat 3s ease-in-out infinite;
-                    will-change: transform;
-                }
-
-                .hero-name span {
-                    background: linear-gradient(
-                        110deg,
-                        #ffad79,
-                        #f4c18e,
-                        #8de2c4,
-                        #35dce9
-                    );
-
-                    background-clip: text;
-                    -webkit-background-clip: text;
-                    color: transparent;
                 }
 
                 /* =====================================
-                   TITLE — MIRROR REFLECTION
+                   KINETIC TYPE EFFECT
                 ===================================== */
 
-                .hero-title-block {
-                    display: block;
-                    width: fit-content;
-                    max-width: 100%;
-                    overflow: visible;
-                    padding-bottom: 42px;
+                .fx-kinetic {
+                    display: inline-flex;
+                    align-items: center;
+                    white-space: pre;
+                    perspective: 500px;
                 }
+
+                .fx-kinetic b {
+                    display: inline-block;
+                    font: inherit;
+                    font-weight: inherit;
+                    transform-origin: center;
+                    will-change: transform;
+
+                    animation:
+                        fx-kinetic 2.6s cubic-bezier(.2, .8, .2, 1) infinite;
+
+                    animation-delay: calc(var(--i) * .08s);
+                }
+
+                @keyframes fx-kinetic {
+                    0%, 18% {
+                        transform: translateY(0) rotate(0deg);
+                        filter: blur(0);
+                    }
+
+                    34% {
+                        transform: translateY(-18px) rotate(-9deg);
+                        filter: blur(.4px);
+                    }
+
+                    52% {
+                        transform: translateY(14px) rotate(7deg);
+                        filter: blur(0);
+                    }
+
+                    68%, 100% {
+                        transform: translateY(0) rotate(0deg);
+                        filter: blur(0);
+                    }
+                }
+
+                /* NAME COLORS */
+
+                .kinetic-name-first b {
+                    color: #f8fbff;
+                }
+
+                .kinetic-name-last b {
+                    color: #ffb27e;
+                }
+
+                .kinetic-name-last b:nth-child(2n) {
+                    color: #9ce2c5;
+                }
+
+                .kinetic-name-last b:nth-child(3n) {
+                    color: #42dce9;
+                }
+
+                /* =====================================
+                   PROFESSIONAL TITLE
+                ===================================== */
 
                 .hero-title {
                     display: flex;
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 1px;
-
-                    width: fit-content;
-                    max-width: 100%;
+                    gap: 2px;
 
                     font-size: clamp(2rem, 3.5vw, 3.3rem);
                     font-weight: 950;
-                    line-height: 1.16;
+                    line-height: 1.2;
                     letter-spacing: -1.8px;
-
-                    -webkit-box-reflect: below 3px
-                        linear-gradient(
-                            transparent 35%,
-                            rgba(255, 255, 255, .22)
-                        );
-
-                    animation: mirrorFloat 3s ease-in-out infinite;
-                    animation-delay: -1.5s;
-                    will-change: transform;
                 }
 
-                .hero-title-line {
-                    display: block;
-                    position: relative;
+                .hero-title .fx-kinetic {
+                    display: inline-flex;
                 }
 
-                .hero-title-white {
+                .kinetic-title-white b {
                     color: #f8fbff;
-
                     text-shadow:
-                        2px 2px 0 #8ca9c7,
-                        4px 4px 0 #34577d,
-                        6px 6px 0 #173b61;
+                        2px 2px 0 #34577d,
+                        4px 4px 0 #173b61,
+                        0 0 12px rgba(0, 210, 255, .35);
                 }
 
-                .hero-title-cyan {
+                .kinetic-title-cyan b {
                     color: #35dce9;
-
                     text-shadow:
-                        2px 2px 0 #0c9eaf,
-                        4px 4px 0 #08718a,
-                        6px 6px 0 #06465f,
-                        0 0 12px rgba(0, 229, 237, .65),
-                        0 0 25px rgba(0, 229, 237, .4);
+                        2px 2px 0 #08718a,
+                        4px 4px 0 #06465f,
+                        0 0 12px rgba(0, 229, 237, .75),
+                        0 0 25px rgba(0, 229, 237, .45);
                 }
 
-                /* The same gentle floating movement as the mirror example */
-                @keyframes mirrorFloat {
-                    0%, 100% {
-                        transform: translateY(0);
-                    }
+                .kinetic-title-cyan b:nth-child(2n) {
+                    color: #8cecf0;
+                }
 
-                    50% {
-                        transform: translateY(-6px);
-                    }
+                .kinetic-title-cyan b:nth-child(3n) {
+                    color: #35dce9;
                 }
 
                 /* =====================================
@@ -400,8 +433,7 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-description {
                     max-width: 560px;
-                    margin: 12px 0 24px;
-
+                    margin: 28px 0 24px;
                     color: #bdcce0;
                     font-size: .9rem;
                     line-height: 1.85;
@@ -443,11 +475,7 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-resume-button {
                     border: 1px solid #00d9ec;
-                    background: linear-gradient(
-                        110deg,
-                        #08a9d3,
-                        #2468cb
-                    );
+                    background: linear-gradient(110deg, #08a9d3, #2468cb);
                     color: white;
                     box-shadow: 0 5px 22px rgba(0, 190, 230, .2);
                 }
@@ -636,11 +664,7 @@ export const Hero = ({ setResumeModal }) => {
                     .hero-name {
                         font-size: clamp(2.8rem, 10vw, 4rem);
                         letter-spacing: -1.8px;
-                        margin-bottom: 40px;
-                    }
-
-                    .hero-title-block {
-                        padding-bottom: 38px;
+                        gap: 0 10px;
                     }
 
                     .hero-title {
@@ -674,7 +698,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-name {
-                        font-size: 2.65rem;
+                        font-size: 2.35rem;
                     }
 
                     .hero-title {
@@ -708,16 +732,11 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   REDUCED MOTION
+                   ACCESSIBILITY
                 ===================================== */
 
                 @media (prefers-reduced-motion: reduce) {
-                    .hero-name,
-                    .hero-title {
-                        animation: none !important;
-                    }
-
-                    .hero-reference {
+                    .fx-kinetic b {
                         animation: none !important;
                     }
                 }
