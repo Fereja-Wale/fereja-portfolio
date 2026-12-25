@@ -21,8 +21,11 @@
     --shadow-md: 0 12px 35px rgba(34, 48, 100, 0.10);
     --shadow-lg: 0 22px 60px rgba(34, 48, 100, 0.14);
 
-    /* SMALL, CONSISTENT SIDE GAPS */
     --page-gutter: 12px;
+
+    --ink: currentColor;
+    --ink-2: #FF4FD8;
+    --ink-3: #4FF8FF;
 }
 
 /* =========================================
@@ -107,7 +110,6 @@ body {
         linear-gradient(135deg, #fbfcff, #fbf9ff);
 }
 
-/* Keep sections inside their available wrapper width */
 .wrapper > section,
 .background > section {
     width: 100%;
@@ -346,32 +348,95 @@ button,
 }
 
 /* =========================================
-   HERO — DISABLE SHAKING AND MOVEMENT
+   HERO — KINETIC LETTER ANIMATION
 ========================================= */
 
-.hero-reference,
-.hero-reference *,
-.hero-reference *::before,
-.hero-reference *::after {
-    animation: none !important;
-    transition: none !important;
+/* Animation applies ONLY to the individual letters
+   inside the name and professional title. */
+
+.hero-reference .fx-kinetic {
+    display: inline-flex;
+    align-items: center;
+    white-space: pre;
+    perspective: 500px;
 }
 
-.hero-reference,
-.hero-reference *,
-.hero-reference *::before,
-.hero-reference *::after {
-    transform: none !important;
+.hero-reference .fx-kinetic b {
+    display: inline-block;
+    font: inherit;
+    font-weight: inherit;
+    transform-origin: center;
+    will-change: transform;
+
+    animation: fx-kinetic 2.6s cubic-bezier(.2, .8, .2, 1) infinite !important;
+    animation-delay: calc(var(--i) * .08s);
 }
 
-/* Keep the Hero image and title completely stable */
-.hero-reference-image,
-.hero-reference-visual,
-.hero-title,
-.hero-title-line,
-.hero-image-accent {
-    transform: none !important;
-    animation: none !important;
+@keyframes fx-kinetic {
+    0%, 18% {
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0);
+    }
+
+    34% {
+        transform: translateY(-18px) rotate(-9deg);
+        filter: blur(.4px);
+    }
+
+    52% {
+        transform: translateY(14px) rotate(7deg);
+        filter: blur(0);
+    }
+
+    68%, 100% {
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+/* NAME COLORS */
+
+.hero-reference .kinetic-name-first b {
+    color: #f8fbff;
+}
+
+.hero-reference .kinetic-name-last b {
+    color: #ffb27e;
+}
+
+.hero-reference .kinetic-name-last b:nth-child(2n) {
+    color: #9ce2c5;
+}
+
+.hero-reference .kinetic-name-last b:nth-child(3n) {
+    color: #42dce9;
+}
+
+/* TITLE COLORS */
+
+.hero-reference .kinetic-title-white b {
+    color: #f8fbff;
+    text-shadow:
+        2px 2px 0 #34577d,
+        4px 4px 0 #173b61,
+        0 0 12px rgba(0, 210, 255, .35);
+}
+
+.hero-reference .kinetic-title-cyan b {
+    color: #35dce9;
+    text-shadow:
+        2px 2px 0 #08718a,
+        4px 4px 0 #06465f,
+        0 0 12px rgba(0, 229, 237, .75),
+        0 0 25px rgba(0, 229, 237, .45);
+}
+
+.hero-reference .kinetic-title-cyan b:nth-child(2n) {
+    color: #8cecf0;
+}
+
+.hero-reference .kinetic-title-cyan b:nth-child(3n) {
+    color: #35dce9;
 }
 
 /* =========================================
