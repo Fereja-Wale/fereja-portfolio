@@ -1,30 +1,12 @@
-
-import React from 'react';
+```jsx
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-/* KINETIC TEXT */
-const KineticText = ({ text, className = '' }) => (
-    <span
-        className={`fx-kinetic ${className}`}
-        role="img"
-        aria-label={text}
-    >
-        {Array.from(text).map((character, index) => (
-            <b
-                key={`${character}-${index}`}
-                aria-hidden="true"
-                style={{ '--i': index }}
-            >
-                {character === ' ' ? '\u00A0' : character}
-            </b>
-        ))}
-    </span>
-);
-
 export const Hero = ({ setResumeModal }) => {
+    const particlesRef = useRef(null);
 
     const handleResume = () => {
         if (setResumeModal) {
@@ -34,10 +16,62 @@ export const Hero = ({ setResumeModal }) => {
         }
     };
 
+    useEffect(() => {
+        const container = particlesRef.current;
+        if (!container) return;
+
+        const particleCount = 45;
+        const timers = [];
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('span');
+            particle.className = 'hero-particle';
+
+            const size = Math.random() * 3 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+
+            container.appendChild(particle);
+
+            const duration = Math.random() * 12 + 12;
+            const delay = Math.random() * 8;
+
+            particle.style.setProperty('--particle-duration', `${duration}s`);
+            particle.style.setProperty('--particle-delay', `${delay}s`);
+            particle.style.setProperty(
+                '--particle-drift',
+                `${Math.random() * 50 - 25}px`
+            );
+
+            timers.push(particle);
+        }
+
+        return () => {
+            timers.forEach((particle) => particle.remove());
+        };
+    }, []);
+
     return (
         <section className="hero-reference" id="home">
 
-            <div className="hero-reference-background" />
+            {/* BACKGROUND EFFECTS */}
+            <div className="gradient-background">
+                <div className="gradient-sphere sphere-1" />
+                <div className="gradient-sphere sphere-2" />
+                <div className="gradient-sphere sphere-3" />
+            </div>
+
+            <div className="hero-grid-overlay" />
+            <div className="hero-noise-overlay" />
+            <div className="hero-center-glow" />
+
+            <div
+                className="hero-particles-container"
+                ref={particlesRef}
+                aria-hidden="true"
+            />
 
             <div className="hero-reference-inner">
 
@@ -46,9 +80,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.div
                         className="hero-eyebrow"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8 }}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7 }}
                     >
                         <span className="hero-eyebrow-line" />
                         SOFTWARE · SYSTEMS · ENGINEERING
@@ -56,66 +90,51 @@ export const Hero = ({ setResumeModal }) => {
 
                     <motion.p
                         className="hero-greeting"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 0.1 }}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.1 }}
                     >
                         Hello, I'm
                     </motion.p>
 
-                    {/* NAME — KINETIC LETTER ANIMATION */}
+                    {/* NAME */}
                     <motion.h1
                         className="hero-name"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 1, delay: 0.2 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        <KineticText
-                            text="FEREJA"
-                            className="kinetic-name-first"
-                        />
-
-                        {' '}
-
-                        <KineticText
-                            text="WALE."
-                            className="kinetic-name-last"
-                        />
+                        FEREJA <span>WALE.</span>
                     </motion.h1>
 
-                    {/* PROFESSIONAL TITLE — KINETIC LETTER ANIMATION */}
+                    {/* PROFESSIONAL TITLE */}
                     <motion.div
                         className="hero-title-block"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 1, delay: 0.4 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.35 }}
                     >
                         <div className="hero-title">
+                            <span className="hero-title-line hero-title-white">
+                                DevOps,
+                            </span>
 
-                            <KineticText
-                                text="DevOps,"
-                                className="kinetic-title-white"
-                            />
+                            <span className="hero-title-line hero-title-white">
+                                Systems &
+                            </span>
 
-                            <KineticText
-                                text="Systems &"
-                                className="kinetic-title-white"
-                            />
-
-                            <KineticText
-                                text="Full-Stack Engineer."
-                                className="kinetic-title-cyan"
-                            />
-
+                            <span className="hero-title-line hero-title-cyan">
+                                Full-Stack Engineer.
+                            </span>
                         </div>
                     </motion.div>
 
                     {/* DESCRIPTION */}
                     <motion.p
                         className="hero-description"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.9, delay: 0.6 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.5 }}
                     >
                         I build web applications, integrate backend services,
                         manage databases, and administer IT systems. I combine
@@ -126,33 +145,31 @@ export const Hero = ({ setResumeModal }) => {
                     {/* BUTTONS */}
                     <motion.div
                         className="hero-actions"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.9, delay: 0.8 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.65 }}
                     >
                         <button
                             className="hero-resume-button"
                             onClick={handleResume}
                         >
-                            Get My Resume
-                            <span>↗</span>
+                            Get My Resume <span>↗</span>
                         </button>
 
                         <a
                             href="#contact"
                             className="hero-contact-button"
                         >
-                            Let's Talk
-                            <span>→</span>
+                            Let's Talk <span>→</span>
                         </a>
                     </motion.div>
 
-                    {/* EXPERIENCE STATISTICS */}
+                    {/* STATISTICS */}
                     <motion.div
                         className="hero-stats"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.9, delay: 1 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.8 }}
                     >
                         <div className="hero-stat">
                             <strong>7+</strong>
@@ -179,9 +196,9 @@ export const Hero = ({ setResumeModal }) => {
                 {/* RIGHT IMAGE */}
                 <motion.div
                     className="hero-reference-visual"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1.2, delay: 0.5 }}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 1, delay: 0.4 }}
                 >
                     <div className="hero-image-accent" />
 
@@ -202,7 +219,7 @@ export const Hero = ({ setResumeModal }) => {
             <style>{`
 
                 /* =====================================
-                   HERO BACKGROUND
+                   MAIN HERO
                 ===================================== */
 
                 .hero-reference {
@@ -213,58 +230,193 @@ export const Hero = ({ setResumeModal }) => {
                     overflow: hidden;
                     display: flex;
                     align-items: center;
-                    box-sizing: border-box;
-
-                    background: linear-gradient(
-                        120deg,
-                        #06152f,
-                        #0a2857,
-                        #123e73,
-                        #07516c,
-                        #0a2857,
-                        #06152f
-                    );
+                    background: #050505;
+                    color: #fff;
                 }
 
-                .hero-reference-background {
+                /* =====================================
+                   GRADIENT BACKGROUND
+                ===================================== */
+
+                .gradient-background {
+                    position: absolute;
+                    inset: 0;
+                    z-index: -3;
+                    overflow: hidden;
+                    background: #050505;
+                }
+
+                .gradient-sphere {
+                    position: absolute;
+                    border-radius: 50%;
+                    filter: blur(75px);
+                    pointer-events: none;
+                }
+
+                .sphere-1 {
+                    width: 40vw;
+                    height: 40vw;
+                    top: -12%;
+                    left: -10%;
+                    background: linear-gradient(
+                        40deg,
+                        rgba(255, 0, 128, .65),
+                        rgba(255, 102, 0, .25)
+                    );
+                    animation: heroFloatOne 22s ease-in-out infinite alternate;
+                }
+
+                .sphere-2 {
+                    width: 45vw;
+                    height: 45vw;
+                    right: -12%;
+                    bottom: -20%;
+                    background: linear-gradient(
+                        240deg,
+                        rgba(72, 0, 255, .7),
+                        rgba(0, 183, 255, .3)
+                    );
+                    animation: heroFloatTwo 26s ease-in-out infinite alternate;
+                }
+
+                .sphere-3 {
+                    width: 30vw;
+                    height: 30vw;
+                    top: 55%;
+                    left: 25%;
+                    background: linear-gradient(
+                        120deg,
+                        rgba(133, 89, 255, .35),
+                        rgba(98, 216, 249, .2)
+                    );
+                    animation: heroFloatThree 28s ease-in-out infinite alternate;
+                }
+
+                @keyframes heroFloatOne {
+                    from { transform: translate(0, 0) scale(1); }
+                    to { transform: translate(5%, 5%) scale(1.08); }
+                }
+
+                @keyframes heroFloatTwo {
+                    from { transform: translate(0, 0) scale(1); }
+                    to { transform: translate(-5%, -4%) scale(1.08); }
+                }
+
+                @keyframes heroFloatThree {
+                    from { transform: translate(0, 0) scale(1); opacity: .3; }
+                    to { transform: translate(-3%, 5%) scale(1.05); opacity: .5; }
+                }
+
+                /* =====================================
+                   GRID OVERLAY
+                ===================================== */
+
+                .hero-grid-overlay {
+                    position: absolute;
+                    inset: 0;
+                    z-index: -2;
+                    pointer-events: none;
+                    background-size: 42px 42px;
+                    background-image:
+                        linear-gradient(
+                            to right,
+                            rgba(255,255,255,.035) 1px,
+                            transparent 1px
+                        ),
+                        linear-gradient(
+                            to bottom,
+                            rgba(255,255,255,.035) 1px,
+                            transparent 1px
+                        );
+                }
+
+                /* =====================================
+                   NOISE TEXTURE
+                ===================================== */
+
+                .hero-noise-overlay {
                     position: absolute;
                     inset: 0;
                     z-index: -1;
                     pointer-events: none;
-
-                    background:
-                        radial-gradient(
-                            ellipse at 78% 45%,
-                            rgba(0, 190, 255, .19),
-                            transparent 45%
-                        ),
-                        radial-gradient(
-                            ellipse at 8% 85%,
-                            rgba(0, 229, 237, .09),
-                            transparent 38%
-                        );
+                    opacity: .045;
+                    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
                 }
 
+                /* =====================================
+                   CENTER GLOW
+                ===================================== */
+
+                .hero-center-glow {
+                    position: absolute;
+                    width: 45vw;
+                    height: 45vw;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    z-index: -1;
+                    pointer-events: none;
+                    background: radial-gradient(
+                        circle,
+                        rgba(72, 0, 255, .16),
+                        transparent 70%
+                    );
+                    filter: blur(40px);
+                }
+
+                /* =====================================
+                   FLOATING PARTICLES
+                ===================================== */
+
+                .hero-particles-container {
+                    position: absolute;
+                    inset: 0;
+                    z-index: 0;
+                    overflow: hidden;
+                    pointer-events: none;
+                }
+
+                .hero-particle {
+                    position: absolute;
+                    display: block;
+                    border-radius: 50%;
+                    background: #fff;
+                    opacity: 0;
+                    box-shadow: 0 0 8px rgba(255,255,255,.7);
+                    animation: heroParticleFloat var(--particle-duration)
+                        linear var(--particle-delay) infinite;
+                }
+
+                @keyframes heroParticleFloat {
+                    0% {
+                        opacity: 0;
+                        transform: translate3d(0, 20px, 0);
+                    }
+                    15% { opacity: .35; }
+                    80% { opacity: .2; }
+                    100% {
+                        opacity: 0;
+                        transform: translate3d(var(--particle-drift), -110px, 0);
+                    }
+                }
+
+                /* =====================================
+                   CONTENT LAYOUT
+                ===================================== */
+
                 .hero-reference-inner {
+                    position: relative;
+                    z-index: 2;
                     width: 100%;
                     max-width: 1500px;
                     min-height: 720px;
                     margin: 0 auto;
                     padding: 75px 6%;
-                    box-sizing: border-box;
-
                     display: grid;
-                    grid-template-columns:
-                        minmax(0, 1.05fr)
-                        minmax(0, .95fr);
-
+                    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
                     align-items: center;
                     gap: 35px;
                 }
-
-                /* =====================================
-                   LEFT CONTENT
-                ===================================== */
 
                 .hero-reference-content {
                     position: relative;
@@ -279,7 +431,6 @@ export const Hero = ({ setResumeModal }) => {
                     align-items: center;
                     gap: 12px;
                     margin-bottom: 27px;
-
                     color: #c1d9f1;
                     font-size: .68rem;
                     font-weight: 800;
@@ -290,7 +441,7 @@ export const Hero = ({ setResumeModal }) => {
                     width: 38px;
                     height: 3px;
                     flex-shrink: 0;
-                    background: linear-gradient(90deg, #f0a36e, #00e5ed);
+                    background: linear-gradient(90deg, #ff4f9a, #4ff8ff);
                 }
 
                 .hero-greeting {
@@ -305,81 +456,32 @@ export const Hero = ({ setResumeModal }) => {
                 ===================================== */
 
                 .hero-name {
-                    display: flex;
-                    flex-wrap: wrap;
-                    align-items: center;
-                    gap: 0 14px;
                     margin: 0 0 25px;
-
                     color: #f8fbff;
                     font-size: clamp(2.8rem, 5.1vw, 4.8rem);
                     font-weight: 950;
-                    line-height: 1.2;
+                    line-height: 1.05;
                     letter-spacing: -2.5px;
                 }
 
-                /* =====================================
-                   KINETIC TYPE EFFECT
-                ===================================== */
-
-                .fx-kinetic {
-                    display: inline-flex;
-                    align-items: center;
-                    white-space: pre;
-                    perspective: 500px;
+                .hero-name span {
+                    background: linear-gradient(
+                        110deg,
+                        #fff,
+                        #ff4fd8,
+                        #4ff8ff,
+                        #fff
+                    );
+                    background-size: 220% auto;
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                    animation: heroNameShimmer 8s ease-in-out infinite;
                 }
 
-                .fx-kinetic b {
-                    display: inline-block;
-                    font: inherit;
-                    font-weight: inherit;
-                    transform-origin: center;
-                    will-change: transform;
-
-                    animation:
-                        fx-kinetic 2.6s cubic-bezier(.2, .8, .2, 1) infinite;
-
-                    animation-delay: calc(var(--i) * .08s);
-                }
-
-                @keyframes fx-kinetic {
-                    0%, 18% {
-                        transform: translateY(0) rotate(0deg);
-                        filter: blur(0);
-                    }
-
-                    34% {
-                        transform: translateY(-18px) rotate(-9deg);
-                        filter: blur(.4px);
-                    }
-
-                    52% {
-                        transform: translateY(14px) rotate(7deg);
-                        filter: blur(0);
-                    }
-
-                    68%, 100% {
-                        transform: translateY(0) rotate(0deg);
-                        filter: blur(0);
-                    }
-                }
-
-                /* NAME COLORS */
-
-                .kinetic-name-first b {
-                    color: #f8fbff;
-                }
-
-                .kinetic-name-last b {
-                    color: #ffb27e;
-                }
-
-                .kinetic-name-last b:nth-child(2n) {
-                    color: #9ce2c5;
-                }
-
-                .kinetic-name-last b:nth-child(3n) {
-                    color: #42dce9;
+                @keyframes heroNameShimmer {
+                    0%, 100% { background-position: 0% center; }
+                    50% { background-position: 100% center; }
                 }
 
                 /* =====================================
@@ -390,41 +492,27 @@ export const Hero = ({ setResumeModal }) => {
                     display: flex;
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 2px;
-
+                    gap: 1px;
                     font-size: clamp(2rem, 3.5vw, 3.3rem);
                     font-weight: 950;
-                    line-height: 1.2;
+                    line-height: 1.16;
                     letter-spacing: -1.8px;
                 }
 
-                .hero-title .fx-kinetic {
-                    display: inline-flex;
+                .hero-title-line {
+                    display: block;
                 }
 
-                .kinetic-title-white b {
+                .hero-title-white {
                     color: #f8fbff;
+                    text-shadow: 0 0 20px rgba(255,255,255,.15);
+                }
+
+                .hero-title-cyan {
+                    color: #4ff8ff;
                     text-shadow:
-                        2px 2px 0 #34577d,
-                        4px 4px 0 #173b61,
-                        0 0 12px rgba(0, 210, 255, .35);
-                }
-
-                .kinetic-title-cyan b {
-                    color: #35dce9;
-                    text-shadow:
-                        2px 2px 0 #08718a,
-                        4px 4px 0 #06465f,
-                        0 0 12px rgba(0, 229, 237, .75),
-                        0 0 25px rgba(0, 229, 237, .45);
-                }
-
-                .kinetic-title-cyan b:nth-child(2n) {
-                    color: #8cecf0;
-                }
-
-                .kinetic-title-cyan b:nth-child(3n) {
-                    color: #35dce9;
+                        0 0 8px rgba(79,248,255,.65),
+                        0 0 20px rgba(79,248,255,.35);
                 }
 
                 /* =====================================
@@ -434,10 +522,9 @@ export const Hero = ({ setResumeModal }) => {
                 .hero-description {
                     max-width: 560px;
                     margin: 28px 0 24px;
-                    color: #bdcce0;
+                    color: rgba(255,255,255,.78);
                     font-size: .9rem;
                     line-height: 1.85;
-                    font-weight: 400;
                 }
 
                 /* =====================================
@@ -459,45 +546,36 @@ export const Hero = ({ setResumeModal }) => {
                     justify-content: center;
                     gap: 13px;
                     padding: 0 22px;
-                    border-radius: 5px;
-
+                    border-radius: 50px;
                     font-family: inherit;
                     font-size: .88rem;
                     font-weight: 750;
                     text-decoration: none;
                     cursor: pointer;
-
-                    transition:
-                        background .25s ease,
-                        border-color .25s ease,
-                        box-shadow .25s ease;
+                    transition: transform .25s ease, box-shadow .25s ease;
                 }
 
                 .hero-resume-button {
-                    border: 1px solid #00d9ec;
-                    background: linear-gradient(110deg, #08a9d3, #2468cb);
+                    border: none;
+                    background: linear-gradient(90deg, #ff3a82, #5233ff);
                     color: white;
-                    box-shadow: 0 5px 22px rgba(0, 190, 230, .2);
+                    box-shadow: 0 4px 20px rgba(255,58,130,.3);
                 }
 
                 .hero-resume-button:hover {
-                    box-shadow: 0 9px 28px rgba(0, 220, 240, .3);
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 25px rgba(255,58,130,.4);
                 }
 
                 .hero-contact-button {
-                    color: #f5f8fc;
+                    color: #fff;
                     border: 1px solid rgba(255,255,255,.4);
-                    background: rgba(255,255,255,.035);
+                    background: rgba(255,255,255,.05);
                 }
 
                 .hero-contact-button:hover {
-                    border-color: #00e5ed;
-                    background: rgba(0, 229, 237, .09);
-                }
-
-                .hero-resume-button span,
-                .hero-contact-button span {
-                    font-size: 1.05rem;
+                    transform: translateY(-2px);
+                    border-color: #4ff8ff;
                 }
 
                 /* =====================================
@@ -519,7 +597,7 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 .hero-stat strong {
-                    color: #ffffff;
+                    color: #fff;
                     font-size: .94rem;
                     font-weight: 850;
                 }
@@ -536,14 +614,13 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   RIGHT IMAGE
+                   IMAGE
                 ===================================== */
 
                 .hero-reference-visual {
                     position: relative;
                     width: 100%;
                     min-width: 0;
-
                     display: flex;
                     flex-direction: column;
                     align-items: center;
@@ -555,7 +632,7 @@ export const Hero = ({ setResumeModal }) => {
                     position: absolute;
                     width: 90%;
                     height: 80%;
-                    background: rgba(0, 190, 255, .23);
+                    background: rgba(0,190,255,.2);
                     filter: blur(85px);
                     border-radius: 50%;
                     pointer-events: none;
@@ -569,7 +646,6 @@ export const Hero = ({ setResumeModal }) => {
                     max-width: 720px;
                     height: auto;
                     object-fit: contain;
-
                     border: none;
                     outline: none;
                     border-radius: 0;
@@ -584,7 +660,6 @@ export const Hero = ({ setResumeModal }) => {
                     align-items: center;
                     gap: 9px;
                     margin-top: 18px;
-
                     color: #c1ddf3;
                     font-size: .62rem;
                     font-weight: 800;
@@ -595,8 +670,8 @@ export const Hero = ({ setResumeModal }) => {
                     width: 7px;
                     height: 7px;
                     border-radius: 50%;
-                    background: #00e5ed;
-                    box-shadow: 0 0 10px rgba(0, 229, 237, .8);
+                    background: #4ff8ff;
+                    box-shadow: 0 0 10px rgba(79,248,255,.8);
                 }
 
                 /* =====================================
@@ -664,7 +739,6 @@ export const Hero = ({ setResumeModal }) => {
                     .hero-name {
                         font-size: clamp(2.8rem, 10vw, 4rem);
                         letter-spacing: -1.8px;
-                        gap: 0 10px;
                     }
 
                     .hero-title {
@@ -698,7 +772,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-name {
-                        font-size: 2.35rem;
+                        font-size: 2.65rem;
                     }
 
                     .hero-title {
@@ -732,11 +806,13 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   ACCESSIBILITY
+                   REDUCED MOTION
                 ===================================== */
 
                 @media (prefers-reduced-motion: reduce) {
-                    .fx-kinetic b {
+                    .gradient-sphere,
+                    .hero-particle,
+                    .hero-name span {
                         animation: none !important;
                     }
                 }
@@ -748,3 +824,4 @@ export const Hero = ({ setResumeModal }) => {
 };
 
 export default Hero;
+```
