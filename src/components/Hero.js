@@ -1,20 +1,12 @@
-```jsx
+
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-export const Hero = ({ setResumeModal }) => {
+export const Hero = () => {
     const particlesRef = useRef(null);
-
-    const handleResume = () => {
-        if (setResumeModal) {
-            setResumeModal(true);
-        } else {
-            window.open(Resume, '_blank', 'noopener,noreferrer');
-        }
-    };
 
     useEffect(() => {
         const container = particlesRef.current;
@@ -42,6 +34,9 @@ export const Hero = ({ setResumeModal }) => {
         };
     }, []);
 
+    const firstTitle = 'DevOps, Systems ';
+    const secondTitle = '& Full-Stack Engineer.';
+
     return (
         <section className="hero-reference">
             <div className="hero-effects">
@@ -67,9 +62,35 @@ export const Hero = ({ setResumeModal }) => {
                         Hi, I'm <span>Fereja Wale</span>
                     </h1>
 
-                    <h2 className="hero-reference-subtitle">
-                        DevOps, Systems
-                        <span> & Full-Stack Engineer.</span>
+                    {/* KINETIC TITLE */}
+                    <h2
+                        className="hero-reference-subtitle kinetic-heading"
+                        aria-label="DevOps, Systems & Full-Stack Engineer."
+                    >
+                        <span
+                            className="fx-kinetic kinetic-title-white"
+                            aria-hidden="true"
+                        >
+                            {Array.from(firstTitle).map((char, index) => (
+                                <b key={index} style={{ '--i': index }}>
+                                    {char === ' ' ? '\u00A0' : char}
+                                </b>
+                            ))}
+                        </span>
+
+                        <span
+                            className="fx-kinetic kinetic-title-cyan"
+                            aria-hidden="true"
+                        >
+                            {Array.from(secondTitle).map((char, index) => (
+                                <b
+                                    key={index}
+                                    style={{ '--i': index + firstTitle.length }}
+                                >
+                                    {char === ' ' ? '\u00A0' : char}
+                                </b>
+                            ))}
+                        </span>
                     </h2>
 
                     <p className="hero-reference-description">
@@ -79,6 +100,7 @@ export const Hero = ({ setResumeModal }) => {
                         infrastructure to solve real-world problems.
                     </p>
 
+                    {/* HERO ACTION BUTTONS */}
                     <div className="hero-reference-actions">
                         <a
                             href="https://wa.me/251912647374"
@@ -89,13 +111,22 @@ export const Hero = ({ setResumeModal }) => {
                             Let's Work Together
                         </a>
 
-                        <button
-                            type="button"
+                        <a
+                            href={Resume}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="hero-secondary-button"
-                            onClick={handleResume}
                         >
                             View Resume
-                        </button>
+                        </a>
+
+                        <a
+                            href={Resume}
+                            download="Fereja-Wale-Resume.pdf"
+                            className="hero-secondary-button"
+                        >
+                            Download Resume
+                        </a>
                     </div>
                 </motion.div>
 
@@ -210,8 +241,6 @@ export const Hero = ({ setResumeModal }) => {
                     letter-spacing: 3px;
                 }
 
-                /* ORIGINAL TITLE COLORS */
-
                 .hero-reference-title {
                     margin: 0 0 18px;
                     color: #ffffff;
@@ -229,16 +258,67 @@ export const Hero = ({ setResumeModal }) => {
                     -webkit-text-fill-color: transparent;
                 }
 
-                .hero-reference-subtitle {
+                /* KINETIC TITLE */
+
+                .hero-reference .kinetic-heading {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 0 8px;
                     margin: 0 0 22px;
                     color: #e1e8ff;
                     font-size: clamp(21px, 2.5vw, 30px);
-                    line-height: 1.4;
-                    font-weight: 600;
+                    line-height: 1.5;
+                    font-weight: 800;
+                    overflow: visible;
                 }
 
-                .hero-reference-subtitle span {
-                    color: #68c9ec;
+                .hero-reference .fx-kinetic {
+                    display: inline-flex;
+                    align-items: center;
+                    white-space: pre;
+                    perspective: 600px;
+                }
+
+                .hero-reference .fx-kinetic b {
+                    display: inline-block;
+                    font: inherit;
+                    font-weight: 800;
+                    transform-origin: center;
+                    opacity: 0;
+                    will-change: transform, opacity;
+                    animation: kineticEnter 0.85s cubic-bezier(.2, .8, .2, 1) both !important;
+                    animation-delay: calc(var(--i) * 0.055s) !important;
+                    animation-iteration-count: 1 !important;
+                }
+
+                .hero-reference .kinetic-title-white b {
+                    color: #f8fbff;
+                    text-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
+                }
+
+                .hero-reference .kinetic-title-cyan b {
+                    color: #35dce9;
+                    text-shadow:
+                        0 0 12px rgba(0, 229, 237, 0.65),
+                        0 0 24px rgba(0, 229, 237, 0.25);
+                }
+
+                @keyframes kineticEnter {
+                    0% {
+                        opacity: 0;
+                        transform: translateY(35px) rotate(-12deg);
+                    }
+
+                    65% {
+                        opacity: 1;
+                        transform: translateY(-7px) rotate(4deg);
+                    }
+
+                    100% {
+                        opacity: 1;
+                        transform: translateY(0) rotate(0);
+                    }
                 }
 
                 .hero-reference-description {
@@ -248,8 +328,6 @@ export const Hero = ({ setResumeModal }) => {
                     font-size: 16px;
                     line-height: 1.9;
                 }
-
-                /* BUTTONS */
 
                 .hero-reference-actions {
                     display: flex;
@@ -297,8 +375,6 @@ export const Hero = ({ setResumeModal }) => {
                     transform: translateY(-3px);
                 }
 
-                /* IMAGE */
-
                 .hero-reference-image {
                     display: flex;
                     align-items: center;
@@ -314,8 +390,6 @@ export const Hero = ({ setResumeModal }) => {
                     filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
                     animation: heroImageFloat 6s ease-in-out infinite;
                 }
-
-                /* ANIMATIONS */
 
                 @keyframes heroGlow {
                     from {
@@ -349,8 +423,6 @@ export const Hero = ({ setResumeModal }) => {
                     }
                 }
 
-                /* TABLET */
-
                 @media (max-width: 900px) {
                     .hero-reference {
                         padding: 120px 6% 75px;
@@ -374,12 +446,14 @@ export const Hero = ({ setResumeModal }) => {
                         justify-content: center;
                     }
 
+                    .hero-reference .kinetic-heading {
+                        justify-content: center;
+                    }
+
                     .hero-reference-image img {
                         max-width: 340px;
                     }
                 }
-
-                /* MOBILE */
 
                 @media (max-width: 520px) {
                     .hero-reference {
@@ -392,8 +466,9 @@ export const Hero = ({ setResumeModal }) => {
                         letter-spacing: -1.5px;
                     }
 
-                    .hero-reference-subtitle {
+                    .hero-reference .kinetic-heading {
                         font-size: 21px;
+                        gap: 0 5px;
                     }
 
                     .hero-reference-description {
@@ -414,13 +489,17 @@ export const Hero = ({ setResumeModal }) => {
                     }
                 }
 
-                /* REDUCED MOTION */
-
                 @media (prefers-reduced-motion: reduce) {
                     .hero-glow,
                     .hero-particle,
                     .hero-reference-image img {
                         animation: none;
+                    }
+
+                    .hero-reference .fx-kinetic b {
+                        animation: none !important;
+                        opacity: 1;
+                        transform: none;
                     }
                 }
             `}</style>
