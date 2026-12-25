@@ -5,16 +5,8 @@ import { motion } from 'framer-motion';
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-export const Hero = ({ setResumeModal }) => {
+export const Hero = () => {
     const particlesRef = useRef(null);
-
-    const handleResume = () => {
-        if (setResumeModal) {
-            setResumeModal(true);
-        } else {
-            window.open(Resume, '_blank', 'noopener,noreferrer');
-        }
-    };
 
     useEffect(() => {
         const container = particlesRef.current;
@@ -80,10 +72,7 @@ export const Hero = ({ setResumeModal }) => {
                             aria-hidden="true"
                         >
                             {Array.from(firstTitle).map((char, index) => (
-                                <b
-                                    key={index}
-                                    style={{ '--i': index }}
-                                >
+                                <b key={index} style={{ '--i': index }}>
                                     {char === ' ' ? '\u00A0' : char}
                                 </b>
                             ))}
@@ -111,6 +100,7 @@ export const Hero = ({ setResumeModal }) => {
                         infrastructure to solve real-world problems.
                     </p>
 
+                    {/* HERO ACTION BUTTONS */}
                     <div className="hero-reference-actions">
                         <a
                             href="https://wa.me/251912647374"
@@ -121,13 +111,22 @@ export const Hero = ({ setResumeModal }) => {
                             Let's Work Together
                         </a>
 
-                        <button
-                            type="button"
+                        <a
+                            href={Resume}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="hero-secondary-button"
-                            onClick={handleResume}
                         >
                             View Resume
-                        </button>
+                        </a>
+
+                        <a
+                            href={Resume}
+                            download="Fereja-Wale-Resume.pdf"
+                            className="hero-secondary-button"
+                        >
+                            Download Resume
+                        </a>
                     </div>
                 </motion.div>
 
@@ -288,7 +287,6 @@ export const Hero = ({ setResumeModal }) => {
                     transform-origin: center;
                     opacity: 0;
                     will-change: transform, opacity;
-
                     animation: kineticEnter 0.85s cubic-bezier(.2, .8, .2, 1) both !important;
                     animation-delay: calc(var(--i) * 0.055s) !important;
                     animation-iteration-count: 1 !important;
