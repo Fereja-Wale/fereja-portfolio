@@ -113,7 +113,9 @@ export const Hero = ({ setResumeModal }) => {
 
                     <div className="hero-reference-actions">
                         <a
-                            href="mailto:ferejawale@gmail.com"
+                            href="https://wa.me/251912647374"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="hero-primary-button"
                         >
                             Let's Work Together
