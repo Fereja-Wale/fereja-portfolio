@@ -119,14 +119,6 @@ export const Hero = () => {
                         >
                             View Resume
                         </a>
-
-                        <a
-                            href={Resume}
-                            download="Fereja-Wale-Resume.pdf"
-                            className="hero-secondary-button"
-                        >
-                            Download Resume
-                        </a>
                     </div>
                 </motion.div>
 
@@ -141,6 +133,10 @@ export const Hero = () => {
             </div>
 
             <style>{`
+                /* =========================================
+                   HERO SECTION
+                ========================================= */
+
                 .hero-reference {
                     position: relative;
                     isolation: isolate;
@@ -202,6 +198,10 @@ export const Hero = () => {
                     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
                 }
 
+                /* =========================================
+                   PARTICLES
+                ========================================= */
+
                 .hero-particles {
                     position: absolute;
                     inset: 0;
@@ -216,6 +216,10 @@ export const Hero = () => {
                     opacity: 0;
                     animation: heroParticleFloat 7s ease-in-out infinite;
                 }
+
+                /* =========================================
+                   HERO LAYOUT
+                ========================================= */
 
                 .hero-reference-inner {
                     position: relative;
@@ -233,6 +237,10 @@ export const Hero = () => {
                     max-width: 700px;
                 }
 
+                /* =========================================
+                   EYEBROW
+                ========================================= */
+
                 .hero-eyebrow {
                     margin-bottom: 22px;
                     color: #8da4ff;
@@ -240,6 +248,10 @@ export const Hero = () => {
                     font-weight: 700;
                     letter-spacing: 3px;
                 }
+
+                /* =========================================
+                   MAIN HEADING
+                ========================================= */
 
                 .hero-reference-title {
                     margin: 0 0 18px;
@@ -258,7 +270,9 @@ export const Hero = () => {
                     -webkit-text-fill-color: transparent;
                 }
 
-                /* KINETIC TITLE */
+                /* =========================================
+                   KINETIC TITLE
+                ========================================= */
 
                 .hero-reference .kinetic-heading {
                     display: flex;
@@ -287,6 +301,7 @@ export const Hero = () => {
                     transform-origin: center;
                     opacity: 0;
                     will-change: transform, opacity;
+
                     animation: kineticEnter 0.85s cubic-bezier(.2, .8, .2, 1) both !important;
                     animation-delay: calc(var(--i) * 0.055s) !important;
                     animation-iteration-count: 1 !important;
@@ -321,6 +336,10 @@ export const Hero = () => {
                     }
                 }
 
+                /* =========================================
+                   DESCRIPTION
+                ========================================= */
+
                 .hero-reference-description {
                     max-width: 620px;
                     margin: 0;
@@ -329,51 +348,164 @@ export const Hero = () => {
                     line-height: 1.9;
                 }
 
+                /* =========================================
+                   PREMIUM HERO BUTTONS
+                ========================================= */
+
                 .hero-reference-actions {
                     display: flex;
                     flex-wrap: wrap;
-                    gap: 16px;
-                    margin-top: 35px;
+                    align-items: center;
+                    gap: 18px;
+                    margin-top: 38px;
                 }
 
                 .hero-primary-button,
                 .hero-secondary-button {
-                    min-height: 50px;
-                    padding: 0 25px;
+                    position: relative;
+                    isolation: isolate;
+                    min-height: 56px;
+                    padding: 0 30px;
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    border-radius: 7px;
+                    gap: 10px;
+                    overflow: hidden;
+
+                    border-radius: 12px;
+                    font-family: 'Raleway', sans-serif;
                     font-size: 14px;
-                    font-weight: 700;
+                    font-weight: 800;
+                    letter-spacing: 0.2px;
                     text-decoration: none;
                     cursor: pointer;
-                    transition: all 0.3s ease;
+
+                    transition:
+                        transform 0.35s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease,
+                        background 0.35s ease;
                 }
 
+                /* WHATSAPP BUTTON */
+
                 .hero-primary-button {
-                    border: 1px solid #667eff;
-                    background: linear-gradient(120deg, #5368e8, #725de8);
                     color: #ffffff;
-                    box-shadow: 0 8px 25px rgba(83, 104, 232, 0.25);
+                    border: 1px solid rgba(151, 164, 255, 0.8);
+
+                    background: linear-gradient(
+                        115deg,
+                        #5368e8 0%,
+                        #725de8 50%,
+                        #a04fe8 100%
+                    );
+
+                    box-shadow:
+                        0 8px 25px rgba(83, 104, 232, 0.30),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                }
+
+                .hero-primary-button::before {
+                    content: "";
+                    position: absolute;
+                    z-index: -1;
+                    top: 0;
+                    left: -120%;
+                    width: 80%;
+                    height: 100%;
+
+                    background: linear-gradient(
+                        100deg,
+                        transparent,
+                        rgba(255, 255, 255, 0.28),
+                        transparent
+                    );
+
+                    transform: skewX(-25deg);
+                    transition: left 0.65s ease;
                 }
 
                 .hero-primary-button:hover {
-                    transform: translateY(-3px);
-                    box-shadow: 0 12px 30px rgba(83, 104, 232, 0.4);
+                    transform: translateY(-5px);
+                    box-shadow:
+                        0 15px 35px rgba(83, 104, 232, 0.45),
+                        0 0 25px rgba(114, 93, 232, 0.20);
                 }
 
+                .hero-primary-button:hover::before {
+                    left: 140%;
+                }
+
+                .hero-primary-button:active {
+                    transform: translateY(-1px) scale(0.98);
+                }
+
+                /* VIEW RESUME BUTTON */
+
                 .hero-secondary-button {
-                    border: 1px solid rgba(151, 169, 215, 0.35);
-                    background: rgba(255, 255, 255, 0.04);
-                    color: #ffffff;
+                    color: #eaf0ff;
+                    border: 1px solid rgba(130, 152, 255, 0.40);
+
+                    background: linear-gradient(
+                        135deg,
+                        rgba(255, 255, 255, 0.09),
+                        rgba(83, 104, 232, 0.08)
+                    );
+
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+
+                    box-shadow:
+                        0 8px 22px rgba(0, 0, 0, 0.16),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                }
+
+                .hero-secondary-button::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    z-index: -1;
+                    border-radius: inherit;
+
+                    background: linear-gradient(
+                        120deg,
+                        rgba(83, 104, 232, 0.25),
+                        rgba(53, 220, 233, 0.16)
+                    );
+
+                    opacity: 0;
+                    transition: opacity 0.35s ease;
                 }
 
                 .hero-secondary-button:hover {
-                    border-color: #8298ff;
-                    background: rgba(130, 152, 255, 0.12);
-                    transform: translateY(-3px);
+                    color: #ffffff;
+                    border-color: #68d8ed;
+                    transform: translateY(-5px);
+
+                    box-shadow:
+                        0 12px 30px rgba(0, 0, 0, 0.25),
+                        0 0 20px rgba(53, 220, 233, 0.16);
                 }
+
+                .hero-secondary-button:hover::before {
+                    opacity: 1;
+                }
+
+                .hero-secondary-button:active {
+                    transform: translateY(-1px) scale(0.98);
+                }
+
+                /* KEYBOARD ACCESSIBILITY */
+
+                .hero-primary-button:focus-visible,
+                .hero-secondary-button:focus-visible {
+                    outline: 3px solid #68d8ed;
+                    outline-offset: 5px;
+                }
+
+                /* =========================================
+                   HERO IMAGE
+                ========================================= */
 
                 .hero-reference-image {
                     display: flex;
@@ -390,6 +522,10 @@ export const Hero = () => {
                     filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
                     animation: heroImageFloat 6s ease-in-out infinite;
                 }
+
+                /* =========================================
+                   ANIMATIONS
+                ========================================= */
 
                 @keyframes heroGlow {
                     from {
@@ -423,6 +559,10 @@ export const Hero = () => {
                     }
                 }
 
+                /* =========================================
+                   TABLET
+                ========================================= */
+
                 @media (max-width: 900px) {
                     .hero-reference {
                         padding: 120px 6% 75px;
@@ -455,6 +595,10 @@ export const Hero = () => {
                     }
                 }
 
+                /* =========================================
+                   MOBILE
+                ========================================= */
+
                 @media (max-width: 520px) {
                     .hero-reference {
                         min-height: auto;
@@ -477,17 +621,23 @@ export const Hero = () => {
 
                     .hero-reference-actions {
                         flex-direction: column;
+                        gap: 13px;
                     }
 
                     .hero-primary-button,
                     .hero-secondary-button {
                         width: 100%;
+                        min-height: 54px;
                     }
 
                     .hero-reference-image img {
                         max-width: 280px;
                     }
                 }
+
+                /* =========================================
+                   REDUCED MOTION
+                ========================================= */
 
                 @media (prefers-reduced-motion: reduce) {
                     .hero-glow,
@@ -500,6 +650,11 @@ export const Hero = () => {
                         animation: none !important;
                         opacity: 1;
                         transform: none;
+                    }
+
+                    .hero-primary-button,
+                    .hero-secondary-button {
+                        transition: none;
                     }
                 }
             `}</style>
