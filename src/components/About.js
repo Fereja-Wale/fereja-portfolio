@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -115,7 +114,7 @@ export const About = () => {
 
                     <div className="about-social-links">
                         <a
-                            href="https://www.upwork.com"
+                            href="https://www.upwork.com/freelancers/~01865df8319a1f9a7d?mp_source=share"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="about-social-link upwork-link"
@@ -125,7 +124,7 @@ export const About = () => {
                         </a>
 
                         <a
-                            href="https://www.fiverr.com"
+                            href="https://www.fiverr.com/ferejawalen?public_mode=true"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="about-social-link fiverr-link"
