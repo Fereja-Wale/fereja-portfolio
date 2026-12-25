@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -31,77 +32,25 @@ const principles = [
 const principlesIcons = {
     speed: (
         <svg viewBox="0 0 64 64" fill="none">
-            <path
-                d="M9 43a23 23 0 1 1 46 0"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-            />
-            <path
-                d="M9 43h46"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-            />
-            <path
-                d="m32 33 13-13"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-            />
+            <path d="M9 43a23 23 0 1 1 46 0" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+            <path d="M9 43h46" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+            <path d="m32 33 13-13" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
             <circle cx="32" cy="33" r="4" fill="currentColor" />
         </svg>
     ),
     responsive: (
         <svg viewBox="0 0 64 64" fill="none">
-            <rect
-                x="5"
-                y="10"
-                width="43"
-                height="33"
-                rx="3"
-                stroke="currentColor"
-                strokeWidth="5"
-            />
-            <path
-                d="M18 53h18M27 43v10"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-            />
-            <rect
-                x="42"
-                y="28"
-                width="17"
-                height="27"
-                rx="3"
-                stroke="currentColor"
-                strokeWidth="4"
-            />
+            <rect x="5" y="10" width="43" height="33" rx="3" stroke="currentColor" strokeWidth="5" />
+            <path d="M18 53h18M27 43v10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            <rect x="42" y="28" width="17" height="27" rx="3" stroke="currentColor" strokeWidth="4" />
             <circle cx="50.5" cy="49" r="1.5" fill="currentColor" />
         </svg>
     ),
     dynamic: (
         <svg viewBox="0 0 64 64" fill="none">
-            <path
-                d="M32 7c-11 0-19 8-19 19 0 8 5 13 10 18h18c5-5 10-10 10-18C51 15 43 7 32 7Z"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinejoin="round"
-            />
-            <path
-                d="M23 44h18M25 51h14M28 57h8"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-            />
-            <path
-                d="m25 26 6 6 9-11"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
+            <path d="M32 7c-11 0-19 8-19 19 0 8 5 13 10 18h18c5-5 10-10 10-18C51 15 43 7 32 7Z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
+            <path d="M23 44h18M25 51h14M28 57h8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            <path d="m25 26 6 6 9-11" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     )
 };
@@ -119,6 +68,7 @@ export const About = () => {
     return (
         <section className="about-reference" id="about">
             <div className="about-reference-glow" />
+            <div className="about-reference-stars" aria-hidden="true" />
 
             <div className="about-reference-inner">
 
@@ -306,9 +256,11 @@ export const About = () => {
                     background: var(--about-bg);
                 }
 
+                /* BACKGROUND GLOW */
+
                 .about-reference-glow {
                     position: absolute;
-                    z-index: -1;
+                    z-index: 0;
                     width: 550px;
                     height: 550px;
                     top: 15%;
@@ -320,7 +272,62 @@ export const About = () => {
                     pointer-events: none;
                 }
 
+                /* PARALLAX PIXEL STARS */
+
+                .about-reference-stars {
+                    position: absolute;
+                    z-index: 0;
+                    inset: 0;
+                    overflow: hidden;
+                    pointer-events: none;
+                    opacity: .55;
+
+                    background-image:
+                        radial-gradient(1px 1px at 25px 35px, #ffffff 99%, transparent),
+                        radial-gradient(1.5px 1.5px at 85px 115px, #35dce9 99%, transparent),
+                        radial-gradient(2px 2px at 145px 65px, #8298ff 99%, transparent),
+                        radial-gradient(1px 1px at 190px 175px, #ffffff 99%, transparent);
+
+                    background-size:
+                        190px 190px,
+                        270px 270px,
+                        350px 350px,
+                        430px 430px;
+
+                    background-repeat: repeat;
+
+                    animation: aboutStarParallax 90s linear infinite;
+                }
+
+                @keyframes aboutStarParallax {
+                    0% {
+                        background-position:
+                            0 0,
+                            0 0,
+                            0 0,
+                            0 0;
+                    }
+
+                    50% {
+                        background-position:
+                            100px 150px,
+                            -130px 90px,
+                            175px -120px,
+                            -90px 160px;
+                    }
+
+                    100% {
+                        background-position:
+                            200px 300px,
+                            -260px 180px,
+                            350px -240px,
+                            -180px 320px;
+                    }
+                }
+
                 .about-reference-inner {
+                    position: relative;
+                    z-index: 1;
                     width: 100%;
                     max-width: 1200px;
                     margin: 0 auto;
@@ -705,9 +712,18 @@ export const About = () => {
                     .principle-card-reference h3 {
                         font-size: 1.25rem;
                     }
+
+                    .about-reference-stars {
+                        opacity: .3;
+                        animation-duration: 120s;
+                    }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
+                    .about-reference-stars {
+                        animation: none;
+                    }
+
                     .about-reference *,
                     .about-reference *::before,
                     .about-reference *::after {
