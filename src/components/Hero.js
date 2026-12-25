@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
@@ -66,9 +67,10 @@ export const Hero = ({ setResumeModal }) => {
                         Hi, I'm <span>Fereja Wale</span>
                     </h1>
 
+                    {/* Restored original Hero headline */}
                     <h2 className="hero-reference-subtitle">
-                        Software Engineering, Systems
-                        <span> & Infrastructure</span>
+                        DevOps, Systems
+                        <span> & Full-Stack Engineer.</span>
                     </h2>
 
                     <p className="hero-reference-description">
