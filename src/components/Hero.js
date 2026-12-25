@@ -5,8 +5,27 @@ import { motion } from 'framer-motion';
 import hero5 from '../images/hero-5.png';
 import Resume from '../images/resume.pdf';
 
-export const Hero = () => {
+export const Hero = ({ setResumeModal }) => {
     const particlesRef = useRef(null);
+
+    const whatsappUrl = 'https://wa.me/251912647374';
+
+    const handleResume = () => {
+        if (setResumeModal) {
+            setResumeModal(true);
+        } else {
+            window.open(Resume, '_blank', 'noopener,noreferrer');
+        }
+    };
+
+    const handleDownloadResume = () => {
+        const link = document.createElement('a');
+        link.href = Resume;
+        link.download = 'Fereja-Wale-Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
 
     useEffect(() => {
         const container = particlesRef.current;
@@ -34,9 +53,6 @@ export const Hero = () => {
         };
     }, []);
 
-    const firstTitle = 'DevOps, Systems ';
-    const secondTitle = '& Full-Stack Engineer.';
-
     return (
         <section className="hero-reference">
             <div className="hero-effects">
@@ -62,35 +78,9 @@ export const Hero = () => {
                         Hi, I'm <span>Fereja Wale</span>
                     </h1>
 
-                    {/* KINETIC TITLE */}
-                    <h2
-                        className="hero-reference-subtitle kinetic-heading"
-                        aria-label="DevOps, Systems & Full-Stack Engineer."
-                    >
-                        <span
-                            className="fx-kinetic kinetic-title-white"
-                            aria-hidden="true"
-                        >
-                            {Array.from(firstTitle).map((char, index) => (
-                                <b key={index} style={{ '--i': index }}>
-                                    {char === ' ' ? '\u00A0' : char}
-                                </b>
-                            ))}
-                        </span>
-
-                        <span
-                            className="fx-kinetic kinetic-title-cyan"
-                            aria-hidden="true"
-                        >
-                            {Array.from(secondTitle).map((char, index) => (
-                                <b
-                                    key={index}
-                                    style={{ '--i': index + firstTitle.length }}
-                                >
-                                    {char === ' ' ? '\u00A0' : char}
-                                </b>
-                            ))}
-                        </span>
+                    <h2 className="hero-reference-subtitle">
+                        DevOps, Systems
+                        <span> & Full-Stack Engineer.</span>
                     </h2>
 
                     <p className="hero-reference-description">
@@ -100,10 +90,9 @@ export const Hero = () => {
                         infrastructure to solve real-world problems.
                     </p>
 
-                    {/* HERO ACTION BUTTONS */}
                     <div className="hero-reference-actions">
                         <a
-                            href="https://wa.me/251912647374"
+                            href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hero-primary-button"
@@ -111,14 +100,21 @@ export const Hero = () => {
                             Let's Work Together
                         </a>
 
-                        <a
-                            href={Resume}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <button
+                            type="button"
                             className="hero-secondary-button"
+                            onClick={handleResume}
                         >
                             View Resume
-                        </a>
+                        </button>
+
+                        <button
+                            type="button"
+                            className="hero-download-button"
+                            onClick={handleDownloadResume}
+                        >
+                            Download Resume
+                        </button>
                     </div>
                 </motion.div>
 
@@ -149,6 +145,10 @@ export const Hero = () => {
                     background: #050914;
                     color: #ffffff;
                 }
+
+                /* =========================================
+                   BACKGROUND EFFECTS
+                ========================================= */
 
                 .hero-effects {
                     position: absolute;
@@ -198,10 +198,6 @@ export const Hero = () => {
                     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
                 }
 
-                /* =========================================
-                   PARTICLES
-                ========================================= */
-
                 .hero-particles {
                     position: absolute;
                     inset: 0;
@@ -238,269 +234,145 @@ export const Hero = () => {
                 }
 
                 /* =========================================
-                   EYEBROW
+                   PREMIUM TYPOGRAPHY
                 ========================================= */
 
                 .hero-eyebrow {
                     margin-bottom: 22px;
-                    color: #8da4ff;
-                    font-size: 13px;
-                    font-weight: 700;
-                    letter-spacing: 3px;
+                    color: #65dce9;
+                    font-size: 12px;
+                    font-weight: 850;
+                    letter-spacing: 3.2px;
+                    text-transform: uppercase;
                 }
 
-                /* =========================================
-                   MAIN HEADING
-                ========================================= */
-
                 .hero-reference-title {
-                    margin: 0 0 18px;
+                    margin: 0 0 22px;
                     color: #ffffff;
-                    font-size: clamp(42px, 5.5vw, 72px);
-                    line-height: 1.12;
-                    font-weight: 800;
-                    letter-spacing: -2px;
+                    font-family: 'Raleway', sans-serif;
+                    font-size: clamp(48px, 6vw, 82px);
+                    line-height: 1.08;
+                    font-weight: 900;
+                    letter-spacing: -2.8px;
+                    text-shadow: 0 4px 25px rgba(255, 255, 255, 0.06);
                 }
 
                 .hero-reference-title span {
-                    color: #8298ff;
-                    background: linear-gradient(90deg, #8298ff, #53c9ee);
+                    display: inline-block;
+                    background: linear-gradient(
+                        100deg,
+                        #8298ff 0%,
+                        #619bff 38%,
+                        #35c9ed 72%,
+                        #58eee0 100%
+                    );
                     -webkit-background-clip: text;
                     background-clip: text;
                     -webkit-text-fill-color: transparent;
+                    filter: drop-shadow(0 5px 16px rgba(53, 201, 237, 0.16));
                 }
 
-                /* =========================================
-                   KINETIC TITLE
-                ========================================= */
-
-                .hero-reference .kinetic-heading {
-                    display: flex;
-                    flex-wrap: wrap;
-                    align-items: center;
-                    gap: 0 8px;
-                    margin: 0 0 22px;
-                    color: #e1e8ff;
-                    font-size: clamp(21px, 2.5vw, 30px);
-                    line-height: 1.5;
-                    font-weight: 800;
-                    overflow: visible;
+                .hero-reference-subtitle {
+                    margin: 0 0 23px;
+                    color: #f4f7ff;
+                    font-family: 'Raleway', sans-serif;
+                    font-size: clamp(23px, 3vw, 34px);
+                    line-height: 1.4;
+                    font-weight: 850;
+                    letter-spacing: -0.8px;
                 }
 
-                .hero-reference .fx-kinetic {
-                    display: inline-flex;
-                    align-items: center;
-                    white-space: pre;
-                    perspective: 600px;
-                }
-
-                .hero-reference .fx-kinetic b {
+                .hero-reference-subtitle span {
                     display: inline-block;
-                    font: inherit;
-                    font-weight: 800;
-                    transform-origin: center;
-                    opacity: 0;
-                    will-change: transform, opacity;
-
-                    animation: kineticEnter 0.85s cubic-bezier(.2, .8, .2, 1) both !important;
-                    animation-delay: calc(var(--i) * 0.055s) !important;
-                    animation-iteration-count: 1 !important;
+                    color: #42dce9;
+                    background: linear-gradient(
+                        100deg,
+                        #43d9ed,
+                        #65f0dd,
+                        #55c9ff
+                    );
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    filter: drop-shadow(0 0 12px rgba(53, 220, 233, 0.3));
                 }
-
-                .hero-reference .kinetic-title-white b {
-                    color: #f8fbff;
-                    text-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
-                }
-
-                .hero-reference .kinetic-title-cyan b {
-                    color: #35dce9;
-                    text-shadow:
-                        0 0 12px rgba(0, 229, 237, 0.65),
-                        0 0 24px rgba(0, 229, 237, 0.25);
-                }
-
-                @keyframes kineticEnter {
-                    0% {
-                        opacity: 0;
-                        transform: translateY(35px) rotate(-12deg);
-                    }
-
-                    65% {
-                        opacity: 1;
-                        transform: translateY(-7px) rotate(4deg);
-                    }
-
-                    100% {
-                        opacity: 1;
-                        transform: translateY(0) rotate(0);
-                    }
-                }
-
-                /* =========================================
-                   DESCRIPTION
-                ========================================= */
 
                 .hero-reference-description {
                     max-width: 620px;
                     margin: 0;
-                    color: #aab5ce;
+                    color: #b9c7dc;
                     font-size: 16px;
+                    font-weight: 450;
                     line-height: 1.9;
+                    letter-spacing: 0.1px;
                 }
 
                 /* =========================================
-                   PREMIUM HERO BUTTONS
+                   HERO BUTTONS
                 ========================================= */
 
                 .hero-reference-actions {
                     display: flex;
                     flex-wrap: wrap;
-                    align-items: center;
-                    gap: 18px;
-                    margin-top: 38px;
+                    gap: 14px;
+                    margin-top: 35px;
                 }
 
                 .hero-primary-button,
-                .hero-secondary-button {
+                .hero-secondary-button,
+                .hero-download-button {
                     position: relative;
-                    isolation: isolate;
-                    min-height: 56px;
-                    padding: 0 30px;
+                    min-height: 52px;
+                    padding: 0 25px;
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 10px;
-                    overflow: hidden;
-
-                    border-radius: 12px;
+                    border-radius: 9px;
                     font-family: 'Raleway', sans-serif;
                     font-size: 14px;
                     font-weight: 800;
-                    letter-spacing: 0.2px;
                     text-decoration: none;
                     cursor: pointer;
-
-                    transition:
-                        transform 0.35s ease,
-                        box-shadow 0.35s ease,
-                        border-color 0.35s ease,
-                        background 0.35s ease;
+                    transition: all .3s ease;
                 }
-
-                /* WHATSAPP BUTTON */
 
                 .hero-primary-button {
+                    border: 1px solid #6b86ff;
+                    background: linear-gradient(120deg, #5368e8, #725de8);
                     color: #ffffff;
-                    border: 1px solid rgba(151, 164, 255, 0.8);
-
-                    background: linear-gradient(
-                        115deg,
-                        #5368e8 0%,
-                        #725de8 50%,
-                        #a04fe8 100%
-                    );
-
-                    box-shadow:
-                        0 8px 25px rgba(83, 104, 232, 0.30),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-                }
-
-                .hero-primary-button::before {
-                    content: "";
-                    position: absolute;
-                    z-index: -1;
-                    top: 0;
-                    left: -120%;
-                    width: 80%;
-                    height: 100%;
-
-                    background: linear-gradient(
-                        100deg,
-                        transparent,
-                        rgba(255, 255, 255, 0.28),
-                        transparent
-                    );
-
-                    transform: skewX(-25deg);
-                    transition: left 0.65s ease;
+                    box-shadow: 0 8px 28px rgba(83, 104, 232, .28);
                 }
 
                 .hero-primary-button:hover {
-                    transform: translateY(-5px);
-                    box-shadow:
-                        0 15px 35px rgba(83, 104, 232, 0.45),
-                        0 0 25px rgba(114, 93, 232, 0.20);
+                    transform: translateY(-4px);
+                    box-shadow: 0 13px 35px rgba(83, 104, 232, .45);
                 }
-
-                .hero-primary-button:hover::before {
-                    left: 140%;
-                }
-
-                .hero-primary-button:active {
-                    transform: translateY(-1px) scale(0.98);
-                }
-
-                /* VIEW RESUME BUTTON */
 
                 .hero-secondary-button {
-                    color: #eaf0ff;
-                    border: 1px solid rgba(130, 152, 255, 0.40);
-
-                    background: linear-gradient(
-                        135deg,
-                        rgba(255, 255, 255, 0.09),
-                        rgba(83, 104, 232, 0.08)
-                    );
-
-                    backdrop-filter: blur(12px);
-                    -webkit-backdrop-filter: blur(12px);
-
-                    box-shadow:
-                        0 8px 22px rgba(0, 0, 0, 0.16),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-                }
-
-                .hero-secondary-button::before {
-                    content: "";
-                    position: absolute;
-                    inset: 0;
-                    z-index: -1;
-                    border-radius: inherit;
-
-                    background: linear-gradient(
-                        120deg,
-                        rgba(83, 104, 232, 0.25),
-                        rgba(53, 220, 233, 0.16)
-                    );
-
-                    opacity: 0;
-                    transition: opacity 0.35s ease;
+                    border: 1px solid rgba(105, 211, 238, .45);
+                    background: rgba(53, 220, 233, .07);
+                    color: #e9faff;
                 }
 
                 .hero-secondary-button:hover {
+                    border-color: #42dce9;
+                    background: rgba(53, 220, 233, .14);
                     color: #ffffff;
-                    border-color: #68d8ed;
-                    transform: translateY(-5px);
-
-                    box-shadow:
-                        0 12px 30px rgba(0, 0, 0, 0.25),
-                        0 0 20px rgba(53, 220, 233, 0.16);
+                    box-shadow: 0 8px 25px rgba(53, 220, 233, .12);
+                    transform: translateY(-4px);
                 }
 
-                .hero-secondary-button:hover::before {
-                    opacity: 1;
+                .hero-download-button {
+                    border: 1px solid rgba(151, 169, 215, .35);
+                    background: rgba(255, 255, 255, .04);
+                    color: #c7d6e9;
                 }
 
-                .hero-secondary-button:active {
-                    transform: translateY(-1px) scale(0.98);
-                }
-
-                /* KEYBOARD ACCESSIBILITY */
-
-                .hero-primary-button:focus-visible,
-                .hero-secondary-button:focus-visible {
-                    outline: 3px solid #68d8ed;
-                    outline-offset: 5px;
+                .hero-download-button:hover {
+                    border-color: #8298ff;
+                    color: #ffffff;
+                    background: rgba(130, 152, 255, .12);
+                    transform: translateY(-4px);
                 }
 
                 /* =========================================
@@ -519,7 +391,7 @@ export const Hero = () => {
                     max-width: 440px;
                     height: auto;
                     object-fit: contain;
-                    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
+                    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, .35));
                     animation: heroImageFloat 6s ease-in-out infinite;
                 }
 
@@ -544,7 +416,7 @@ export const Hero = () => {
                     }
 
                     50% {
-                        opacity: 0.65;
+                        opacity: .65;
                         transform: translateY(-35px);
                     }
                 }
@@ -586,10 +458,6 @@ export const Hero = () => {
                         justify-content: center;
                     }
 
-                    .hero-reference .kinetic-heading {
-                        justify-content: center;
-                    }
-
                     .hero-reference-image img {
                         max-width: 340px;
                     }
@@ -606,28 +474,28 @@ export const Hero = () => {
                     }
 
                     .hero-reference-title {
-                        font-size: 42px;
-                        letter-spacing: -1.5px;
+                        font-size: 43px;
+                        letter-spacing: -1.8px;
                     }
 
-                    .hero-reference .kinetic-heading {
-                        font-size: 21px;
-                        gap: 0 5px;
+                    .hero-reference-subtitle {
+                        font-size: 22px;
+                        letter-spacing: -.4px;
                     }
 
                     .hero-reference-description {
+                        color: #c0cce0;
                         font-size: 14px;
                     }
 
                     .hero-reference-actions {
                         flex-direction: column;
-                        gap: 13px;
                     }
 
                     .hero-primary-button,
-                    .hero-secondary-button {
+                    .hero-secondary-button,
+                    .hero-download-button {
                         width: 100%;
-                        min-height: 54px;
                     }
 
                     .hero-reference-image img {
@@ -646,15 +514,10 @@ export const Hero = () => {
                         animation: none;
                     }
 
-                    .hero-reference .fx-kinetic b {
-                        animation: none !important;
-                        opacity: 1;
-                        transform: none;
-                    }
-
-                    .hero-primary-button,
-                    .hero-secondary-button {
-                        transition: none;
+                    .hero-reference *,
+                    .hero-reference *::before,
+                    .hero-reference *::after {
+                        transition-duration: .01ms !important;
                     }
                 }
             `}</style>
