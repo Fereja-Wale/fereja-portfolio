@@ -1,6 +1,6 @@
-```css
+
 /* =========================================
-   PREMIUM PORTFOLIO — GLOBAL STYLES
+   PREMIUM PORTFOLIO — GLOBAL DESIGN SYSTEM
 ========================================= */
 
 :root {
@@ -26,6 +26,13 @@
     --ink: currentColor;
     --ink-2: #FF4FD8;
     --ink-3: #4FF8FF;
+
+    --gradient-primary: linear-gradient(110deg, #5368e8, #8966e8, #35b9e8);
+    --gradient-warm: linear-gradient(110deg, #ff8a65, #ed5da8, #8966e8);
+    --gradient-cool: linear-gradient(110deg, #35b9e8, #5368e8, #8966e8);
+
+    --font-heading: 'Raleway', sans-serif;
+    --font-body: 'Roboto', sans-serif;
 }
 
 /* =========================================
@@ -55,8 +62,9 @@ body {
     margin: 0;
     overflow-x: clip;
 
-    font-family: 'Roboto', sans-serif;
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 450;
     color: var(--text);
     letter-spacing: -0.15px;
 
@@ -163,7 +171,7 @@ body {
 }
 
 /* =========================================
-   PREMIUM GLOBAL TYPOGRAPHY
+   GLOBAL TYPOGRAPHY
 ========================================= */
 
 h1,
@@ -172,7 +180,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--font-heading);
     color: var(--heading);
     font-weight: 800;
     line-height: 1.2;
@@ -195,9 +203,15 @@ h3 {
     letter-spacing: -0.5px;
 }
 
+h4,
+h5,
+h6 {
+    font-weight: 800;
+}
+
 p {
     color: var(--text);
-    font-weight: 400;
+    font-weight: 450;
     line-height: 1.85;
     letter-spacing: 0.05px;
     text-wrap: pretty;
@@ -206,6 +220,11 @@ p {
 strong,
 b {
     font-weight: 800;
+    color: inherit;
+}
+
+small {
+    font-weight: 500;
 }
 
 a {
@@ -214,11 +233,56 @@ a {
     transition: all 0.3s ease;
 }
 
-button {
+button,
+input,
+textarea,
+select {
     font-family: inherit;
-    font-weight: 700;
+}
+
+button {
+    font-weight: 750;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   PREMIUM TEXT UTILITIES
+========================================= */
+
+.text-gradient,
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cool {
+    background: var(--gradient-cool);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-accent {
+    color: var(--primary);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+.text-strong {
+    color: var(--heading);
+    font-weight: 800;
 }
 
 /* =========================================
@@ -237,8 +301,19 @@ button {
 }
 
 .navbar a {
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: 0.1px;
+}
+
+.navbar a:hover {
+    color: var(--primary);
+}
+
+.navbar-brand,
+.navbar .logo {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    letter-spacing: -0.8px;
 }
 
 /* =========================================
@@ -263,11 +338,7 @@ button {
 
 .social-icon:hover {
     transform: translateY(-4px);
-    background: linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
+    background: var(--gradient-primary);
     color: #ffffff;
 }
 
@@ -283,7 +354,7 @@ button,
         transform 0.3s ease,
         box-shadow 0.3s ease,
         background 0.3s ease;
-    font-weight: 750;
+    font-weight: 800;
     letter-spacing: 0.15px;
 }
 
@@ -299,7 +370,7 @@ button,
 ========================================= */
 
 .section-heading {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--font-heading);
     font-size: clamp(2rem, 4vw, 3.2rem);
     font-weight: 900;
     color: var(--heading);
@@ -309,21 +380,17 @@ button,
 }
 
 .section-heading span {
-    background: linear-gradient(
-        110deg,
-        #5368e8 0%,
-        #8966e8 48%,
-        #35b9e8 100%
-    );
+    background: var(--gradient-primary);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .tagline {
+    display: inline-block;
     color: var(--primary);
     font-size: 0.82rem;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2.2px;
     text-transform: uppercase;
 }
@@ -334,9 +401,67 @@ button,
     margin: 16px auto 0;
     color: var(--text);
     font-size: 15.5px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.9;
     letter-spacing: 0.1px;
+}
+
+/* =========================================
+   GLOBAL SECTION SPACING
+========================================= */
+
+section h2,
+section h3 {
+    text-wrap: balance;
+}
+
+section p {
+    text-wrap: pretty;
+}
+
+/* =========================================
+   ABOUT SECTION TYPOGRAPHY
+========================================= */
+
+.about-section h1,
+.about-section h2,
+.about-section h3,
+.about-section h4 {
+    font-weight: 850;
+}
+
+.about-section p {
+    font-size: 15.5px;
+    line-height: 1.9;
+}
+
+.about-section strong,
+.about-section b {
+    color: var(--primary-dark);
+    font-weight: 850;
+}
+
+/* =========================================
+   SKILLS SECTION TYPOGRAPHY
+========================================= */
+
+.skills-section h2,
+.skills-section h3,
+.skills-section h4 {
+    font-weight: 850;
+}
+
+.skills-section h3 {
+    letter-spacing: -0.6px;
+}
+
+.skills-section p {
+    line-height: 1.8;
+}
+
+.skills-section strong {
+    color: var(--primary);
+    font-weight: 850;
 }
 
 /* =========================================
@@ -367,8 +492,51 @@ button,
 .certificate-card h3,
 .skill-card h3,
 .about-card h3 {
-    font-weight: 850;
-    letter-spacing: -0.45px;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    letter-spacing: -0.55px;
+}
+
+.project-card p,
+.certificate-card p,
+.skill-card p,
+.about-card p {
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PROJECT SECTION TYPOGRAPHY
+========================================= */
+
+.projects-section h2,
+.projects-section h3 {
+    font-weight: 900;
+}
+
+.projects-section h3 {
+    letter-spacing: -0.5px;
+}
+
+.projects-section p {
+    line-height: 1.8;
+}
+
+/* =========================================
+   CERTIFICATES TYPOGRAPHY
+========================================= */
+
+.certificates-section h2,
+.certificates-section h3 {
+    font-weight: 900;
+}
+
+.certificates-section h3 {
+    letter-spacing: -0.5px;
+}
+
+.certificates-section p {
+    line-height: 1.75;
 }
 
 /* =========================================
@@ -383,7 +551,7 @@ button,
     gap: 8px;
     padding: 11px 18px;
     border-radius: 10px;
-    font-weight: 750;
+    font-weight: 800;
     letter-spacing: 0.15px;
     transition: all 0.3s ease;
 }
@@ -391,6 +559,28 @@ button,
 .github-btn:hover,
 .live-link-btn:hover {
     transform: translateY(-3px);
+}
+
+/* =========================================
+   FORMS & CONTACT TYPOGRAPHY
+========================================= */
+
+input,
+textarea,
+select {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #929db2;
+    font-weight: 450;
+}
+
+label {
+    font-weight: 750;
+    color: var(--heading);
 }
 
 /* =========================================
@@ -410,6 +600,36 @@ button,
     width: 100%;
     max-width: 100%;
     min-width: 0;
+}
+
+/* =========================================
+   HERO — PRESERVE DARK THEME
+========================================= */
+
+.hero-reference h1,
+.hero-reference h2,
+.hero-reference h3 {
+    font-family: var(--font-heading);
+}
+
+.hero-reference .hero-reference-title {
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.hero-reference .hero-reference-subtitle {
+    color: #e1e8ff;
+    font-weight: 750;
+}
+
+.hero-reference .hero-reference-description {
+    color: #aab5ce;
+    font-weight: 500;
+}
+
+.hero-reference .hero-eyebrow {
+    color: #8da4ff;
+    font-weight: 800;
 }
 
 /* =========================================
@@ -514,9 +734,19 @@ button,
         --page-gutter: 8px;
     }
 
+    body {
+        font-size: 14.5px;
+    }
+
     .section-heading {
         font-size: clamp(1.8rem, 6vw, 2.5rem);
         letter-spacing: -0.8px;
+    }
+
+    .section-description,
+    .skills-description {
+        font-size: 14.5px;
+        line-height: 1.8;
     }
 
     .social-links {
@@ -552,6 +782,11 @@ button,
 
     .section-heading {
         font-size: 1.7rem;
+    }
+
+    .section-description,
+    .skills-description {
+        font-size: 14px;
     }
 }
 
