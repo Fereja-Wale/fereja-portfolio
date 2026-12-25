@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -158,8 +157,8 @@ export const About = () => {
                             Functions</strong>—alongside practical experience
                             administering systems and supporting application
                             delivery. I hold a <strong>BSc in Software
-                            Engineering</strong> and a{' '}
-                            <strong>Microsoft MCSA: Windows Server</strong>{' '}
+                            Engineering from Jigjiga University, Ethiopia</strong>{' '}
+                            and a <strong>Microsoft MCSA: Windows Server</strong>{' '}
                             certification.
                         </p>
                     </div>
@@ -213,7 +212,7 @@ export const About = () => {
                         <div className="about-stat-reference">
                             <strong>BSc</strong>
                             <span>Software Engineering</span>
-                            <small>Bachelor's Degree</small>
+                            <small>Jigjiga University, Ethiopia</small>
                         </div>
 
                         <div className="about-stat-reference">
@@ -720,3 +719,5 @@ export const About = () => {
         </section>
     );
 };
+
+export default About;
