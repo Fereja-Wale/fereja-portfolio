@@ -44,7 +44,7 @@ export const Hero = ({ setResumeModal }) => {
                         Hello, I'm
                     </motion.p>
 
-                    {/* ANIMATED NAME */}
+                    {/* NAME WITH MIRROR REFLECTION */}
                     <motion.h1
                         className="hero-name"
                         initial={{ opacity: 0 }}
@@ -54,7 +54,7 @@ export const Hero = ({ setResumeModal }) => {
                         FEREJA <span>WALE.</span>
                     </motion.h1>
 
-                    {/* ANIMATED PROFESSIONAL TITLE */}
+                    {/* TITLE WITH MIRROR REFLECTION */}
                     <motion.div
                         className="hero-title-block"
                         initial={{ opacity: 0 }}
@@ -196,17 +196,9 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 @keyframes heroBackgroundFlow {
-                    0% {
-                        background-position: 0% 50%;
-                    }
-
-                    50% {
-                        background-position: 100% 50%;
-                    }
-
-                    100% {
-                        background-position: 0% 50%;
-                    }
+                    0% { background-position: 0% 50%; }
+                    50% { background-position: 100% 50%; }
+                    100% { background-position: 0% 50%; }
                 }
 
                 .hero-reference-background {
@@ -255,6 +247,7 @@ export const Hero = ({ setResumeModal }) => {
                     width: 100%;
                     max-width: 680px;
                     min-width: 0;
+                    overflow: visible;
                 }
 
                 .hero-eyebrow {
@@ -273,7 +266,11 @@ export const Hero = ({ setResumeModal }) => {
                     width: 38px;
                     height: 3px;
                     flex-shrink: 0;
-                    background: linear-gradient(90deg, #f0a36e, #00e5ed);
+                    background: linear-gradient(
+                        90deg,
+                        #f0a36e,
+                        #00e5ed
+                    );
                 }
 
                 .hero-greeting {
@@ -284,57 +281,57 @@ export const Hero = ({ setResumeModal }) => {
                 }
 
                 /* =====================================
-                   NAME — SMOOTH GRADIENT
+                   NAME — MIRROR REFLECTION
                 ===================================== */
 
                 .hero-name {
-                    margin: 0 0 25px;
+                    display: inline-block;
+                    width: fit-content;
+                    max-width: 100%;
+
+                    margin: 0 0 43px;
                     color: #f8fbff;
 
                     font-size: clamp(2.8rem, 5.1vw, 4.8rem);
                     font-weight: 950;
                     line-height: 1.05;
                     letter-spacing: -2.5px;
+
+                    -webkit-box-reflect: below 3px
+                        linear-gradient(
+                            transparent 35%,
+                            rgba(255, 255, 255, .22)
+                        );
+
+                    animation: mirrorFloat 3s ease-in-out infinite;
+                    will-change: transform;
                 }
 
                 .hero-name span {
-                    display: inline-block;
-
                     background: linear-gradient(
                         110deg,
                         #ffad79,
                         #f4c18e,
                         #8de2c4,
-                        #35dce9,
-                        #ffad79
+                        #35dce9
                     );
 
-                    background-size: 250% auto;
                     background-clip: text;
                     -webkit-background-clip: text;
                     color: transparent;
-
-                    animation: nameColorFlow 7s ease-in-out infinite;
-                }
-
-                @keyframes nameColorFlow {
-                    0% {
-                        background-position: 0% center;
-                    }
-
-                    50% {
-                        background-position: 100% center;
-                    }
-
-                    100% {
-                        background-position: 0% center;
-                    }
                 }
 
                 /* =====================================
-                   TITLE — GLOWING 3D APPEARANCE
-                   NO ROTATION OR MOVEMENT
+                   TITLE — MIRROR REFLECTION
                 ===================================== */
+
+                .hero-title-block {
+                    display: block;
+                    width: fit-content;
+                    max-width: 100%;
+                    overflow: visible;
+                    padding-bottom: 42px;
+                }
 
                 .hero-title {
                     display: flex;
@@ -342,10 +339,23 @@ export const Hero = ({ setResumeModal }) => {
                     align-items: flex-start;
                     gap: 1px;
 
+                    width: fit-content;
+                    max-width: 100%;
+
                     font-size: clamp(2rem, 3.5vw, 3.3rem);
                     font-weight: 950;
                     line-height: 1.16;
                     letter-spacing: -1.8px;
+
+                    -webkit-box-reflect: below 3px
+                        linear-gradient(
+                            transparent 35%,
+                            rgba(255, 255, 255, .22)
+                        );
+
+                    animation: mirrorFloat 3s ease-in-out infinite;
+                    animation-delay: -1.5s;
+                    will-change: transform;
                 }
 
                 .hero-title-line {
@@ -359,10 +369,7 @@ export const Hero = ({ setResumeModal }) => {
                     text-shadow:
                         2px 2px 0 #8ca9c7,
                         4px 4px 0 #34577d,
-                        6px 6px 0 #173b61,
-                        0 0 12px rgba(0, 210, 255, .25);
-
-                    animation: whiteTitleGlow 5s ease-in-out infinite;
+                        6px 6px 0 #173b61;
                 }
 
                 .hero-title-cyan {
@@ -372,49 +379,18 @@ export const Hero = ({ setResumeModal }) => {
                         2px 2px 0 #0c9eaf,
                         4px 4px 0 #08718a,
                         6px 6px 0 #06465f,
-                        0 0 8px rgba(0, 229, 237, .8),
-                        0 0 18px rgba(0, 229, 237, .6),
-                        0 0 35px rgba(0, 229, 237, .4);
-
-                    animation: cyanTitleGlow 4s ease-in-out infinite;
+                        0 0 12px rgba(0, 229, 237, .65),
+                        0 0 25px rgba(0, 229, 237, .4);
                 }
 
-                @keyframes whiteTitleGlow {
+                /* The same gentle floating movement as the mirror example */
+                @keyframes mirrorFloat {
                     0%, 100% {
-                        text-shadow:
-                            2px 2px 0 #8ca9c7,
-                            4px 4px 0 #34577d,
-                            6px 6px 0 #173b61,
-                            0 0 10px rgba(0, 210, 255, .2);
+                        transform: translateY(0);
                     }
 
                     50% {
-                        text-shadow:
-                            2px 2px 0 #a9d4e8,
-                            4px 4px 0 #416c96,
-                            6px 6px 0 #173b61,
-                            0 0 20px rgba(0, 210, 255, .55);
-                    }
-                }
-
-                @keyframes cyanTitleGlow {
-                    0%, 100% {
-                        text-shadow:
-                            2px 2px 0 #0c9eaf,
-                            4px 4px 0 #08718a,
-                            6px 6px 0 #06465f,
-                            0 0 8px rgba(0, 229, 237, .6),
-                            0 0 18px rgba(0, 229, 237, .4);
-                    }
-
-                    50% {
-                        text-shadow:
-                            2px 2px 0 #20c9d5,
-                            4px 4px 0 #087f98,
-                            6px 6px 0 #06465f,
-                            0 0 14px rgba(0, 255, 255, .95),
-                            0 0 30px rgba(0, 229, 237, .8),
-                            0 0 48px rgba(0, 229, 237, .45);
+                        transform: translateY(-6px);
                     }
                 }
 
@@ -424,7 +400,7 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-description {
                     max-width: 560px;
-                    margin: 28px 0 24px;
+                    margin: 12px 0 24px;
 
                     color: #bdcce0;
                     font-size: .9rem;
@@ -467,7 +443,11 @@ export const Hero = ({ setResumeModal }) => {
 
                 .hero-resume-button {
                     border: 1px solid #00d9ec;
-                    background: linear-gradient(110deg, #08a9d3, #2468cb);
+                    background: linear-gradient(
+                        110deg,
+                        #08a9d3,
+                        #2468cb
+                    );
                     color: white;
                     box-shadow: 0 5px 22px rgba(0, 190, 230, .2);
                 }
@@ -656,6 +636,11 @@ export const Hero = ({ setResumeModal }) => {
                     .hero-name {
                         font-size: clamp(2.8rem, 10vw, 4rem);
                         letter-spacing: -1.8px;
+                        margin-bottom: 40px;
+                    }
+
+                    .hero-title-block {
+                        padding-bottom: 38px;
                     }
 
                     .hero-title {
@@ -727,9 +712,12 @@ export const Hero = ({ setResumeModal }) => {
                 ===================================== */
 
                 @media (prefers-reduced-motion: reduce) {
-                    .hero-reference,
-                    .hero-name span,
-                    .hero-title-line {
+                    .hero-name,
+                    .hero-title {
+                        animation: none !important;
+                    }
+
+                    .hero-reference {
                         animation: none !important;
                     }
                 }
