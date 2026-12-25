@@ -1,4 +1,4 @@
-
+```jsx
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
@@ -8,23 +8,12 @@ import Resume from '../images/resume.pdf';
 export const Hero = ({ setResumeModal }) => {
     const particlesRef = useRef(null);
 
-    const whatsappUrl = 'https://wa.me/251912647374';
-
     const handleResume = () => {
         if (setResumeModal) {
             setResumeModal(true);
         } else {
             window.open(Resume, '_blank', 'noopener,noreferrer');
         }
-    };
-
-    const handleDownloadResume = () => {
-        const link = document.createElement('a');
-        link.href = Resume;
-        link.download = 'Fereja-Wale-Resume.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
     };
 
     useEffect(() => {
@@ -92,7 +81,7 @@ export const Hero = ({ setResumeModal }) => {
 
                     <div className="hero-reference-actions">
                         <a
-                            href={whatsappUrl}
+                            href="https://wa.me/251912647374"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hero-primary-button"
@@ -106,14 +95,6 @@ export const Hero = ({ setResumeModal }) => {
                             onClick={handleResume}
                         >
                             View Resume
-                        </button>
-
-                        <button
-                            type="button"
-                            className="hero-download-button"
-                            onClick={handleDownloadResume}
-                        >
-                            Download Resume
                         </button>
                     </div>
                 </motion.div>
@@ -129,10 +110,6 @@ export const Hero = ({ setResumeModal }) => {
             </div>
 
             <style>{`
-                /* =========================================
-                   HERO SECTION
-                ========================================= */
-
                 .hero-reference {
                     position: relative;
                     isolation: isolate;
@@ -145,10 +122,6 @@ export const Hero = ({ setResumeModal }) => {
                     background: #050914;
                     color: #ffffff;
                 }
-
-                /* =========================================
-                   BACKGROUND EFFECTS
-                ========================================= */
 
                 .hero-effects {
                     position: absolute;
@@ -213,10 +186,6 @@ export const Hero = ({ setResumeModal }) => {
                     animation: heroParticleFloat 7s ease-in-out infinite;
                 }
 
-                /* =========================================
-                   HERO LAYOUT
-                ========================================= */
-
                 .hero-reference-inner {
                     position: relative;
                     z-index: 1;
@@ -233,151 +202,102 @@ export const Hero = ({ setResumeModal }) => {
                     max-width: 700px;
                 }
 
-                /* =========================================
-                   PREMIUM TYPOGRAPHY
-                ========================================= */
-
                 .hero-eyebrow {
                     margin-bottom: 22px;
-                    color: #65dce9;
-                    font-size: 12px;
-                    font-weight: 850;
-                    letter-spacing: 3.2px;
-                    text-transform: uppercase;
+                    color: #8da4ff;
+                    font-size: 13px;
+                    font-weight: 700;
+                    letter-spacing: 3px;
                 }
 
+                /* ORIGINAL TITLE COLORS */
+
                 .hero-reference-title {
-                    margin: 0 0 22px;
+                    margin: 0 0 18px;
                     color: #ffffff;
-                    font-family: 'Raleway', sans-serif;
-                    font-size: clamp(48px, 6vw, 82px);
-                    line-height: 1.08;
-                    font-weight: 900;
-                    letter-spacing: -2.8px;
-                    text-shadow: 0 4px 25px rgba(255, 255, 255, 0.06);
+                    font-size: clamp(42px, 5.5vw, 72px);
+                    line-height: 1.12;
+                    font-weight: 800;
+                    letter-spacing: -2px;
                 }
 
                 .hero-reference-title span {
-                    display: inline-block;
-                    background: linear-gradient(
-                        100deg,
-                        #8298ff 0%,
-                        #619bff 38%,
-                        #35c9ed 72%,
-                        #58eee0 100%
-                    );
+                    color: #8298ff;
+                    background: linear-gradient(90deg, #8298ff, #53c9ee);
                     -webkit-background-clip: text;
                     background-clip: text;
                     -webkit-text-fill-color: transparent;
-                    filter: drop-shadow(0 5px 16px rgba(53, 201, 237, 0.16));
                 }
 
                 .hero-reference-subtitle {
-                    margin: 0 0 23px;
-                    color: #f4f7ff;
-                    font-family: 'Raleway', sans-serif;
-                    font-size: clamp(23px, 3vw, 34px);
+                    margin: 0 0 22px;
+                    color: #e1e8ff;
+                    font-size: clamp(21px, 2.5vw, 30px);
                     line-height: 1.4;
-                    font-weight: 850;
-                    letter-spacing: -0.8px;
+                    font-weight: 600;
                 }
 
                 .hero-reference-subtitle span {
-                    display: inline-block;
-                    color: #42dce9;
-                    background: linear-gradient(
-                        100deg,
-                        #43d9ed,
-                        #65f0dd,
-                        #55c9ff
-                    );
-                    -webkit-background-clip: text;
-                    background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    filter: drop-shadow(0 0 12px rgba(53, 220, 233, 0.3));
+                    color: #68c9ec;
                 }
 
                 .hero-reference-description {
                     max-width: 620px;
                     margin: 0;
-                    color: #b9c7dc;
+                    color: #aab5ce;
                     font-size: 16px;
-                    font-weight: 450;
                     line-height: 1.9;
-                    letter-spacing: 0.1px;
                 }
 
-                /* =========================================
-                   HERO BUTTONS
-                ========================================= */
+                /* BUTTONS */
 
                 .hero-reference-actions {
                     display: flex;
                     flex-wrap: wrap;
-                    gap: 14px;
+                    gap: 16px;
                     margin-top: 35px;
                 }
 
                 .hero-primary-button,
-                .hero-secondary-button,
-                .hero-download-button {
-                    position: relative;
-                    min-height: 52px;
+                .hero-secondary-button {
+                    min-height: 50px;
                     padding: 0 25px;
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    border-radius: 9px;
-                    font-family: 'Raleway', sans-serif;
+                    border-radius: 7px;
                     font-size: 14px;
-                    font-weight: 800;
+                    font-weight: 700;
                     text-decoration: none;
                     cursor: pointer;
-                    transition: all .3s ease;
+                    transition: all 0.3s ease;
                 }
 
                 .hero-primary-button {
-                    border: 1px solid #6b86ff;
+                    border: 1px solid #667eff;
                     background: linear-gradient(120deg, #5368e8, #725de8);
                     color: #ffffff;
-                    box-shadow: 0 8px 28px rgba(83, 104, 232, .28);
+                    box-shadow: 0 8px 25px rgba(83, 104, 232, 0.25);
                 }
 
                 .hero-primary-button:hover {
-                    transform: translateY(-4px);
-                    box-shadow: 0 13px 35px rgba(83, 104, 232, .45);
+                    transform: translateY(-3px);
+                    box-shadow: 0 12px 30px rgba(83, 104, 232, 0.4);
                 }
 
                 .hero-secondary-button {
-                    border: 1px solid rgba(105, 211, 238, .45);
-                    background: rgba(53, 220, 233, .07);
-                    color: #e9faff;
+                    border: 1px solid rgba(151, 169, 215, 0.35);
+                    background: rgba(255, 255, 255, 0.04);
+                    color: #ffffff;
                 }
 
                 .hero-secondary-button:hover {
-                    border-color: #42dce9;
-                    background: rgba(53, 220, 233, .14);
-                    color: #ffffff;
-                    box-shadow: 0 8px 25px rgba(53, 220, 233, .12);
-                    transform: translateY(-4px);
-                }
-
-                .hero-download-button {
-                    border: 1px solid rgba(151, 169, 215, .35);
-                    background: rgba(255, 255, 255, .04);
-                    color: #c7d6e9;
-                }
-
-                .hero-download-button:hover {
                     border-color: #8298ff;
-                    color: #ffffff;
-                    background: rgba(130, 152, 255, .12);
-                    transform: translateY(-4px);
+                    background: rgba(130, 152, 255, 0.12);
+                    transform: translateY(-3px);
                 }
 
-                /* =========================================
-                   HERO IMAGE
-                ========================================= */
+                /* IMAGE */
 
                 .hero-reference-image {
                     display: flex;
@@ -391,13 +311,11 @@ export const Hero = ({ setResumeModal }) => {
                     max-width: 440px;
                     height: auto;
                     object-fit: contain;
-                    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, .35));
+                    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
                     animation: heroImageFloat 6s ease-in-out infinite;
                 }
 
-                /* =========================================
-                   ANIMATIONS
-                ========================================= */
+                /* ANIMATIONS */
 
                 @keyframes heroGlow {
                     from {
@@ -416,7 +334,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     50% {
-                        opacity: .65;
+                        opacity: 0.65;
                         transform: translateY(-35px);
                     }
                 }
@@ -431,9 +349,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
                 }
 
-                /* =========================================
-                   TABLET
-                ========================================= */
+                /* TABLET */
 
                 @media (max-width: 900px) {
                     .hero-reference {
@@ -463,9 +379,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
                 }
 
-                /* =========================================
-                   MOBILE
-                ========================================= */
+                /* MOBILE */
 
                 @media (max-width: 520px) {
                     .hero-reference {
@@ -474,17 +388,15 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-reference-title {
-                        font-size: 43px;
-                        letter-spacing: -1.8px;
+                        font-size: 42px;
+                        letter-spacing: -1.5px;
                     }
 
                     .hero-reference-subtitle {
-                        font-size: 22px;
-                        letter-spacing: -.4px;
+                        font-size: 21px;
                     }
 
                     .hero-reference-description {
-                        color: #c0cce0;
                         font-size: 14px;
                     }
 
@@ -493,8 +405,7 @@ export const Hero = ({ setResumeModal }) => {
                     }
 
                     .hero-primary-button,
-                    .hero-secondary-button,
-                    .hero-download-button {
+                    .hero-secondary-button {
                         width: 100%;
                     }
 
@@ -503,21 +414,13 @@ export const Hero = ({ setResumeModal }) => {
                     }
                 }
 
-                /* =========================================
-                   REDUCED MOTION
-                ========================================= */
+                /* REDUCED MOTION */
 
                 @media (prefers-reduced-motion: reduce) {
                     .hero-glow,
                     .hero-particle,
                     .hero-reference-image img {
                         animation: none;
-                    }
-
-                    .hero-reference *,
-                    .hero-reference *::before,
-                    .hero-reference *::after {
-                        transition-duration: .01ms !important;
                     }
                 }
             `}</style>
