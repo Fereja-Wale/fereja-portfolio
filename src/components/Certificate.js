@@ -7,7 +7,12 @@ import htmlcss from '../images/htmlcss.png';
 import javascript from '../images/javascript.png';
 import versioncontrol from '../images/versioncontrol.png';
 import reactbasics from '../images/reactbasics.png';
+
 import mcsa from '../images/MCSA.png';
+import oracle from '../images/Oracle Foundations Associate.png';
+import ncrprs from '../images/NCRPRS Training.png';
+import sqlDatabase from '../images/Administering a SQL Database.png';
+import windowsServer from '../images/Windows Server 2016.png';
 
 const certificates = [
     {
@@ -51,6 +56,34 @@ const certificates = [
         alt: 'Microsoft MCSA Windows Server 2016 Certificate',
         provider: 'MICROSOFT CERTIFICATION',
         issuer: 'Microsoft MCSA - Windows Server 2016'
+    },
+    {
+        image: oracle,
+        title: 'Oracle Cloud Infrastructure 2023 Certified Foundations Associate',
+        alt: 'Oracle Certified Foundations Associate Certificate',
+        provider: 'ORACLE CERTIFICATION',
+        issuer: 'Oracle University'
+    },
+    {
+        image: ncrprs,
+        title: 'National Cadaster and Real Property Registration System (NCRPRS)',
+        alt: 'National Cadaster and Real Property Registration System Training Certificate',
+        provider: 'PROFESSIONAL TRAINING',
+        issuer: 'WSU / BUDC (UIDP)'
+    },
+    {
+        image: sqlDatabase,
+        title: 'Administering a SQL Database',
+        alt: 'Microsoft Administering a SQL Database Certificate',
+        provider: 'MICROSOFT LEARNING',
+        issuer: 'Microsoft Learning Solutions'
+    },
+    {
+        image: windowsServer,
+        title: 'Installation, Storage and Compute with Windows Server 2016',
+        alt: 'Microsoft Installation Storage and Compute with Windows Server 2016 Certificate',
+        provider: 'MICROSOFT LEARNING',
+        issuer: 'Microsoft Learning Solutions'
     }
 ];
 
@@ -58,12 +91,14 @@ export const Certificate = () => {
     return (
         <>
             <section className="certificate-showcase" id="certificates">
+
                 <div className="certificate-light certificate-light-one" />
                 <div className="certificate-light certificate-light-two" />
 
                 <div className="certificate-container">
 
-                    {/* SECTION HEADING */}
+                    {/* SECTION HEADER */}
+
                     <motion.header
                         className="certificate-header"
                         initial={{ opacity: 0, y: 25 }}
@@ -80,25 +115,31 @@ export const Certificate = () => {
                         </h2>
 
                         <h3>
-                            Meta Front-End Developer Professional Certificate
+                            Professional Certifications &amp; Technical Training
                         </h3>
 
                         <p>
-                            Professional training in modern front-end
-                            development, including HTML, CSS, JavaScript,
-                            React, and version control.
+                            A collection of professional certifications and
+                            technical training in software development,
+                            databases, cloud infrastructure, and systems
+                            administration.
                         </p>
 
                         <div className="certificate-count">
                             <span className="count-number">
                                 {String(certificates.length).padStart(2, '0')}
                             </span>
-                            <span>Professional Course Certificates</span>
+
+                            <span>
+                                Professional Certificates &amp; Training
+                            </span>
                         </div>
                     </motion.header>
 
-                    {/* CERTIFICATES */}
+                    {/* CERTIFICATE GRID */}
+
                     <div className="certificate-grid">
+
                         {certificates.map((certificate, index) => (
                             <motion.article
                                 className="certificate-card"
@@ -112,23 +153,34 @@ export const Certificate = () => {
                                 }}
                                 whileHover={{ y: -5 }}
                             >
+
+                                {/* CARD HEADING */}
+
                                 <div className="certificate-card-heading">
+
                                     <span className="certificate-number">
                                         {String(index + 1).padStart(2, '0')}
                                     </span>
 
                                     <div className="certificate-title-wrap">
+
                                         <span className="certificate-course-label">
                                             {certificate.provider}
                                         </span>
 
-                                        <h4>{certificate.title}</h4>
+                                        <h4>
+                                            {certificate.title}
+                                        </h4>
+
                                     </div>
 
                                     <span className="certificate-verified">
                                         ✓
                                     </span>
+
                                 </div>
+
+                                {/* CERTIFICATE IMAGE */}
 
                                 <div className="certificate-preview">
                                     <img
@@ -138,15 +190,27 @@ export const Certificate = () => {
                                     />
                                 </div>
 
+                                {/* CARD FOOTER */}
+
                                 <div className="certificate-card-footer">
-                                    <span>{certificate.issuer}</span>
-                                    <span className="certificate-accent">↗</span>
+
+                                    <span>
+                                        {certificate.issuer}
+                                    </span>
+
+                                    <span className="certificate-accent">
+                                        ↗
+                                    </span>
+
                                 </div>
+
                             </motion.article>
                         ))}
+
                     </div>
 
-                    {/* FOOTER */}
+                    {/* BOTTOM MESSAGE */}
+
                     <motion.div
                         className="certificate-footer"
                         initial={{ opacity: 0 }}
@@ -155,9 +219,11 @@ export const Certificate = () => {
                         transition={{ duration: 0.7 }}
                     >
                         <span />
+
                         <p>
                             Continuous learning. Practical skills. Better solutions.
                         </p>
+
                         <span />
                     </motion.div>
 
@@ -165,7 +231,12 @@ export const Certificate = () => {
             </section>
 
             <style>{`
+
                 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+                /* =================================
+                   MAIN SECTION
+                ================================= */
 
                 .certificate-showcase {
                     position: relative;
@@ -173,9 +244,20 @@ export const Certificate = () => {
                     width: 100%;
                     padding: 95px 5% 105px;
                     overflow: hidden;
+
                     background:
-                        radial-gradient(ellipse at 50% -20%, rgba(13, 108, 192, 0.3), transparent 55%),
-                        linear-gradient(115deg, #03152f 0%, #031b3b 52%, #062c60 100%);
+                        radial-gradient(
+                            ellipse at 50% -20%,
+                            rgba(13, 108, 192, 0.3),
+                            transparent 55%
+                        ),
+                        linear-gradient(
+                            115deg,
+                            #03152f 0%,
+                            #031b3b 52%,
+                            #062c60 100%
+                        );
+
                     color: #fff;
                     font-family: 'DM Sans', sans-serif;
                     border-top: 3px solid #168fd0;
@@ -186,6 +268,8 @@ export const Certificate = () => {
                 .certificate-showcase *::after {
                     box-sizing: border-box;
                 }
+
+                /* BACKGROUND LIGHTS */
 
                 .certificate-light {
                     position: absolute;
@@ -217,7 +301,9 @@ export const Certificate = () => {
                     margin: 0 auto;
                 }
 
-                /* SECTION HEADER */
+                /* =================================
+                   SECTION HEADER
+                ================================= */
 
                 .certificate-header {
                     max-width: 780px;
@@ -263,14 +349,18 @@ export const Certificate = () => {
                     line-height: 1.9;
                 }
 
+                /* CERTIFICATE COUNT */
+
                 .certificate-count {
                     display: inline-flex;
                     align-items: center;
                     gap: 12px;
                     margin-top: 25px;
                     padding: 11px 17px;
+
                     border: 1px solid rgba(32, 185, 232, 0.35);
                     background: rgba(0, 18, 42, 0.65);
+
                     color: #d6e3f2;
                     font-size: 12px;
                     font-weight: 600;
@@ -283,7 +373,9 @@ export const Certificate = () => {
                     font-weight: 800;
                 }
 
-                /* CERTIFICATE GRID */
+                /* =================================
+                   CERTIFICATE GRID
+                ================================= */
 
                 .certificate-grid {
                     display: grid;
@@ -292,7 +384,9 @@ export const Certificate = () => {
                     align-items: stretch;
                 }
 
-                /* EQUAL HEIGHT CARDS */
+                /* =================================
+                   EQUAL HEIGHT CARDS
+                ================================= */
 
                 .certificate-card {
                     display: flex;
@@ -300,9 +394,11 @@ export const Certificate = () => {
                     height: 100%;
                     min-width: 0;
                     padding: 21px;
+
                     border: 1px solid rgba(35, 185, 231, 0.16);
                     border-radius: 3px;
                     background: #00142d;
+
                     transition:
                         border-color 0.3s ease,
                         background 0.3s ease,
@@ -315,7 +411,9 @@ export const Certificate = () => {
                     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
                 }
 
-                /* CARD HEADING */
+                /* =================================
+                   CARD HEADING
+                ================================= */
 
                 .certificate-card-heading {
                     display: flex;
@@ -330,10 +428,13 @@ export const Certificate = () => {
                     flex: 0 0 42px;
                     align-items: center;
                     justify-content: center;
+
                     width: 42px;
                     height: 42px;
+
                     border: 1px solid rgba(32, 185, 232, 0.45);
                     background: rgba(32, 185, 232, 0.08);
+
                     color: #22bce9;
                     font-family: 'Manrope', sans-serif;
                     font-size: 13px;
@@ -348,6 +449,7 @@ export const Certificate = () => {
                 .certificate-course-label {
                     display: block;
                     margin-bottom: 5px;
+
                     color: #22bce9;
                     font-size: 9px;
                     font-weight: 800;
@@ -368,22 +470,28 @@ export const Certificate = () => {
                     flex: 0 0 25px;
                     align-items: center;
                     justify-content: center;
+
                     width: 25px;
                     height: 25px;
+
                     border: 1px solid rgba(241, 184, 45, 0.6);
                     color: #f1b82d;
                     font-size: 13px;
                     font-weight: 800;
                 }
 
-                /* EQUAL IMAGE AREAS */
+                /* =================================
+                   EQUAL IMAGE AREAS
+                ================================= */
 
                 .certificate-preview {
                     display: flex;
                     align-items: center;
                     justify-content: center;
+
                     width: 100%;
                     aspect-ratio: 1.4 / 1;
+
                     overflow: hidden;
                     border: 1px solid rgba(35, 185, 231, 0.25);
                     background: #fff;
@@ -401,15 +509,19 @@ export const Certificate = () => {
                     transform: scale(1.025);
                 }
 
-                /* CARD FOOTER */
+                /* =================================
+                   CARD FOOTER
+                ================================= */
 
                 .certificate-card-footer {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
                     gap: 10px;
+
                     margin-top: auto;
                     padding-top: 15px;
+
                     color: #9fb3cb;
                     font-size: 11px;
                     font-weight: 600;
@@ -420,7 +532,9 @@ export const Certificate = () => {
                     font-size: 17px;
                 }
 
-                /* BOTTOM MESSAGE */
+                /* =================================
+                   BOTTOM MESSAGE
+                ================================= */
 
                 .certificate-footer {
                     display: flex;
@@ -444,9 +558,12 @@ export const Certificate = () => {
                     text-align: center;
                 }
 
-                /* TABLET */
+                /* =================================
+                   TABLET
+                ================================= */
 
                 @media (max-width: 850px) {
+
                     .certificate-showcase {
                         padding: 80px 4% 90px;
                     }
@@ -460,9 +577,12 @@ export const Certificate = () => {
                     }
                 }
 
-                /* MOBILE */
+                /* =================================
+                   MOBILE
+                ================================= */
 
                 @media (max-width: 620px) {
+
                     .certificate-showcase {
                         padding: 70px 16px 75px;
                     }
@@ -511,6 +631,7 @@ export const Certificate = () => {
                 }
 
                 @media (max-width: 380px) {
+
                     .certificate-showcase {
                         padding-right: 12px;
                         padding-left: 12px;
@@ -529,9 +650,12 @@ export const Certificate = () => {
                     }
                 }
 
-                /* ACCESSIBILITY */
+                /* =================================
+                   ACCESSIBILITY
+                ================================= */
 
                 @media (prefers-reduced-motion: reduce) {
+
                     .certificate-showcase *,
                     .certificate-showcase *::before,
                     .certificate-showcase *::after {
@@ -539,6 +663,7 @@ export const Certificate = () => {
                         transition: none !important;
                     }
                 }
+
             `}</style>
         </>
     );
