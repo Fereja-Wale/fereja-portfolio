@@ -7,32 +7,50 @@ import htmlcss from '../images/htmlcss.png';
 import javascript from '../images/javascript.png';
 import versioncontrol from '../images/versioncontrol.png';
 import reactbasics from '../images/reactbasics.png';
+import mcsa from '../images/MCSA.png';
 
 const certificates = [
     {
         image: introduction,
         title: 'Introduction to Front-End Development',
-        alt: 'Meta Introduction to Front-End Development Certificate'
+        alt: 'Meta Introduction to Front-End Development Certificate',
+        provider: 'META COURSE',
+        issuer: 'Meta Professional Certificate'
     },
     {
         image: htmlcss,
         title: 'HTML and CSS in Depth',
-        alt: 'Meta HTML and CSS in Depth Certificate'
+        alt: 'Meta HTML and CSS in Depth Certificate',
+        provider: 'META COURSE',
+        issuer: 'Meta Professional Certificate'
     },
     {
         image: javascript,
         title: 'Programming with JavaScript',
-        alt: 'Meta Programming with JavaScript Certificate'
+        alt: 'Meta Programming with JavaScript Certificate',
+        provider: 'META COURSE',
+        issuer: 'Meta Professional Certificate'
     },
     {
         image: versioncontrol,
         title: 'Version Control',
-        alt: 'Meta Version Control Certificate'
+        alt: 'Meta Version Control Certificate',
+        provider: 'META COURSE',
+        issuer: 'Meta Professional Certificate'
     },
     {
         image: reactbasics,
         title: 'React Basics',
-        alt: 'Meta React Basics Certificate'
+        alt: 'Meta React Basics Certificate',
+        provider: 'META COURSE',
+        issuer: 'Meta Professional Certificate'
+    },
+    {
+        image: mcsa,
+        title: 'Microsoft Certified Solutions Associate (MCSA)',
+        alt: 'Microsoft MCSA Windows Server 2016 Certificate',
+        provider: 'MICROSOFT CERTIFICATION',
+        issuer: 'Microsoft MCSA - Windows Server 2016'
     }
 ];
 
@@ -72,7 +90,9 @@ export const Certificate = () => {
                         </p>
 
                         <div className="certificate-count">
-                            <span className="count-number">05</span>
+                            <span className="count-number">
+                                {String(certificates.length).padStart(2, '0')}
+                            </span>
                             <span>Professional Course Certificates</span>
                         </div>
                     </motion.header>
@@ -99,7 +119,7 @@ export const Certificate = () => {
 
                                     <div className="certificate-title-wrap">
                                         <span className="certificate-course-label">
-                                            META COURSE
+                                            {certificate.provider}
                                         </span>
 
                                         <h4>{certificate.title}</h4>
@@ -119,7 +139,7 @@ export const Certificate = () => {
                                 </div>
 
                                 <div className="certificate-card-footer">
-                                    <span>Meta Professional Certificate</span>
+                                    <span>{certificate.issuer}</span>
                                     <span className="certificate-accent">↗</span>
                                 </div>
                             </motion.article>
