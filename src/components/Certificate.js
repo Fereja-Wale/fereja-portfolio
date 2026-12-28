@@ -15,7 +15,7 @@ import sqlDatabase from '../images/Administering a SQL Database.png';
 import windowsServer from '../images/Windows Server 2016.png';
 
 /* =========================================
-   ALL CERTIFICATES
+   CERTIFICATE DATA
 ========================================= */
 
 const certificates = [
@@ -98,6 +98,7 @@ const featuredCertificates = certificates.slice(0, 5);
 ========================================= */
 
 const CertificateModal = ({ certificate, onClose }) => {
+
     useEffect(() => {
         if (!certificate) return undefined;
 
@@ -179,6 +180,7 @@ const CertificateModal = ({ certificate, onClose }) => {
 ========================================= */
 
 const CertificateGrid = ({ items }) => {
+
     const [selectedCertificate, setSelectedCertificate] = useState(null);
 
     const closeModal = () => {
@@ -188,6 +190,7 @@ const CertificateGrid = ({ items }) => {
     return (
         <>
             <div className="certificate-grid">
+
                 {items.map((certificate, index) => (
                     <motion.button
                         type="button"
@@ -205,6 +208,7 @@ const CertificateGrid = ({ items }) => {
                         whileHover={{ y: -5 }}
                     >
                         <div className="certificate-card-heading">
+
                             <span className="certificate-number">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
@@ -217,7 +221,10 @@ const CertificateGrid = ({ items }) => {
                                 <h4>{certificate.title}</h4>
                             </div>
 
-                            <span className="certificate-verified">✓</span>
+                            <span className="certificate-verified">
+                                &#10003;
+                            </span>
+
                         </div>
 
                         <div className="certificate-preview">
@@ -232,11 +239,13 @@ const CertificateGrid = ({ items }) => {
                             <span>{certificate.issuer}</span>
 
                             <span className="certificate-accent">
-                                View ↗
+                                View &#8599;
                             </span>
                         </div>
+
                     </motion.button>
                 ))}
+
             </div>
 
             <CertificateModal
@@ -252,6 +261,7 @@ const CertificateGrid = ({ items }) => {
 ========================================= */
 
 const CertificateSection = ({ items, showAll = false }) => {
+
     return (
         <section className="certificate-showcase" id="certificates">
 
@@ -267,6 +277,7 @@ const CertificateSection = ({ items, showAll = false }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                 >
+
                     <span className="certificate-heading-small">
                         Professional Development
                     </span>
@@ -287,6 +298,7 @@ const CertificateSection = ({ items, showAll = false }) => {
                     </p>
 
                     <div className="certificate-count">
+
                         <span className="count-number">
                             {String(items.length).padStart(2, '0')}
                         </span>
@@ -296,13 +308,16 @@ const CertificateSection = ({ items, showAll = false }) => {
                                 ? 'All Professional Certificates & Training'
                                 : 'Featured Professional Certificates'}
                         </span>
+
                     </div>
+
                 </motion.header>
 
                 <CertificateGrid items={items} />
 
                 {!showAll && (
                     <div className="certificate-more">
+
                         <p>
                             Explore my other professional certifications
                             and technical training.
@@ -313,8 +328,9 @@ const CertificateSection = ({ items, showAll = false }) => {
                             className="certificate-more-link"
                         >
                             View All Certificates
-                            <span>↗</span>
+                            <span>&#8599;</span>
                         </a>
+
                     </div>
                 )}
 
@@ -325,6 +341,7 @@ const CertificateSection = ({ items, showAll = false }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                 >
+
                     <span />
 
                     <p>
@@ -332,47 +349,22 @@ const CertificateSection = ({ items, showAll = false }) => {
                     </p>
 
                     <span />
+
                 </motion.div>
 
             </div>
+
         </section>
     );
 };
 
 /* =========================================
-   HOMEPAGE CERTIFICATES
-========================================= */
-
-const Certificate = () => {
-    return (
-        <CertificateSection
-            items={featuredCertificates}
-        />
-    );
-};
-
-/* =========================================
-   FULL CERTIFICATES PAGE
-========================================= */
-
-export const AllCertificates = () => {
-    return (
-        <CertificateSection
-            items={certificates}
-            showAll={true}
-        />
-    );
-};
-
-/* =========================================
-   CSS
+   CERTIFICATE STYLES
 ========================================= */
 
 const certificateStyles = `
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-/* MAIN SECTION */
 
 .certificate-showcase {
     position: relative;
@@ -404,8 +396,6 @@ const certificateStyles = `
 .certificate-showcase *::after {
     box-sizing: border-box;
 }
-
-/* BACKGROUND LIGHTS */
 
 .certificate-light {
     position: absolute;
@@ -514,7 +504,7 @@ const certificateStyles = `
     align-items: stretch;
 }
 
-/* CARDS */
+/* CARD */
 
 .certificate-card {
     display: flex;
@@ -615,7 +605,7 @@ const certificateStyles = `
     font-weight: 800;
 }
 
-/* IMAGE PREVIEW */
+/* IMAGE */
 
 .certificate-preview {
     display: flex;
@@ -642,7 +632,7 @@ const certificateStyles = `
     transform: scale(1.025);
 }
 
-/* CARD FOOTER */
+/* FOOTER */
 
 .certificate-card-footer {
     display: flex;
@@ -664,7 +654,7 @@ const certificateStyles = `
     white-space: nowrap;
 }
 
-/* VIEW ALL LINK */
+/* VIEW ALL */
 
 .certificate-more {
     margin-top: 38px;
@@ -943,7 +933,7 @@ const certificateStyles = `
     }
 }
 
-/* REDUCED MOTION */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     .certificate-showcase *,
@@ -957,30 +947,39 @@ const certificateStyles = `
 `;
 
 /* =========================================
-   MAIN COMPONENT
+   HOMEPAGE COMPONENT
 ========================================= */
 
-const CertificateWithStyles = () => {
+const Certificate = () => {
     return (
         <>
-            <Certificate />
+            <CertificateSection
+                items={featuredCertificates}
+            />
+
             <style>{certificateStyles}</style>
         </>
     );
 };
 
 /* =========================================
-   FULL PAGE WITH SAME STYLES
+   FULL CERTIFICATES PAGE
 ========================================= */
 
-export const AllCertificatesWithStyles = () => {
+export const AllCertificates = () => {
     return (
         <>
-            <AllCertificates />
+            <CertificateSection
+                items={certificates}
+                showAll={true}
+            />
+
             <style>{certificateStyles}</style>
         </>
     );
 };
 
+/* SUPPORT BOTH IMPORT TYPES */
+
 export { Certificate };
-export default CertificateWithStyles;
+export default Certificate;
