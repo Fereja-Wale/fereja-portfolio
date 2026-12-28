@@ -133,6 +133,7 @@ const CertificateModal = ({ certificate, onClose }) => {
                     exit={{ opacity: 0 }}
                     onClick={onClose}
                 >
+
                     <motion.div
                         className="certificate-modal-content"
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -141,6 +142,7 @@ const CertificateModal = ({ certificate, onClose }) => {
                         transition={{ duration: 0.25 }}
                         onClick={(event) => event.stopPropagation()}
                     >
+
                         <div className="certificate-modal-header">
 
                             <div>
@@ -172,6 +174,7 @@ const CertificateModal = ({ certificate, onClose }) => {
                         </div>
 
                     </motion.div>
+
                 </motion.div>
             )}
         </AnimatePresence>
@@ -280,6 +283,22 @@ const CertificateSection = ({ items, showAll = false }) => {
 
             <div className="certificate-container">
 
+                {/* BACK TO PORTFOLIO */}
+
+                {showAll && (
+                    <a href="/" className="certificate-back-link">
+
+                        <span className="certificate-back-arrow">
+                            &#8592;
+                        </span>
+
+                        Back to Portfolio
+
+                    </a>
+                )}
+
+                {/* SECTION HEADER */}
+
                 <motion.header
                     className="certificate-header"
                     initial={{ opacity: 0, y: 25 }}
@@ -323,7 +342,11 @@ const CertificateSection = ({ items, showAll = false }) => {
 
                 </motion.header>
 
+                {/* CERTIFICATE GRID */}
+
                 <CertificateGrid items={items} />
+
+                {/* VIEW ALL CERTIFICATES */}
 
                 {!showAll && (
                     <div className="certificate-more">
@@ -343,6 +366,8 @@ const CertificateSection = ({ items, showAll = false }) => {
 
                     </div>
                 )}
+
+                {/* BOTTOM MESSAGE */}
 
                 <motion.div
                     className="certificate-footer"
@@ -369,7 +394,7 @@ const CertificateSection = ({ items, showAll = false }) => {
 };
 
 /* =========================================
-   CERTIFICATE CSS
+   COMPLETE CERTIFICATE STYLES
 ========================================= */
 
 const certificateStyles = `
@@ -380,7 +405,8 @@ const certificateStyles = `
     position: relative;
     isolation: isolate;
     width: 100%;
-    padding: 95px 5% 105px;
+    min-height: 100vh;
+    padding: 65px 5% 105px;
     overflow: hidden;
     background:
         radial-gradient(ellipse at 50% -20%, rgba(13,108,192,0.3), transparent 55%),
@@ -424,6 +450,42 @@ const certificateStyles = `
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* BACK TO PORTFOLIO */
+
+.certificate-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: #bdcce0;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.certificate-back-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(32,185,232,0.4);
+    background: rgba(32,185,232,0.06);
+    color: #22bce9;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.certificate-back-link:hover {
+    color: #22bce9;
+}
+
+.certificate-back-link:hover .certificate-back-arrow {
+    background: rgba(32,185,232,0.15);
+    transform: translateX(-4px);
 }
 
 /* HEADER */
@@ -822,6 +884,11 @@ const certificateStyles = `
         padding: 70px 16px 75px;
     }
 
+    .certificate-back-link {
+        margin-bottom: 25px;
+        font-size: 12px;
+    }
+
     .certificate-header {
         margin-bottom: 35px;
     }
@@ -921,7 +988,7 @@ const certificateStyles = `
 `;
 
 /* =========================================
-   HOMEPAGE COMPONENT
+   HOMEPAGE: FEATURED CERTIFICATES
 ========================================= */
 
 export const Certificate = () => {
@@ -934,7 +1001,7 @@ export const Certificate = () => {
 };
 
 /* =========================================
-   ALL CERTIFICATES PAGE
+   FULL CERTIFICATES PAGE
 ========================================= */
 
 export const AllCertificates = () => {
