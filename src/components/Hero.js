@@ -39,6 +39,7 @@ export const Hero = () => {
 
     return (
         <section className="hero-reference">
+
             <div className="hero-effects">
                 <div className="hero-grid" />
                 <div className="hero-glow hero-glow-one" />
@@ -48,6 +49,9 @@ export const Hero = () => {
             </div>
 
             <div className="hero-reference-inner">
+
+                {/* HERO CONTENT */}
+
                 <motion.div
                     className="hero-reference-content"
                     initial={{ opacity: 0, y: 35 }}
@@ -55,7 +59,7 @@ export const Hero = () => {
                     transition={{ duration: 0.9, ease: 'easeOut' }}
                 >
                     <p className="hero-eyebrow">
-                        SOFTWARE ENGINEER & IT SPECIALIST
+                        SOFTWARE ENGINEER &amp; IT SPECIALIST
                     </p>
 
                     <h1 className="hero-reference-title">
@@ -63,6 +67,7 @@ export const Hero = () => {
                     </h1>
 
                     {/* KINETIC TITLE */}
+
                     <h2
                         className="hero-reference-subtitle kinetic-heading"
                         aria-label="DevOps, Systems & Full-Stack Engineer."
@@ -101,6 +106,7 @@ export const Hero = () => {
                     </p>
 
                     {/* HERO ACTION BUTTONS */}
+
                     <div className="hero-reference-actions">
                         <a
                             href="https://wa.me/251912647374"
@@ -122,17 +128,32 @@ export const Hero = () => {
                     </div>
                 </motion.div>
 
+                {/* HERO IMAGE — ORIGINAL hero-5.png */}
+
                 <motion.div
                     className="hero-reference-image"
-                    initial={{ opacity: 0, scale: 0.92, x: 30 }}
+                    initial={{ opacity: 0, scale: 0.94, x: 30 }}
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     transition={{ duration: 1, delay: 0.2 }}
                 >
-                    <img src={hero5} alt="Fereja Wale" />
+                    <div className="hero-image-glow" />
+
+                    <div className="hero-image-frame">
+                        <img
+                            src={hero5}
+                            alt="Software development and IT infrastructure workspace"
+                        />
+
+                        <div className="hero-image-overlay" />
+                    </div>
+
+                    <div className="hero-image-accent" />
                 </motion.div>
+
             </div>
 
             <style>{`
+
                 /* =========================================
                    HERO SECTION
                 ========================================= */
@@ -225,16 +246,19 @@ export const Hero = () => {
                     position: relative;
                     z-index: 1;
                     width: 100%;
-                    max-width: 1250px;
+                    max-width: 1350px;
                     margin: 0 auto;
                     display: grid;
-                    grid-template-columns: 1.15fr 0.85fr;
+                    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
                     align-items: center;
-                    gap: 65px;
+                    gap: clamp(35px, 5vw, 75px);
                 }
 
                 .hero-reference-content {
-                    max-width: 700px;
+                    position: relative;
+                    z-index: 2;
+                    max-width: 730px;
+                    min-width: 0;
                 }
 
                 /* =========================================
@@ -349,7 +373,7 @@ export const Hero = () => {
                 }
 
                 /* =========================================
-                   PREMIUM HERO BUTTONS
+                   HERO BUTTONS
                 ========================================= */
 
                 .hero-reference-actions {
@@ -386,8 +410,6 @@ export const Hero = () => {
                         border-color 0.35s ease,
                         background 0.35s ease;
                 }
-
-                /* WHATSAPP BUTTON */
 
                 .hero-primary-button {
                     color: #ffffff;
@@ -439,8 +461,6 @@ export const Hero = () => {
                 .hero-primary-button:active {
                     transform: translateY(-1px) scale(0.98);
                 }
-
-                /* VIEW RESUME BUTTON */
 
                 .hero-secondary-button {
                     color: #eaf0ff;
@@ -495,8 +515,6 @@ export const Hero = () => {
                     transform: translateY(-1px) scale(0.98);
                 }
 
-                /* KEYBOARD ACCESSIBILITY */
-
                 .hero-primary-button:focus-visible,
                 .hero-secondary-button:focus-visible {
                     outline: 3px solid #68d8ed;
@@ -504,23 +522,93 @@ export const Hero = () => {
                 }
 
                 /* =========================================
-                   HERO IMAGE
+                   IMAGE PRESENTATION
                 ========================================= */
 
                 .hero-reference-image {
+                    position: relative;
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    width: 100%;
+                    min-width: 0;
+                    isolation: isolate;
                 }
 
-                .hero-reference-image img {
+                .hero-image-glow {
+                    position: absolute;
+                    z-index: -1;
+                    width: 90%;
+                    height: 75%;
+                    top: 12%;
+                    left: 5%;
+                    border-radius: 50%;
+                    background: rgba(0, 117, 255, 0.30);
+                    filter: blur(85px);
+                    pointer-events: none;
+                }
+
+                .hero-image-frame {
+                    position: relative;
+                    width: 100%;
+                    max-width: 600px;
+                    aspect-ratio: 3 / 2;
+                    overflow: hidden;
+                    border-radius: 16px;
+                    background: #06152d;
+
+                    box-shadow:
+                        0 30px 80px rgba(0, 0, 0, 0.42),
+                        0 0 45px rgba(0, 125, 255, 0.13);
+                }
+
+                .hero-image-frame img {
                     display: block;
                     width: 100%;
-                    max-width: 440px;
-                    height: auto;
-                    object-fit: contain;
-                    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.35));
-                    animation: heroImageFloat 6s ease-in-out infinite;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                    filter: saturate(1.08) contrast(1.04);
+                    transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
+                }
+
+                .hero-reference-image:hover .hero-image-frame img {
+                    transform: scale(1.035);
+                }
+
+                .hero-image-overlay {
+                    position: absolute;
+                    inset: 0;
+                    pointer-events: none;
+
+                    background:
+                        linear-gradient(
+                            90deg,
+                            rgba(5, 9, 20, 0.16),
+                            transparent 25%,
+                            transparent 75%,
+                            rgba(5, 9, 20, 0.14)
+                        ),
+                        linear-gradient(
+                            0deg,
+                            rgba(5, 9, 20, 0.22),
+                            transparent 35%
+                        );
+
+                    box-shadow:
+                        inset 0 0 55px rgba(5, 9, 20, 0.12);
+                }
+
+                .hero-image-accent {
+                    position: absolute;
+                    right: 3%;
+                    bottom: -12px;
+                    width: 34%;
+                    height: 2px;
+                    border-radius: 50%;
+                    background: #20c8ed;
+                    box-shadow: 0 0 18px #20c8ed;
+                    opacity: 0.8;
                 }
 
                 /* =========================================
@@ -546,16 +634,6 @@ export const Hero = () => {
                     50% {
                         opacity: 0.65;
                         transform: translateY(-35px);
-                    }
-                }
-
-                @keyframes heroImageFloat {
-                    0%, 100% {
-                        transform: translateY(0);
-                    }
-
-                    50% {
-                        transform: translateY(-12px);
                     }
                 }
 
@@ -590,8 +668,14 @@ export const Hero = () => {
                         justify-content: center;
                     }
 
-                    .hero-reference-image img {
-                        max-width: 340px;
+                    .hero-reference-image {
+                        width: 100%;
+                        max-width: 650px;
+                        margin: 0 auto;
+                    }
+
+                    .hero-image-frame {
+                        max-width: 100%;
                     }
                 }
 
@@ -630,8 +714,9 @@ export const Hero = () => {
                         min-height: 54px;
                     }
 
-                    .hero-reference-image img {
-                        max-width: 280px;
+                    .hero-image-frame {
+                        aspect-ratio: 3 / 2;
+                        border-radius: 12px;
                     }
                 }
 
@@ -641,8 +726,7 @@ export const Hero = () => {
 
                 @media (prefers-reduced-motion: reduce) {
                     .hero-glow,
-                    .hero-particle,
-                    .hero-reference-image img {
+                    .hero-particle {
                         animation: none;
                     }
 
@@ -653,11 +737,14 @@ export const Hero = () => {
                     }
 
                     .hero-primary-button,
-                    .hero-secondary-button {
+                    .hero-secondary-button,
+                    .hero-image-frame img {
                         transition: none;
                     }
                 }
+
             `}</style>
+
         </section>
     );
 };
