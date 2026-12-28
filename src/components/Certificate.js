@@ -155,7 +155,9 @@ export const Certificate = () => {
                         transition={{ duration: 0.7 }}
                     >
                         <span />
-                        <p>Continuous learning. Practical skills. Better solutions.</p>
+                        <p>
+                            Continuous learning. Practical skills. Better solutions.
+                        </p>
                         <span />
                     </motion.div>
 
@@ -215,7 +217,7 @@ export const Certificate = () => {
                     margin: 0 auto;
                 }
 
-                /* HEADER */
+                /* SECTION HEADER */
 
                 .certificate-header {
                     max-width: 780px;
@@ -281,16 +283,21 @@ export const Certificate = () => {
                     font-weight: 800;
                 }
 
-                /* GRID */
+                /* CERTIFICATE GRID */
 
                 .certificate-grid {
                     display: grid;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
                     gap: 22px;
-                    align-items: start;
+                    align-items: stretch;
                 }
 
+                /* EQUAL HEIGHT CARDS */
+
                 .certificate-card {
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
                     min-width: 0;
                     padding: 21px;
                     border: 1px solid rgba(35, 185, 231, 0.16);
@@ -369,10 +376,14 @@ export const Certificate = () => {
                     font-weight: 800;
                 }
 
-                /* IMAGE */
+                /* EQUAL IMAGE AREAS */
 
                 .certificate-preview {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                     width: 100%;
+                    aspect-ratio: 1.4 / 1;
                     overflow: hidden;
                     border: 1px solid rgba(35, 185, 231, 0.25);
                     background: #fff;
@@ -381,7 +392,7 @@ export const Certificate = () => {
                 .certificate-preview img {
                     display: block;
                     width: 100%;
-                    height: auto;
+                    height: 100%;
                     object-fit: contain;
                     transition: transform 0.5s ease;
                 }
@@ -397,6 +408,7 @@ export const Certificate = () => {
                     align-items: center;
                     justify-content: space-between;
                     gap: 10px;
+                    margin-top: auto;
                     padding-top: 15px;
                     color: #9fb3cb;
                     font-size: 11px;
@@ -516,6 +528,8 @@ export const Certificate = () => {
                         font-size: 13px;
                     }
                 }
+
+                /* ACCESSIBILITY */
 
                 @media (prefers-reduced-motion: reduce) {
                     .certificate-showcase *,
