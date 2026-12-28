@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -11,15 +11,9 @@ import {
 
 export const Projects = ({ setImgModal, setProjectImg }) => {
     const dispatch = useDispatch();
-    const [showAllProjects, setShowAllProjects] = useState(false);
 
     const { projects = [], active = 'All' } =
         useSelector(state => state.operationsReducer || {});
-
-    const visibleProjects =
-        active === 'All' && !showAllProjects
-            ? projects.slice(0, 3)
-            : projects;
 
     const categories = [
         {
@@ -46,7 +40,6 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
 
     const handleImageModal = img => {
         if (!img) return;
-
         if (setImgModal) setImgModal(true);
         if (setProjectImg) setProjectImg(img);
     };
@@ -73,6 +66,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
 
                 <div className="projects-inner">
 
+                    {/* HEADING */}
                     <motion.header
                         className="projects-heading"
                         initial={{ opacity: 0, y: 25 }}
@@ -96,6 +90,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         </p>
                     </motion.header>
 
+                    {/* FILTER BUTTONS */}
                     <motion.div
                         className="projects-filters"
                         initial={{ opacity: 0, y: 15 }}
@@ -107,10 +102,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                             <button
                                 key={category.value}
                                 type="button"
-                                onClick={() => {
-                                    setShowAllProjects(false);
-                                    category.action();
-                                }}
+                                onClick={category.action}
                                 className={`projects-filter-button ${
                                     active === category.value ? 'active' : ''
                                 }`}
@@ -120,6 +112,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         ))}
                     </motion.div>
 
+                    {/* PROJECT COUNT */}
                     <div className="projects-toolbar">
                         <h3>
                             {categories.find(
@@ -132,10 +125,11 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         </span>
                     </div>
 
+                    {/* PROJECT GRID */}
                     <motion.div className="projects-grid" layout>
                         <AnimatePresence mode="popLayout">
-                            {visibleProjects.length > 0 ? (
-                                visibleProjects.map((project, index) => (
+                            {projects.length > 0 ? (
+                                projects.map((project, index) => (
                                     <motion.article
                                         key={project.id || project.title}
                                         className="project-item"
@@ -250,37 +244,6 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                             )}
                         </AnimatePresence>
                     </motion.div>
-
-                    {active === 'All' && projects.length > 3 && (
-                        <motion.div
-                            className="projects-view-all-wrap"
-                            initial={{ opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.35 }}
-                        >
-                            <button
-                                type="button"
-                                className="projects-view-all-button"
-                                onClick={() =>
-                                    setShowAllProjects(current => !current)
-                                }
-                                aria-expanded={showAllProjects}
-                            >
-                                {showAllProjects
-                                    ? 'Show Featured Projects'
-                                    : 'View All Projects'}
-
-                                <span aria-hidden="true">
-                                    {showAllProjects ? '↑' : '↗'}
-                                </span>
-                            </button>
-
-                            <p>
-                                Explore the complete collection of projects and
-                                development work.
-                            </p>
-                        </motion.div>
-                    )}
                 </div>
             </section>
 
@@ -334,6 +297,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     margin: 0 auto;
                 }
 
+                /* HEADING */
+
                 .projects-heading {
                     max-width: 760px;
                     margin: 0 auto;
@@ -369,6 +334,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     line-height: 1.9;
                 }
 
+                /* FILTERS */
+
                 .projects-filters {
                     display: flex;
                     flex-wrap: wrap;
@@ -403,6 +370,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     box-shadow: 0 6px 20px rgba(240, 174, 0, 0.18);
                 }
 
+                /* TOOLBAR */
+
                 .projects-toolbar {
                     display: flex;
                     align-items: center;
@@ -428,6 +397,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     color: #20b8e5;
                 }
 
+                /* PROJECT GRID */
+
                 .projects-grid {
                     display: grid;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -447,10 +418,11 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     border: 1px solid rgba(32, 184, 229, 0.09);
                     border-radius: 3px;
                     background: #001329;
-                    transition: border-color .3s ease,
-                        background .3s ease,
-                        transform .3s ease,
-                        box-shadow .3s ease;
+                    transition:
+                        border-color 0.3s ease,
+                        background 0.3s ease,
+                        transform 0.3s ease,
+                        box-shadow 0.3s ease;
                 }
 
                 .project-item:hover {
@@ -493,6 +465,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     line-height: 1.75;
                 }
 
+                /* TECHNOLOGIES */
+
                 .project-item-tech {
                     display: flex;
                     flex-wrap: wrap;
@@ -513,6 +487,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     color: #7187a4;
                 }
 
+                /* IMAGE */
+
                 .project-item-image {
                     position: relative;
                     flex: 0 0 34%;
@@ -529,7 +505,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
-                    transition: transform .5s ease;
+                    transition: transform 0.5s ease;
                 }
 
                 .project-item:hover .project-item-image img {
@@ -542,8 +518,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     bottom: 5px;
                     left: 5px;
                     padding: 8px 5px;
-                    border: 1px solid rgba(255, 255, 255, .2);
-                    background: rgba(0, 15, 34, .88);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    background: rgba(0, 15, 34, 0.88);
                     color: #28c4ed;
                     font-family: 'DM Sans', sans-serif;
                     font-size: 10px;
@@ -551,14 +527,15 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     cursor: pointer;
                     opacity: 0;
                     transform: translateY(5px);
-                    transition: all .25s ease;
+                    transition: all 0.25s ease;
                 }
 
-                .project-item:hover .project-preview-button,
-                .project-preview-button:focus-visible {
+                .project-item:hover .project-preview-button {
                     opacity: 1;
                     transform: translateY(0);
                 }
+
+                /* PROJECT LINKS */
 
                 .project-item-actions {
                     display: flex;
@@ -580,7 +557,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     text-decoration: none;
                     font-size: 10px;
                     font-weight: 700;
-                    transition: all .25s ease;
+                    transition: all 0.25s ease;
                 }
 
                 .code-action {
@@ -588,7 +565,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                 }
 
                 .code-action:hover {
-                    background: rgba(234, 176, 0, .12);
+                    background: rgba(234, 176, 0, 0.12);
                 }
 
                 .live-action {
@@ -609,51 +586,7 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     font-weight: 600;
                 }
 
-                .projects-view-all-wrap {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 10px;
-                    margin-top: 34px;
-                    text-align: center;
-                }
-
-                .projects-view-all-button {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 12px;
-                    min-height: 46px;
-                    padding: 0 22px;
-                    border: 1px solid #20b8e5;
-                    border-radius: 2px;
-                    background: #20b8e5;
-                    color: #031936;
-                    font: 700 12px 'DM Sans', sans-serif;
-                    letter-spacing: .2px;
-                    cursor: pointer;
-                    transition: transform .25s ease,
-                        background .25s ease,
-                        box-shadow .25s ease;
-                }
-
-                .projects-view-all-button:hover {
-                    transform: translateY(-2px);
-                    background: #53d0f2;
-                    box-shadow: 0 9px 24px rgba(32, 184, 229, .18);
-                }
-
-                .projects-view-all-button span {
-                    font-size: 16px;
-                    line-height: 1;
-                }
-
-                .projects-view-all-wrap p {
-                    margin: 0;
-                    color: #91a8c4;
-                    font-size: 11px;
-                    line-height: 1.6;
-                }
+                /* EMPTY STATE */
 
                 .projects-empty {
                     grid-column: 1 / -1;
@@ -671,6 +604,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                     color: #b9c8dc;
                     font-size: 13px;
                 }
+
+                /* TABLET */
 
                 @media (max-width: 950px) {
                     .projects-showcase {
@@ -690,6 +625,8 @@ export const Projects = ({ setImgModal, setProjectImg }) => {
                         height: 150px;
                     }
                 }
+
+                /* MOBILE */
 
                 @media (max-width: 560px) {
                     .projects-showcase {
